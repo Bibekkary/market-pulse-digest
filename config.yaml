@@ -1,0 +1,38 @@
+feeds:
+  - name: "CNBC Economy"
+    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
+  - name: "CNBC Finance"
+    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
+  - name: "Yahoo Finance News"
+    url: "https://finance.yahoo.com/news/rssindex"
+  - name: "MarketWatch Top Stories"
+    url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+
+categories:
+  Macro & Rates:
+    - inflation
+    - fed
+    - interest rate
+    - treasury
+    - gdp
+    - central bank
+    - yield
+    - economy
+  Infrastructure & Capex:
+    - infrastructure
+    - manufacturing
+    - energy
+    - grid
+    - construction
+    - supply chain
+    - capex
+    - semiconductor
+  Tech & AI:
+    - ai
+    - artificial intelligence
+    - cloud
+    - software
+    - nvidia
+    - openai
+    - chip
+    - data center
