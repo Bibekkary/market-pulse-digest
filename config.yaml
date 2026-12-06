@@ -1,38 +1,52 @@
 feeds:
+  - name: "Economic Times Markets"
+    url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+  - name: "Economic Times Infra"
+    url: "https://b2b.economictimes.indiatimes.com/rss/infra"
+  - name: "LiveMint Markets"
+    url: "https://www.livemint.com/rss/markets"
+  - name: "LiveMint Industry"
+    url: "https://www.livemint.com/rss/industry"
   - name: "CNBC Economy"
     url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
-  - name: "CNBC Finance"
-    url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
   - name: "Yahoo Finance News"
     url: "https://finance.yahoo.com/news/rssindex"
-  - name: "MarketWatch Top Stories"
-    url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
 
 categories:
-  Macro & Rates:
+  Indian Markets & Macro:
+    - nifty
+    - sensex
+    - rbi
+    - sebi
+    - rupee
+    - inr
+    - fii
+    - dii
+    - ipo
+    - india
     - inflation
+    - gdp
+  Indian Infrastructure & Capex:
+    - infrastructure
+    - railway
+    - highway
+    - nhai
+    - port
+    - power
+    - grid
+    - renewable
+    - manufacturing
+    - pli
+    - capex
+    - construction
+    - steel
+    - cement
+  Global Markets & AI:
     - fed
     - interest rate
     - treasury
-    - gdp
-    - central bank
-    - yield
-    - economy
-  Infrastructure & Capex:
-    - infrastructure
-    - manufacturing
-    - energy
-    - grid
-    - construction
-    - supply chain
-    - capex
-    - semiconductor
-  Tech & AI:
     - ai
     - artificial intelligence
-    - cloud
-    - software
+    - semiconductor
     - nvidia
-    - openai
-    - chip
     - data center
