@@ -87,6 +87,21 @@
     .market-card h3 { margin: 11px 0 4px; font-size: 17px; }
     .market-card p { margin: 0; color: var(--muted); font-size: 11px; }
     .market-card .data-note { margin-top: 12px; color: #71849f; font-size: 10px; }
+    .market-card .market-value {
+      margin-top: 12px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      color: #f1f6ff;
+    }
+    .market-card .market-change {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .market-card .positive { color: #38d9a4; }
+    .market-card .negative { color: #ff6577; }
     .global-strip {
       display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
       padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px;
@@ -180,7 +195,7 @@
         <p class="eyebrow">INDIA-FIRST FINANCIAL INTELLIGENCE</p>
         <h1>Stay ahead of <span>the pulse.</span></h1>
         <p class="hero-copy">Your central destination for Indian financial markets, economic developments, infrastructure and business intelligence — with global markets in context.</p>
-        <div class="updated">LAST UPDATED · 07 December 2026 · 10:22 UTC · 179 STORIES COLLECTED</div>
+        <div class="updated">LAST UPDATED · 07 December 2026 · 13:08 UTC · 173 STORIES COLLECTED</div>
       </div>
       <aside class="hero-note">
         <div class="india-label">● INDIA IS OUR PRIMARY FOCUS</div>
@@ -195,10 +210,42 @@
         <span class="priority-label">INDIA FIRST</span>
       </div>
       <div class="market-grid">
-        <article class="market-card"><div class="ticker">NIFTY 50</div><h3>National benchmark</h3><p>India's broad-market pulse</p><div class="data-note">Price feed integration planned</div></article>
-        <article class="market-card"><div class="ticker">SENSEX</div><h3>Benchmark index</h3><p>Large-cap market direction</p><div class="data-note">Price feed integration planned</div></article>
-        <article class="market-card"><div class="ticker">BANK NIFTY</div><h3>Banking sector</h3><p>Financial-sector performance</p><div class="data-note">Price feed integration planned</div></article>
-        <article class="market-card"><div class="ticker">INDIA VIX</div><h3>Market volatility</h3><p>Investor risk expectations</p><div class="data-note">Price feed integration planned</div></article>
+        
+            <article class="market-card">
+                <div class="ticker">NIFTY 50</div>
+                <h3>India&#x27;s broad-market benchmark</h3>
+                <div class="market-value">25,921.20</div>
+                <span class="market-change positive">+0.87%</span>
+                <div class="data-note">07 Dec, 15:41 IST</div>
+            </article>
+            
+
+            <article class="market-card">
+                <div class="ticker">SENSEX</div>
+                <h3>BSE benchmark index</h3>
+                <div class="market-value">84,199.85</div>
+                <span class="market-change positive">+0.48%</span>
+                <div class="data-note">07 Dec, 15:42 IST</div>
+            </article>
+            
+
+            <article class="market-card">
+                <div class="ticker">BANK NIFTY</div>
+                <h3>Indian banking sector</h3>
+                <div class="market-value">64,265.60</div>
+                <span class="market-change positive">+0.23%</span>
+                <div class="data-note">07 Dec, 15:41 IST</div>
+            </article>
+            
+
+            <article class="market-card">
+                <div class="ticker">INDIA VIX</div>
+                <h3>Market volatility indicator</h3>
+                <div class="market-value">15.06</div>
+                <span class="market-change positive">+0.00%</span>
+                <div class="data-note">07 Dec, 15:44 IST</div>
+            </article>
+            
       </div>
     </section>
 
@@ -230,8 +277,8 @@
           <option value="source">News source A–Z</option>
         </select>
       </div>
-      <div class="filter-row"><button class="filter-chip active" type="button" data-filter="all">All stories <span>179</span></button><button class="filter-chip" type="button" data-filter="Indian Markets &amp; Macro">Indian Markets &amp; Macro <span>21</span></button><button class="filter-chip" type="button" data-filter="Indian Infrastructure &amp; Capex">Indian Infrastructure &amp; Capex <span>2</span></button><button class="filter-chip" type="button" data-filter="Global Markets &amp; AI">Global Markets &amp; AI <span>56</span></button><button class="filter-chip" type="button" data-filter="Other Market News">Other Market News <span>100</span></button></div>
-      <p class="results-line" id="resultsLine">Showing 179 of 179 stories</p>
+      <div class="filter-row"><button class="filter-chip active" type="button" data-filter="all">All stories <span>173</span></button><button class="filter-chip" type="button" data-filter="Indian Markets &amp; Macro">Indian Markets &amp; Macro <span>25</span></button><button class="filter-chip" type="button" data-filter="Global Markets &amp; AI">Global Markets &amp; AI <span>54</span></button><button class="filter-chip" type="button" data-filter="Other Market News">Other Market News <span>94</span></button></div>
+      <p class="results-line" id="resultsLine">Showing 173 of 173 stories</p>
       <div id="newsSections">
             <section class="category-section" id="section-indian-markets-and-macro"
                      data-category="Indian Markets &amp; Macro">
@@ -240,10 +287,60 @@
                         <p class="eyebrow">MARKET INTELLIGENCE</p>
                         <h2>Indian Markets &amp; Macro</h2>
                     </div>
-                    <span class="section-count">21 stories</span>
+                    <span class="section-count">25 stories</span>
                 </div>
                 <div class="news-grid">
                     
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Mon, 07 Dec 2026 18:17:06 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/stocks/news/oyos-rs-3350-crore-ipo-set-to-hit-d-street-this-week-check-all-key-details/slideshow/136530276.cms" target="_blank"
+                       rel="noopener noreferrer">Oyo&#x27;s Rs 3,350 crore IPO set to hit D-Street this week. Check all key details</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Mon, 07 Dec 2026 18:15:49 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/propstack-inks-pact-with-knight-frank-india-to-provide-data-on-office-warehousing-assets/articleshow/136529900.cms" target="_blank"
+                       rel="noopener noreferrer">Propstack inks pact with Knight Frank India to provide data on office, warehousing assets</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Mon, 07 Dec 2026 18:13:24 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/bonds/india-bonds-track-treasuries-higher-rbi-cash-infusion-bets-rise/articleshow/136529800.cms" target="_blank"
+                       rel="noopener noreferrer">India bonds track Treasuries higher, RBI cash infusion bets rise</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Mon, 07 Dec 2026 17:37:28 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/ipos/fpos/tata-sons-said-to-seek-stake-sale-by-group-firms-in-ipo-plan/articleshow/136528351.cms" target="_blank"
+                       rel="noopener noreferrer">Tata Sons said to seek stake sale by group firms in IPO plan</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Mon, 07 Dec 2026 16:25:05 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-31-paise-to-92-72-against-us-dollar-amid-stocks-rally/articleshow/136526125.cms" target="_blank"
+                       rel="noopener noreferrer">Rupee rises 31 paise to 92.72 against US dollar amid stocks rally</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Economic Times Markets</span>
@@ -310,7 +407,7 @@
                         <span>Mon, 07 Dec 2026 07:10:01 +0530</span>
                     </div>
                     <a class="news-title" href="https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms" target="_blank"
-                       rel="noopener noreferrer">Stock Market Live Updates | Closing Bell: Sensex ends 606 pts higher, Nifty above 25,800; TCS jumps 4%, JSW Steel 3%</a>
+                       rel="noopener noreferrer">Stock Market Highlights: Sensex ends 468 pts higher, Nifty above 25,800; TCS jumps 4%, JSW Steel 3%</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -386,16 +483,6 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Fri, 04 Dec 2026 20:26:19 +0530</span>
-                    </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-to-pay-8million-to-settle-us-sec-charges-over-microcap-ipo-applications/articleshow/136458201.cms" target="_blank"
-                       rel="noopener noreferrer">Nasdaq to pay $8million to settle US SEC charges over microcap IPO applications</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">CNBC Economy</span>
                         <span>Fri, 04 Dec 2026 06:03:37 GMT</span>
                     </div>
@@ -458,41 +545,6 @@
             </section>
             
 
-            <section class="category-section" id="section-indian-infrastructure-and-capex"
-                     data-category="Indian Infrastructure &amp; Capex">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">MARKET INTELLIGENCE</p>
-                        <h2>Indian Infrastructure &amp; Capex</h2>
-                    </div>
-                    <span class="section-count">2 stories</span>
-                </div>
-                <div class="news-grid">
-                    
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 15:51:21 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxOalJLbmJFcER5eFdJdDM0c0dLNlhlOHNpeEIyZlAyZVFCZ0xaY3JMVllpT3Etd2J6cEV2b2M1bW5SbXI4SUVuSnpCZlA2bkpYNWVIbXNZMEJWeHU0VURuZ1UzTEM1dmxyeUxNMW53eWhNWl92WXdTMmpwdG51bExvMlV0R0NvTzI2Ykw4bC05ZGo2RU9iQm9jdmVXYXNCZFpNaGkwbk1OQmxTMWxNQlRZSEVTa1Zhdw?oc=5" target="_blank"
-                       rel="noopener noreferrer">Taiwan Semiconductor Manufacturing Company Limited (TSM): Profit Is Soaring While the Stock Falls - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 13:01:32 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNMExQWHFoekRyTTloNHNncnpMLU9WbUxIZ2xBZWFhS1ZHdGlvUENOV0lsakxTUkF1RE42Y1dIUGQyN3NkbndlbTVNa0I2d0N1SEQ3S1VyZ2ozM3lvQngxVGV3M3F0d3oxMEV3UElTc2pLWHVnTWwydk9wMHN5c0M2XzZrN2hNWWlxSTRVdV9mUFlCcTZxZ0dYNHNYZ3c?oc=5" target="_blank"
-                       rel="noopener noreferrer">5 Most Popular AI Infrastructure Stocks Among Hedge Funds - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                </div>
-            </section>
-            
-
             <section class="category-section" id="section-global-markets-and-ai"
                      data-category="Global Markets &amp; AI">
                 <div class="section-heading">
@@ -500,10 +552,40 @@
                         <p class="eyebrow">MARKET INTELLIGENCE</p>
                         <h2>Global Markets &amp; AI</h2>
                     </div>
-                    <span class="section-count">56 stories</span>
+                    <span class="section-count">54 stories</span>
                 </div>
                 <div class="news-grid">
                     
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 09:56:12 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxNWE93X2lYeFhOVWdKWnFuRzJLOG9nUUVqLUU4TUhQUWoxNnJXOFNKdDlHZmZzMERtaTNocjBuclZISElJaTVWREZMZ2VxM3BfcnFmT2FHbjNCTk93Q3IwZWx5NWZyQ3l0TjhQSmwwN0NMa25tR3luck4zZm9sOHh2T0Qxa1UyNmUySUdDcEVVQS1zV3hBc0ktSGVQSkVJSm43MkxzMHd2RVhnaHc5LWUzTm0yYmtNNWhGN1d1Y2RlYWlaNjJhTE9mdXJIc3A3U1lDSlpCRWNpWFYtNlpPTzFhRXVNTm0?oc=5" target="_blank"
+                       rel="noopener noreferrer">Nvidia stock warning: Citi cuts price target 20% on governance worries and AI chip curbs - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 09:22:43 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPRjJHeFFpTS1kaU1INjUwZnpiTEtnLXJFNW9oZ21mSXQ2cEtoa2RleXVDNm56TDVHc0hsVi1qSkFJRmY4S3N2TkRuQUNrSGx2Yi1pemdvZ19QcGp4Z0dNLWQydzhPMFBoVlNFcTQ5b2NrZDlSZmh1N2RaRjd3Qlo1OUg2NUt0R05iN0x0REF0RV9KaVAyZXc?oc=5" target="_blank"
+                       rel="noopener noreferrer">Stocks ease as caution prevails before Nvidia earnings, Fed meeting - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 08:02:02 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNYWdlamdibDY4ZzJqcDFMWnpzMU5idElOdWo5WldER1NDRDRjaG9yVkhJVE1zajFXY3RNZ3I2eGlSOXZYZlVmNTMzcTZtQlNWQ2FVY0VkREdqN1NaZFdCS2pBNGxWZ1dXU2ZxaE95Ty1oYjBCd2FLRUEzRVpfQXptM2htMHR5bHBJcXZZTm93?oc=5" target="_blank"
+                       rel="noopener noreferrer">CRWV And NBIS Could Win In All 3 AI Scenarios, Says Morgan Stanley — Neocloud Spending Forecast Falls 40% - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
@@ -521,6 +603,36 @@
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPb0UtTF9sOGtVNnlHSDRVcFJsZUM1cDRnY3Y4NjIwWmRjZUI3NktaUUlxZUp2dzk3OHQyd3ZUMURGcHd5bG44UXYwVVRNOW1YcXBGcjdxdmlaYk5IdnVvTkpQam1BTnp4RHEzOTBUS1hwbVZXTkU4T0lNcEpGU2g4MkJBUkNSVHgyYzhnejByRm1KRE80V25mR3Zn?oc=5" target="_blank"
                        rel="noopener noreferrer">AI chip pullback risks: the stocks most exposed to further downside - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 03:55:00 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNRDExTU5RTVhHYnZjc0xFZVc4eE14bWxBd3J6VHFiRHgxaHd6eVppSXZYbk5UX1dGX25FSGJ0VzBaVFFVNEZPdnJCdjFuYjN4VEVweGNhRE1GekZvOUNrYUFGVXdVVWExSXF6V1ZiWUk1QmtlVnJhVURCWFVJcEJmWnhfc2pPVHp3VTJYRzNmTm9sbHEzcUxaZkZNQ1M?oc=5" target="_blank"
+                       rel="noopener noreferrer">Asia stocks subdued amid AI, Fed rate concerns; Taiwan underperforms - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 03:52:00 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOVi1OcThlNmwyNEU1Z0dobUFnUUs1TGNYV1hKa0wtTFEyRUkwSkVVSnZkS2Z3RnVNWUlpREk2ZXUyUEVVSlF6SkFoWV9DZVlYWnNEaGRNRXozWERsdWI2UlNLM1BUNG1KUTkxMHFwSGFMd3d2RFRyTVhyMFJlMmF4TGxnNHQwNklrTl9QLUtYbExlZG8?oc=5" target="_blank"
+                       rel="noopener noreferrer">Dow, S&amp;P 500 Futures, Nasdaq Futures Slip As Fed Rate Decision, 23-Hour Trading Launch, Nvidia Fallout Set Week’s Agenda: MSTR, GLXY, IONQ, USO In Focus - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 03:30:00 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxNTFVySjRBckx1d29oRzRCdENWY2NPV2YzM0d3MmlOcXEycWRPUkJ2cjdDV0RpdUlRLWNpYTVEb1JLcm1yU2hyUzNfbGJ4TnlSX0QzaS16ZEJuSkdEeFc5SWpZRXdhWnhfcG9HaDV2WV9QVlFmMzJEZXIwcVJtM2ZBVnY0dDRGbUotY3BEdEZhYl9HSjlWOVE?oc=5" target="_blank"
+                       rel="noopener noreferrer">Could AI Agents Kill Google Search? Cathie Wood Says Its Core Business Is in &#x27;Harm&#x27;s Way&#x27; - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -607,16 +719,6 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 15:56:36 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxQMFIyNnRKTVg3RlhRM0lacGRSX1hDbkZjYktPbFFOOXdlSzJkZnVMek9NeEZZSHFiU284MDQwSFMzTURLa2p0a0FNZ2p2ZERsbkdlZDZaTWw5dmYwbUxCTDkwMEhRdDZNSXBvWVhjYkRVbnZzSjRGU1VMbFhtSVRTeEJMQ0d4enI3TVlMdjBoLV9aTzlQdExCUTJBdw?oc=5" target="_blank"
-                       rel="noopener noreferrer">NVIDIA’s Vera Rubin Rollout Puts Margins in Focus for Jim Cramer’s Stock Pick - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Sun, 06 Dec 2026 15:51:49 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOM0t6MGZyTzNVUUlabTNEc0Q4NWxTd0ljaHQ3amxqd3ZPVjd3b1pDMmhwYnNDS3QzdTZfOEJXZWFZYTdnek5TNFo0dnJVN0RfbklmX29oMVRIY2FMSXJmelBDUFV1TVpqXzFlLU12dzdFcFpSYjQyNkRoQWxkRW9YZ21KMTg4Mkhha1hEbTVXdWxGRzJBZkN3NlMxbkJtNVdFRDRGZQ?oc=5" target="_blank"
@@ -657,6 +759,16 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sun, 06 Dec 2026 14:21:18 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPOXJMUmFCdFJLQi1HZTFjbTYxdDV1UEpHa0F0NUN1S0FEaFdZTlR4NlJZTTJPZ2xUbTc2MGI2Y2c5WjN2WmNUYXhNVlA4WW4xc2JISHZjdkdtSWxkRHhKLXVrSkFUR2VuVHdrdHE5YnFfUHF6VnJiRnBpSFlOQlNJaW5UX1RQMktIellzR1FvcGN3Ry1Lb0lZRw?oc=5" target="_blank"
+                       rel="noopener noreferrer">What To Expect In Markets This Week: AVGO, GME, ADBE, LULU, COST Earnings, Fed Meeting, CPI And More - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Sun, 06 Dec 2026 13:00:00 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxQZ2wzd3ZPNk56NmFwSHpCQ2VFaDN3cmRaa2E3YURmYmJ0Z2xYN016dTdWQ1BUa2lLZ0UtUGViTnBydFNyU2FsNUd0cmd4bTNGQ2J6R1FpSk1GcWctV2dnVmZpdzlBOWRYNmozZ0FyZEU0R0lIN0FBN2ZQNjFNaWdwMFFlcFh5RkdUSkpkYkdTdWcwdnZNR3JaZzhkaDJnQ0czdGJpMmFrZWVvUlJBaXNRMTZsSTc0dXJfUkQ0R2w1ZzQwLUt4ZUMyWlNscGF2UQ?oc=5" target="_blank"
@@ -676,41 +788,11 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 10:04:02 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxNRksydXBZaDEyaFYzckNhVFdZaFhyWi1mbjkwbmlpV1Z0bHlydEJURjFuZUJTTXlPMUNxbnN1eW5HWUVoQ20tT19Uc2dGSjJKWS1QSGMzTzVocmtDbU5WWkltT3NCTmdGd1d6YU9yVjBVY0ZNM05fb0hGODZJSUE1Sm9Sa3NfOXNJUG1rQXctUTVjREE?oc=5" target="_blank"
-                       rel="noopener noreferrer">1 Stock to Buy and Hold Forever Now That the AI Trade Is Cracking - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 06:18:25 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5" target="_blank"
-                       rel="noopener noreferrer">NVIDIA Corporation (NVDA) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">Economic Times Markets</span>
                         <span>Sun, 06 Dec 2026 10:10:14 +0530</span>
                     </div>
                     <a class="news-title" href="https://economictimes.indiatimes.com/markets/cryptocurrency/bitcoin-tumbles-below-42000-on-ai-driven-encryption-fears/articleshow/136493011.cms" target="_blank"
                        rel="noopener noreferrer">Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 21:30:02 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNNzB1MTJKa1BPSnhQV0Y5ZDczTjdidW85aHE1RlpuLUY0T3Z6bWZwX181bTRLcUtNMHZHZU4yQW1SOG92RXZSNnlxcXd5dWRrRDlJS0JVNnR1d0NzajBXTUt0WjQwYktNdUhpdmpVLXp2MEh0M0JuY0tlM3dZY0xSbmtnVWNkUkZoUHhoWGUwRTN0aGhmd2o2Vw?oc=5" target="_blank"
-                       rel="noopener noreferrer">Better AI Stock: Anthropic vs. Nvidia - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -747,40 +829,20 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sat, 05 Dec 2026 13:03:11 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPNl96VnA5Qk9DUlYzcDJOV3ZUelJBWTBNWncwNEZ1Nk5aWlJhWDliRzdnRzZ0cmNIR2hQc2RrZGx0aTIzVThscHhWU0ljc29zdHU4UTBQbHJPdVhVNlFjTXZfQkRONDJIZ0tPVmhnRU8yaXZrcGV2SEYxaEtCLUM4TjdiLXNiLXNKUkhPcFpfR2FFbkprNm5YTU9QVlh4ZWEtRkhhWGhFeU4wWXJFXzZhYnRvSGtBOGNRSkpfeWVKUm9fTUgyRDY5dFV3?oc=5" target="_blank"
+                       rel="noopener noreferrer">Jensen Huang said &#x27;I do not recall&#x27; 138 times in Nvidia spy-probe testimony - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Sat, 05 Dec 2026 12:27:45 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRkFvTC1QZjlBQWtucnJGbVR5T1VWdDVUdnB5OHpFMlFmUWVKT1R5b2x3cHA5WVV6Uk9PbVZwUHVyajBBYzUySUdsUjZBWk5XcVdMRUxvZnF0LUl6ZGxGZFlFLWQ2Q3M5ZEJlMHdCV0wzRXF2YV9HYmRsNWhLT2VqTzBhQVVVUGJCS3JQNzRTdTNpcGN3TXBSOEJsWFVNSDkxY2lFRnVjMjdHYklVOVhEdkRCRVNzUENHdTM2VjZvN1hmM0ZFQWpmcmFUNUZuS3dPMnFxeFJ0b1U?oc=5" target="_blank"
                        rel="noopener noreferrer">Nvidia stock erases most of Jensen Huang return gains as Polymarket exit odds hit 40% - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 12:22:19 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPeDhtY1VraVBSak8tTGladnlGYVJyY3pVWHNoWnN1cEdkbG9HNHpUX0lOVE5ueW95Nk5uYmh3X3licDNad1F2MWNLMENfQ3R1bXZsNmlZOEJ4VnBvMzBxcjAzLWd3TVZOTHliZ0JrUEhoN3E0UGF5cVpJWTI0SnVVX014X3YtWkpHYTZHeXlGdVZ5QQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">Nvidia Delays Its 10-Q and Says Past Internal-Control Sign-Offs “Should No Longer Be Relied Upon” - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 11:30:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNY3BvMjBVeTg1WmItZnQ3RDJQbHdFY1JyeUpzQ3Y0RnRxVXZ6RThsY1FoVzh5aDI3aTJwTWowb3pIS212amR1VmN3RnVWQ2tKWmlrYnVma1BjSmRaSjFaaUktSDRMOUpwOGdsU1ZTdzR2MFFacGpwd2FNbGNJZ3NFRUhBWG94VjV5bmtiaGNrMVBmWmI0dV9BVA?oc=5" target="_blank"
-                       rel="noopener noreferrer">Suze Orman declared she wasn’t selling her Nvidia stake — until Jensen Huang returned. Still, she’s keeping most of it - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 09:46:02 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxQMXRFdFMxS3RNbVlJR1VibEJQcVAwTk9iQUtFaS02ZTgwUFYxTjJQTG92NXUzRnFXNkstRHJQRktuSlJvanotQ01hN2xreUlhcjRtbWxtZTNoSk5zQl9oc3dOZTh4VnNLMkJ0R056amVhS1dHMElsdnROWDRpLXJKSnZSVEJUanNabU1YRFhVMjBuOTN3Smc?oc=5" target="_blank"
-                       rel="noopener noreferrer">Is Nvidia Stock a Buy Below $140? - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -807,20 +869,20 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 00:26:00 GMT</span>
+                        <span>Fri, 04 Dec 2026 23:29:19 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPNl96VnA5Qk9DUlYzcDJOV3ZUelJBWTBNWncwNEZ1Nk5aWlJhWDliRzdnRzZ0cmNIR2hQc2RrZGx0aTIzVThscHhWU0ljc29zdHU4UTBQbHJPdVhVNlFjTXZfQkRONDJIZ0tPVmhnRU8yaXZrcGV2SEYxaEtCLUM4TjdiLXNiLXNKUkhPcFpfR2FFbkprNm5YTU9QVlh4ZWEtRkhhWGhFeU4wWXJFXzZhYnRvSGtBOGNRSkpfeWVKUm9fTUgyRDY5dFV3?oc=5" target="_blank"
-                       rel="noopener noreferrer">Jensen Huang said &#x27;I do not recall&#x27; 138 times in Nvidia spy-probe testimony - Yahoo Finance</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxNdjdiTXR1RVdnT1N4VkVBS3o4c1Z3eHhTYnhocHUtT1Z1WDd6d2lLZ0x5ZThNWnJEU1FNYU5GVFVLbzJVSkUzbTBHbkxOdFFvMTZUWWV2S0wwbnlmTkhRbExpQmVUaE54TG1HVmdWSTBuT2JpRWJJOWNfYkQzNzF5b1NVNjNKMWFnSlE0UTJZLUpPdVhLams5eTFrVHotbXZ2VWpNS3JmeUFLTnFiQ0VwV2FnZXd3QWxLLXc2UEhla0lIY1BSNkRibll4X2pCOGwtTF9JZWp3OGhiUFcxWklPcVBSdXgzZmVSYlpTNkE3cHNOUzRkdXgzd1h3?oc=5" target="_blank"
+                       rel="noopener noreferrer">Nvidia delays 10-Q report after revealing a breakdown in internal safeguards. What else don&#x27;t investors know? - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 23:29:19 GMT</span>
+                        <span>Fri, 04 Dec 2026 22:56:41 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxNdjdiTXR1RVdnT1N4VkVBS3o4c1Z3eHhTYnhocHUtT1Z1WDd6d2lLZ0x5ZThNWnJEU1FNYU5GVFVLbzJVSkUzbTBHbkxOdFFvMTZUWWV2S0wwbnlmTkhRbExpQmVUaE54TG1HVmdWSTBuT2JpRWJJOWNfYkQzNzF5b1NVNjNKMWFnSlE0UTJZLUpPdVhLams5eTFrVHotbXZ2VWpNS3JmeUFLTnFiQ0VwV2FnZXd3QWxLLXc2UEhla0lIY1BSNkRibll4X2pCOGwtTF9JZWp3OGhiUFcxWklPcVBSdXgzZmVSYlpTNkE3cHNOUzRkdXgzd1h3?oc=5" target="_blank"
-                       rel="noopener noreferrer">Nvidia delays 10-Q report after revealing a breakdown in internal safeguards. What else don&#x27;t investors know? - Yahoo Finance</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxQOXY1SFh5WTdzLUp6eFJORzUwcndEQzYtYXBVZ3FFOVIwM1l5MGVQT0E5NS15QWRpZWQ1QUIzS0tJZGkwLXlPamRmTkhsSnhCNlNlTXpMR2ZYeEpFV3FQbEZxX2w2blVRLUdvdk5rTXRBcjJtNDhYUzBsT0dpMGFzYkhhX2ZPVE9TMU9xQWVmMzFpbllLa1JMbHUyY2w0YnJiWTVPWFVwUXBwajNmRF9ienlOR2M2SlM3TmdrbHMxVVVWQjl5cnJhU1NwaVZuXzJ1VS1Mcw?oc=5" target="_blank"
+                       rel="noopener noreferrer">Nvidia delays quarterly filing, citing CEO Jensen Huang&#x27;s affairs with employees - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -871,16 +933,6 @@
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOM0U1UDBKaUhjUGVFcnNUOWJOcmNhWlFvMXY5SXI4UzJBSmxiakpndm44UFhQQVRiaXRSNGFCMmdrQ2Z4YlY1QS1zOTVISzRybWUwUm9uSWFKWFRZaUZLSHNNak1VXzYwQzNvb1RnbzI5NURUeHdCZkY0S3llRzlWLUVJZTFEaHdSak1naEJ6T1Zxc3VJZGxGMEF0YkNaTmIxeFpYVXl3ZkFwVHpFVDk1bA?oc=5" target="_blank"
                        rel="noopener noreferrer">Nvidia is 2026&#x27;s worst chip stock as Micron races ahead - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 16:44:45 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxObER5QXBiVmpEenh4RXVNeHBSNTBsQWZPMkFMY1BWUUZpVnhsOWRlY2hyRGZ5TldKYzNuNWNCMmtuR1JOUWdCbVFhSDVTbWJZSHZLR2QwWWgtMTRXczhfcnpubnQteTRKa3NXb09GVjBQaUdRWDN6ZkgtRkNTWWVBRENLVUVqWkhITGFZUTYwT2FfVUwybUdncTF1VFF1emJ0Tlp1STI4RVFReG9Yem5lbDZrcWM4aVR1VXFxUWN3b1RtWExUUVJsWUJ1bw?oc=5" target="_blank"
-                       rel="noopener noreferrer">Mike Rowe: America&#x27;s AI boom may not have enough people to actually build it - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1007,36 +1059,6 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 16:56:06 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOdE1ZR3JqR2dqNDUwZVBPai1zNm5tR1hMVFJBUFA4VHhiREpYbVFDQ1JkRERiRnV3V2dKU2NkREhyV1JNMU03bE95WmpxYjhGU1ZrcE90bE4zWFo5ZzJxb19MS1lrTF9DUGhsQ2J6SGlEenFnb2FndEpsM1JGYXY3d2tkSU9pUlZwbmVMOVBHLWFrYWpwVGdZd1VkMjhkdGRkc21iT1JPTVpBMnlhaG9aTl9QR0NKUzluZlEyRks4VmU2V2xhNDVNaThn?oc=5" target="_blank"
-                       rel="noopener noreferrer">C3.ai stock plummets after AI software maker pulls revenue guidance - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 16:12:43 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxNS0NBckJVc29Qc3JNRDZRVElYVGswbW5ENDNpXzY3bFdRcTgxcUh2ZlA1SElVSUdCMTh6b3hHTUpkbjZsVFNRV1d0dWVYV1ZkOWNLNDhuejVVekFzSjhiTDRZZlNLcDJ2TU93WnpFeUZHdk5uQTdfX1B3VGhUNW1OZ0k4Z29LRmZjSmZacEppajlMTmVLM1JBb0syTWoxN2w3bXBrd3RUcWNWRXhrSU1CaFdpNGh5bWhuSjEwZEE1VmtvR2xjcHVKVGtPTERoZUlWMXk4bkdTcldiNEE2eWUw?oc=5" target="_blank"
-                       rel="noopener noreferrer">Zcash is flying as AI and quantum warnings rattle crypto — and bitcoin sinks to 2-year low - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 13:46:10 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOaTU5ZnVaZWFuR3c0Y2JGemYyOUg5M2Jhc1plTng1QWR0b2ZSU1g1dkFOdkVoYU1jeHVGV0FpVHgyY2RtVndQYS02amVWdS14bmozSGFmNHlteWJsYUdrU2hrVFR1TEpwTXdUcDdFNUFyS0h0NTBCbnVkWVR5dWpPYUc1akJuM1JXRC1LSmMyRF9UVW50X3ZJ?oc=5" target="_blank"
-                       rel="noopener noreferrer">Bitcoin plunges to two-year low after NSA warns AI discoveries threaten cryptography - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Thu, 03 Dec 2026 11:00:00 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQWHdKSDdOT3N2b2RndVhycEh4UHdNV3FBODNDNFVLUXZiMWw4bjVYWEpiT3lua0JYcWdpeFZuaHY4OHdFYWpJR2lKc0ItYUVQTjlVNzk1S05VcnVuUzR3ajU1ZzF4eWNNczJFMTZUUkFvTjQwOG1rMFRYZmxkc3FuWVVGU29OcTBUZ2o4NDExWlpwd0lyc3Nla3doczZOSm5LZjFRdGZFeE1pbnZCdi1XUjQzMFY?oc=5" target="_blank"
@@ -1064,6 +1086,16 @@
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Thu, 11 Mar 2010 08:00:00 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE43dG5meVMtTUZsN3o3X3c0clU3Q3QzRDBnay02QUtUU0pZd2N1QWpnM0lZQll0c3Y3NlJpSHI3UTlUTFhMX0xFNi1TWEFDdw?oc=5" target="_blank"
+                       rel="noopener noreferrer">Direxion Daily Semiconductor Bull 3X Shares (SOXL) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
                 </div>
             </section>
             
@@ -1075,17 +1107,87 @@
                         <p class="eyebrow">MARKET INTELLIGENCE</p>
                         <h2>Other Market News</h2>
                     </div>
-                    <span class="section-count">100 stories</span>
+                    <span class="section-count">94 stories</span>
                 </div>
                 <div class="news-grid">
                     
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Mon, 07 Dec 2026 07:21:00 GMT</span>
+                        <span>Mon, 07 Dec 2026 12:22:50 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPRTh2NW1ZNXI1REtwN3dxcllEX2s1Y25INHZrOXVwdFVjbFJ4WkNpcFRTek0tS0lSOW5sX2xobjJqSFZWbUtIT3IwdDcyX0JVa04tWFlkaEU4VzdlclZQcjhTWUg1ZXpJSzRIeWRKRHVqaUszMDZVZ1h3cjlXb1JadzAtNzJPLXVkbVE?oc=5" target="_blank"
-                       rel="noopener noreferrer">US stock markets to launch overnight trading late Sunday - Yahoo! Finance Canada</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxOeEM0OTFvQ3c1RnhaNG1wU1B4QnJsVlNqMjhwU3dTejg1TVZOVi1EamdoQ0JPVjBoa0ZuVlR2bTdFV0k3eDY1dzZPQ00wZ2l2YWJwZUhkY2J3emtwRnZLMUZxUERPdU4xZ1M1US1zMnhDODlpTWpHZ1hxN0lhbnNsb2NYcnE5NlRHdGhZSmgzMUd5RlptLVcycmpETlJrdzd6ckNQTndkZ0RTVmw5V0s2Uzljdy15U1RJaGNfMTZTdGtGZkdsU3J1QTRrN21xVGxaUDBOa2JyOXRMUFNVYUVBSVZINnA?oc=5" target="_blank"
+                       rel="noopener noreferrer">Is Apple the new Coca-Cola? Wall Street analyst gives tech stock a surprising new label. - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 12:12:04 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxQck5pT3RsQVN4Wmw0SjJJRFpnUnJfS2lvc01DSnJGMmJjaDBGa09SeENTekVfaHFuLUs5cF9xRXF6NDdXN1FwSUNlWUFKZGdGSlVtR2E2NjVCbWpJMldJNHZzTmRQRk9PMi1VaUxxaTdvbjhOb1FiNFljcy1ySkYySWluTndtaVZ0eGpvRHE0Wld4OGdLcmtta25pRlpWRFVMeTMxdg?oc=5" target="_blank"
+                       rel="noopener noreferrer">Tesla and SpaceX call off merger talks - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Mon, 07 Dec 2026 17:30:48 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/stocks/news/divis-laboratories-among-6-stocks-hitting-52-week-highs-stock-rallies-up-to-25-in-a-month/slideshow/136528522.cms" target="_blank"
+                       rel="noopener noreferrer">Divis Laboratories among 6 stocks hitting 52-week highs; stock rallies up to 25% in a month</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 11:33:02 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQdlFSMXd0TmYtMy1lemNmZ0hEaEF5RGZkc0RDSEI5TkhBVks3Y0pUZFBfMEF1c0p2WVFMN2RtQmFGVEVZbHZmVWtLN3ZpZkhFMUxJdmYxc0p2dy1ZZ0Q4b2h6bXkxandHUk11Uk5Ock1zSlRaUDFNdmJpbHB5Yzl2bWItVWNQYzNRMDlPeEVxVjJhOTROMVhj?oc=5" target="_blank"
+                       rel="noopener noreferrer">1 Stock-Split Candidate to Buy Before 2027 - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 11:05:46 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaGFkSWdqVS12SFFDTlUyQWkwbk9yOW1XSGNoVGQxVzdSVUJybFNEa2dLTWtwSkllWmJYTUR2TzhHTTZrU0FWeThHUy0zMHBlM3NiNEFBTEc3MkRkQTJVT1liel9rajRmMTZqb2t3cGc5R0FJUDFrTC1BSHYzTzJzeUdYWEVISEdoX01DdWZwV0JGRlNydEtBbDhLVnFJZWR5RlVYcXlSeEZMWjBZT2tCR0I5MFl5dF83M0hXcDRmQlVoZXpHWElBTVlkOG1KSWlGeHpaVE1SMG9GZw?oc=5" target="_blank"
+                       rel="noopener noreferrer">Bitcoin crash: Deutsche Bank says watch these 3 things before the sell-off ends - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 10:52:51 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPZnMwRGlXOHNZcGVROVp1TnhyaVZnbDJZX1U5aDF4bWdQNXhSUDFsOVlPS2duZndONE84Nm1WOWROTVNFaWFGSHJmdllORmdPUWgxSURzQ1g1VkdTNmQtZjE3b2R2SW5XT3ZkZF9YNmFTQ0hTaXFJVjRZU0ZyY0t1TTlKT0o3RjdJSEIwMFVRYk9JQWozazZQNHVpN1c0YzJtaWp4bDA5S0lIby1zdUNqTXVmbmtiVkVVdlRZS1h0OUI2QQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Microsoft stock is getting crushed. OpenAI&#x27;s slowdown may be to blame - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 09:24:28 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpVTJIYnhWcW1kNFFKTHNoajhPeE9zSW9lTElhZkZvcEo3MExtQnpIZjBRek95cWJ0XzRKMzBtMHh0Ty1SYVRESUxfRTJ4Zw?oc=5" target="_blank"
+                       rel="noopener noreferrer">META_TITLE_QUOTE - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 09:10:02 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPOXRPT3Z1RGN3bW1CVjBWX3UzQ0pJZWcwdlJUQTJkOTlVQ2pLUnRrSy1NRXZxUEtFczU5Y3VJcnBEQWpvRGx3R2pYLWstU1F5Zlg1YnoxS0w5em93dWlnT1ZlTG52RGhSREhqVDNJdEp0RUd0OHNXcGVyU1hpekNyYjJfeEtyN2pLcG5Vb3pjb3FqVmNwazVGSjI4RQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Here&#x27;s What Tesla Shares Could Be Worth After a SpaceX Merger - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1141,6 +1243,16 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 07 Dec 2026 04:04:00 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxQbHZpbjNNSVZxaDhRY2ZKNGx6czI2d1ZtMTZpZV9Md2NZVXd3YjZueDhuRGtLTFB4cHYyVklXeFg1eHk4YVFYeTdQTjlOTVUzN0duekkzVjhKOUhRU29oMVhHcHZFUUptTm94RmptQmdNcjJtWnd4NlVMbGhCbEhvRXJtSVlLUU05X3RwZjUzWUI2aFpBV3RFUXV3?oc=5" target="_blank"
+                       rel="noopener noreferrer">US stock exchanges take major step toward around-the-clock trading - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
                         <span class="source-name">Economic Times Markets</span>
                         <span>Mon, 07 Dec 2026 09:25:41 +0530</span>
                     </div>
@@ -1165,7 +1277,7 @@
                         <span>Mon, 07 Dec 2026 08:46:46 +0530</span>
                     </div>
                     <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/news/dow-jones-today-live-updates-us-stock-market-nasdaq-sp-500/liveblog/136513746.cms" target="_blank"
-                       rel="noopener noreferrer">US exchanges expand stock trading to 23 hours a day: US Stock Market Live Updates</a>
+                       rel="noopener noreferrer">Elon Musk&#x27;s Tesla, SpaceX call off merger talks, shares fall: US Stock Market Live Updates</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1242,20 +1354,10 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Mon, 07 Dec 2026 01:53:00 GMT</span>
+                        <span>Mon, 07 Dec 2026 00:56:00 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxNTFIwcUM0bVVKZHZNUUw5bjVXLW1FdVVab0oyV3dsLTk4bTB2a1ZwZXRjZnZtX1RhWVZVVmhNZlJGb2hqbC0tTjZnQlI2OUNPNllJQ0NfcWxja1lnTkhaNW1SU052QW5yT2diLW5BVHg0QzJCQWxKa1AzSW14blF1emVlOHQtTER3OV9TQm5sTGNqVmlC?oc=5" target="_blank"
-                       rel="noopener noreferrer">Elon Musk Calls SpaceX’s GPU Rental Offers ‘Eye-Wateringly High’ — Here’s What CRWV And NBIS Are Charging - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Mon, 07 Dec 2026 00:55:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNMzNEMGNXMkpJX1J3aF9OVHBkdU1iOWcwS2pXUG16QS1qejV6RmVQcVREdHo3dzFxWElaTTNNWF94NThyX1RKYTZINFcxWm96cEE4OW9ja25FSndRZ2tjd1V1b0RFdHhOeTZQcEs1dFg5M21lWTdBVXg1VEpuTC15ZWkzdTRHcklsc2NqcGlhMllzdGU1RHZEb01QYkU?oc=5" target="_blank"
-                       rel="noopener noreferrer">What Makes Planet Labs (PL) a Compelling Idea for 2027? - Yahoo Finance</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPd2RFNC04bTVqdUtPMEpkcmh5dFF5dVJlR3IzZWI2dk1lV0o2XzV6T1kyWUNhY0xwZG1EQW12UjR2TlhSNkNYODFKeEt1anU3VGZsSjhHRTNFeHRySkdoSjE3clJ2OTBEREFHckdmQUg0amZtMlg3cUVMRlpQZEtlVTNiQUpQbUROYWg0OXBVUTdnVHRJU3l1MDh2RQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Bitcoin rises to $46.5k after encryption fears spark crypto crash - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1282,60 +1384,20 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 21:05:02 GMT</span>
+                        <span>Sun, 06 Dec 2026 21:01:00 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxNenRLNWZlTnpqcFpxbHVzZE1LT21oZnFreGdPaFYxM1FES054b0Y4NThsNUN4dFpGRUJwa054NVp0Z2RXb2V0QXVjbFl5Y2lwMnpqMGU2RGplczNNX0lRZS1OVW5YNjM3QVpyQ2puV3dJUHRBLXUzNjZOTUM0X3FaeVluZXJySnhCejhab2dQem9SaDRJNlJ3RVRadw?oc=5" target="_blank"
-                       rel="noopener noreferrer">Costco Stock Could Reach This Price by December 2027. But That&#x27;s Not the Whole Story. - Yahoo Finance</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOUFNpYkYwNlh4SkZTZWpLNmhNWGc5RDYtT2tEczA4U2p4amUwdVp6X3BHVjFPaGN3ampGSFlvU2haOVFqV2xmVTNsbmZLYjdZX1dKeFpuejFhU25lU1NhQXpyVUdqZExDcWlROTQ3b0VfZDBoZ3g3TV9sem1qVFJqcWx0Zl9KQkFNMGMwczFZMjdLTVdNdE5EZA?oc=5" target="_blank"
+                       rel="noopener noreferrer">SpaceX Stock: The 1 Thing Keeping Me From Buying - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 19:25:02 GMT</span>
+                        <span>Sun, 06 Dec 2026 15:40:02 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxQckMxQl80cDFsX25nRWl0bEdsdXRYaUpuMTI3Z0VrY0FHZXF3REVzNnJVTFpwNURWeDc2RU5KNS1OV01wZzRXdFpjRW5NUVJoNmZyY2I5VU9Mb1VzU0FmSmpCNG5YTjNyaXFWZTdmR3RQdTI0emxINWZEUkMwNkdMbmlXNEdVdGdjcGJScE5aUklWeTc3Szd1UkRBX2M?oc=5" target="_blank"
-                       rel="noopener noreferrer">I Missed Anthropic&#x27;s Dip. Here&#x27;s Why I&#x27;m Not Chasing the Stock at $120. - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 18:31:11 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOSDU3U0llQWN1aFlPS0pxVm0xODJPYzJaU0xUbm1qNXpZMXNMMm9xWk82d0JCNUZsTGFYQ3BkVzJCY29DYnhRa3hoZVZTbXBwWVBUYWV5U1VORTVDZEFmak1zZkVwcHdmcGhzVFBPVXd4X1p0U0VTXzBoT2VKamJ0dUYwNjk4SXg3RDVuRVBWNXFQaV9fbEZqQ2d3?oc=5" target="_blank"
-                       rel="noopener noreferrer">Bank of America’s New Patent Names the XRP Ledger: Could It Create Demand for XRP? - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 15:20:44 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOM2hIVHpRcjBXSEZLaHlQUzFvU3hLUWVOTGQwTVZGZUJiSzN4SmpQMmhUT3Ywb1JkMzktb25ieGRCcjAzY1ZfRm9QUG43Mmg1QjZ1ZUtZVGtEcW1ZUnpGcHMxRHI1V1dGQlZEbUtHVU4ySnVOWmVYSDIwQVk0MkJsNVhEekN1M3NPaHFsOG81aEdtNm03Wlp5enZGYWw3UjRzZ2Z1WXhZQQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">SpaceX Stock Lands New Opportunity as JPMorgan Could Test Starlink - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 15:03:31 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQN3E3X0YwaTNFQ21pZ1pVVjVZRk5ZQVMzWmpUbGF6Sy1YNVU0TWZyallucjlUMTlHN3ZHUEFwckNDcXQ0MDJGWjZqRXRDVk1Sck85VWFOS3I2ZTh0UGxjWkNES09ueklMczR6TlMwVEgxczVDVG9OTWNmdnZNXzNGUkRKSUx2RElpZmJKZk0td1dmV3FmU3NHUE13bVhiR2FF?oc=5" target="_blank"
-                       rel="noopener noreferrer">In 1967, Warren Buffett Paid Berkshire Shareholders 10 Cents a Share. It Was the Only Dividend He Ever Paid - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 14:50:02 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilwFBVV95cUxQLWgzTlVvVVVwVDF6MVJRUkVuZDFGdEdFR1RKTmZxQ3BTRUF3bzFKYkRCa3JoZG1oMENnVjQyS2xvNE43NVRoYk9UWko2Qk9JZ1d6QmRyZ2pMOVdKTUR2LXRCdy1heEhYb3k0emVjUERxZklQd0NWcWxRaW1zNWhqTzVDZGwtcjhEOUxfSEU5aGNaOVRVVHc4?oc=5" target="_blank"
-                       rel="noopener noreferrer">Tech Sell-Off: The 1 &quot;Magnificent Seven&quot; Stock Most Likely to Double by 2030 - Yahoo Finance</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxNNHpNSkF5a3dLN3RISWJ5NzBURHpiaExwOU9pY1JESjZidHBMNGRRQkRjTURia3oybFRPVElScVAtWURKdUpZV1AybEtxZnI5VnE3ZjhyOGJkZmtZSVFMRWEyX3dFRURGNjU5Q203em9XXzlvUGc3eXNqMFRjS1BEdURQdzFWWl9EUGtEdGEzRVozSE9halRRVWhOcy12c252VVE?oc=5" target="_blank"
+                       rel="noopener noreferrer">This Cybersecurity Stock Just Topped Wall Street&#x27;s Expectations, and It&#x27;s Still Much Cheaper Than CrowdStrike and Palo Alto Networks - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1361,16 +1423,6 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 10:15:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPelNOcEs0QldyMEhDVWItTURrOUpOOXZSVmlmdUxXRU1xYjB4aTJxRFQwVUZrZmFYaDZMU3Z1MVFDQnAwbmd5UERUNi02WTB3SGltV0Fzd2wwN0w0ZTNIcVdZM25kM2FDbHRPRWNrc016T01RTGpoSE8xZVVMenByWldqT1JYeUlrNHotR2dwRV9reVA4Vkh5N0p3?oc=5" target="_blank"
-                       rel="noopener noreferrer">Warren Buffett returned 6,000,000% for investors over 60 years — his 5 biggest wins and what you can learn from each one - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">Economic Times Markets</span>
                         <span>Sun, 06 Dec 2026 14:19:50 +0530</span>
                     </div>
@@ -1391,16 +1443,6 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sun, 06 Dec 2026 06:04:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMingFBVV95cUxQZXpHSGlreTZXU0YtdTQwUEx4MlI0eFBOVnp3N3R6WTZZalVwUndVN2JYcm5fY2JNQmwxMTFIaTBHb2owV0ozWHFkZjBjZWZiR1pKWHFRcFBteDlnRG5SYVVjTFUzVnpHVS1kUmpVNWsyNjRlU25TdFlIU3U0YWdOTFpFZHRtUmRldEtxSFo1c1FJdUZFajl3VFd3a0tuUQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">Bitcoin hovers near $44k as security overhaul and mounting losses grip market - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">Economic Times Markets</span>
                         <span>Sun, 06 Dec 2026 10:00:00 +0530</span>
                     </div>
@@ -1416,6 +1458,26 @@
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPSDhhVnhPX0RfZEZpQmdsaWNad2VZTDZHblJVbGFzRk83NFJvUG5UUGRYY1dmeTlicjVoWFVKNkgtSkZ0MXg5cTY1REY0QWRIVl9aQkdUM0xsZi1ENjFLZzd2TjZwZEs2bVVlUGlRbWFuT09vd1FpdURzdGdsRDVGTFpxLS1vbklOQzYwWEc0WHhreWJBbHhBQg?oc=5" target="_blank"
                        rel="noopener noreferrer">Bitcoin Plunges Below $51,000 on Quantum Fears as Developers Race to Draft Defenses by January - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sun, 06 Dec 2026 00:17:00 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxQLUxGTE5scE5veEc4ZVk4VzFYRldOTVJXcUEwT1hxTGo3aDVJYkdGNVFzbmt6SzR5Y2RBM2xNazZ1U0lHVEdfeDNzcXUwTXk1a3ZvWnVTWWpHRE9OSURFMG5uMS1HVlprUzFTeFJTQ0FiVDNINXJhUHkzWi1fdlRCclhUdVYzRHduUjNTVG1HU3lfamM?oc=5" target="_blank"
+                       rel="noopener noreferrer">Jim Cramer Says Put Half Your Savings in Index Funds as a Hedge Against Your Own Mistakes - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sat, 05 Dec 2026 23:33:04 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMijwFBVV95cUxPT1BDa0VTYlhvQXRQeW9TY2ZVTXA5U2V1TWFZUmlUUVFhYWU5TjFLOEt5OTJ2MG5XcGdNMlpVTVhrUGxOa2hEYWExZ1V2ZFVzbFdPVEIyT0YxQXBOWXNPVDNNME5NT2YxSzZxaTFpYjgtUTg0MFRiQ0t1MnVUbUc2U2V6cXZEN1gxTXpuTkw0RQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">VTI Owns About 3,500 Stocks. This S&amp;P Fund Owns About 1,500 for the Same 0.03% Fee - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1452,16 +1514,6 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 17:01:02 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPZktaRUpPUk9PeWtUTzRrdjVPWTVIZ01PaHFTWS1MVURTbWptYU9qd0JyU0RwQVJtZ1g1LXlSal9KaHdJMHdIc09QSEpmdnNBVlFQYnpuYVVkOHdONG80bnp3VFIzSTRkWlNQTFVPZnNCTmowbGRnSS0xVF9acUJKRDlpWUNUc3JrM3kzaHlYeHdsUQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">Ripple CEO Says 2028 &#x27;No Longer Soon Enough&#x27; for Quantum-Safe XRP - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Sat, 05 Dec 2026 14:32:50 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOMGc2dmd2OXpPMWlsUFpVUmUxdmtOY1hmSmFScTA1YUpmaXdiN3JWMW1FVXRZSlppZVJkZzk4XzRfSzgxZWtOaFhhWFpVUGl5clFLSXZGR0VXeFJWZjYwWnN4S01HREF2NzlRZWU0SjFyc3dycEljZkZyYkpTenpybWtYQ2tmLUM2elc2WkRuTzRoc0FOR0U4bXJDa2VUR29DUTNfMWRXT3lQNjBOMXFQM2hhNmE?oc=5" target="_blank"
@@ -1491,21 +1543,41 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Sat, 05 Dec 2026 15:04:37 +0530</span>
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sat, 05 Dec 2026 11:02:27 GMT</span>
                     </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/slideshow/136476634.cms" target="_blank"
-                       rel="noopener noreferrer">Wall Street&#x27;s big money-makers: These 11 S&amp;amp;P 500 stocks deliver up to 759% returns in 2026</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE1JaUJWcl9nSEowX1NOYWNDSHNmZk5LUFN3UkpoaVYwLWgzMzZMQjhZYUM3OVRFTkFCUjFKdEZWbzBhQTZodkV4V1V4eGE4Q1E?oc=5" target="_blank"
+                       rel="noopener noreferrer">Berkshire Hathaway Inc. (BRK-B) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 07:34:56 GMT</span>
+                        <span>Sat, 05 Dec 2026 10:49:31 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE1Hb1I1SUt3MWw0X01vaXRWc1JzajJ2QjJQcEFaenhWM2ZhM0lEZ1hSalpsMDFKVF9NUkdGUG1mWjAtb0ktbTFCQURqNE5MNXFCTHc?oc=5" target="_blank"
-                       rel="noopener noreferrer">META_TITLE_QUOTE - Yahoo Finance</a>
+                       rel="noopener noreferrer">Bitcoin BTC (BTC-USD) Live Price, News, Chart &amp; Price History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sat, 05 Dec 2026 10:02:48 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTFBvdzI1MGZZdFFOZWh6NmMxTGtKSzRQYjVCLVFEdF9RVElJQ3NvQmF2dDNSQ0prbExjTEJxNzYwNFBGZG16TDJTb0pyV2FWQQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Cisco Systems, Inc. (CSCO) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Economic Times Markets</span>
+                        <span>Sat, 05 Dec 2026 15:04:37 +0530</span>
+                    </div>
+                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/slideshow/136476634.cms" target="_blank"
+                       rel="noopener noreferrer">Wall Street&#x27;s big money-makers: These 11 S&amp;amp;P 500 stocks deliver up to 759% returns in 2026</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1561,16 +1633,6 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 05:00:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPQmZ6ZkpndDl5M1VZSTBvTGRWOXN5S0U5NXR5N20xb1hnUC1XQ2wybFhKd25fSDUxNGNickFkN0JFS3hHbFJrZ2VYMGxHV0cyOC1QNVB4T3QwNE9pcFhKaXdTbVdrN2VOWk15eXhHSTZrdGVSckdueFZ3NnNhZGNseUdzbFZvMER5OW9sak9KNlFZZXhTWlhjYjNSRkgzdkpqOXcyVk9aMVMzeDZDS2IxWGRrMVpIZV8yY185S1dHcHJEOC1vM2tB?oc=5" target="_blank"
-                       rel="noopener noreferrer">Little-known salary rule for Aussie workers to pay $6,000 less tax: &#x27;Worth checking&#x27; - Yahoo Finance Australia</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">Economic Times Markets</span>
                         <span>Sat, 05 Dec 2026 10:15:41 +0530</span>
                     </div>
@@ -1586,16 +1648,6 @@
                     </div>
                     <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/news/5-world-market-themes-for-the-week-ahead/articleshow/136470268.cms" target="_blank"
                        rel="noopener noreferrer">5 world market themes for the week ahead</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Sat, 05 Dec 2026 01:55:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMimwFBVV95cUxPYzRIZ2JFY0ROM09ub2NVVGVFTTYzUEdETlBzUnRGd3ZnR0lsQWRCX29qSmlVOG1qejM0Y3VjS0YydHBhWWlDOTFlRUozNXpzczVSWmNWTzEtSTNuM1JjajN2Nk5QcE5oakJzcDQ4aE1maXVPTE9RNVNzUHVscE8xc0V5OFBiR1hvVW13QzVBNXhsbHQ2TDFxbW55VQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">TSMC says it has not increased investment in Arizona factory - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1621,61 +1673,11 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Sat, 05 Dec 2026 02:10:36 +0530</span>
-                    </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/carl-icahns-firm-hits-record-low-after-report-bondholders-hire-advisers-amid-debt-selloff/articleshow/136465313.cms" target="_blank"
-                       rel="noopener noreferrer">Carl Icahn&#x27;s firm hits record low after report bondholders hire advisers amid debt selloff</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Sat, 05 Dec 2026 01:53:42 +0530</span>
-                    </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/news/oracles-five-year-cds-widens-to-new-peak-bond-yield-hits-record-high/articleshow/136465251.cms" target="_blank"
-                       rel="noopener noreferrer">Oracle&#x27;s five-year CDS widens to new peak, bond yield hits record high</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 19:48:56 GMT</span>
+                        <span>Fri, 04 Dec 2026 19:48:14 GMT</span>
                     </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxOWHphYTdxQll2VDEzR2dSV1FGcnd6bzdSQkhVdHJVc1ljNVZxc0tPXzRmZ21kR0NmTy1pLXAybUN0MTZGMnpaYmRmMl9ndTQwenRZREdKRXhtNFFKTHEyREstRzd5SzUtaC1vTFNHRllhY2phVVp0SmEwc1hyYjY2TUc5cGJVcjkyYko0TVN2RDl2RGVQekE?oc=5" target="_blank"
-                       rel="noopener noreferrer">Bitcoin falls below $50,000 as NSA quantum computing warning rattles crypto markets - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 19:25:19 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQVmhRcUxZc1phY3BWS2dOdVhQU0htSDFWUUVXTkgzWmQ1cjVtWTdhdWVjRm9ITWdNQXF1UlVYd01lazR2M051VkJPdUpqTXdvQ2NyUl9XWkFwRkpwd21iX2Q3TTRrRURIUVJHSUxNdFlrd3paUWpBV1lyT21MOGYwcDJhbHNYRU5DVWtCVU1Mc0M2VUhl?oc=5" target="_blank"
-                       rel="noopener noreferrer">Microsoft Stocks Fall 2.9% as OpenAI Revenue Report Clouds Its 27% Stake - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 19:25:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMilgFBVV95cUxOdXU4SUtveFBLTWlSTExOcTZ2cU1DZ290Z0pMdWtxd1owUktHR1FQVHVjdDRoTmFfY2ZmYXZlTXJjNnRpSW96TGRzSndrQVZXbFl0X3FQQm9xV3NNaFk4emJwMFNnNktXZWcySzBWQ1ZSSk5tQ0dLZ3Brb29PaHlaR2ZyWkZycU5QN05XTmFoNndTVXZlOVE?oc=5" target="_blank"
-                       rel="noopener noreferrer">New York loses a shot at ‘thousands of good-paying jobs’ as SK Hynix pulls the plug on a roughly $45B chip project - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 18:37:16 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOb0lPRkZDME9IT2tWTWIyV0VJSDhLUURLbXFXZDBOd29qNnhsZzhicS1yR0lTSUVrQjhHUzZCRktsMzZRSGJsekpsYUY4TXh2MVd6V0ZrandJZFhlYm5tWklLQ2VwM2gyRkNFTDdYUFlGN1NlVlBkVWxQOHBCR3NnQzE0YWZtN01oTnBiU3oxc2ZPUXJtdVJtYjd4ZVk?oc=5" target="_blank"
-                       rel="noopener noreferrer">EU reportedly to open formal probes into OpenAI and Anthropic - Yahoo Finance</a>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi7wFBVV95cUxQTVI1RGwyS2h5am15MXVLalMyNDhMd3M1TV9lX2ZRVFVZQzRqMDNieGx4Z0xUTFB6TFI0RjUydVdnOV9BRDZabmpBOGxDXzhQbzVLNjlYVVhoUUFyVVc3VDZJQmd0OWlYRnJHYTM3QjJNczRvV1l0OVlyazFyV3JlRVNiWU9tVGZaOU1YcXJqUmdGUzQ0MHd0R2paemV1V0N4UWQ1alpLR2lyN0Nyekhjem1JNFhFNDV3dndYZTVRNHZidk1fNHBWVm9NaWN2eXlNVmFlVnZiRE9TNS01b01mS3dRTDE1LTFmamVFemVqZw?oc=5" target="_blank"
+                       rel="noopener noreferrer">Republicans will try again next week to rein in Washington stock trading. They disagree on key details. - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1712,60 +1714,10 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 16:44:35 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxORnRvS0szVVVZR1B4MEJndWR4d0JUN2ticXBOVVhWUXNQZTBjMDktcmNOVnpxVEVuVjZQVktxUzZrODFJeldMR1JHOW93V25FUGtfVkNnelltN0hDRU4xcU5SbG1JMXhGdlB0dG5sZXZnTVA2Ujk2WlRpVjdNa1gtZmFJRUdHUkRRODZpRUVfbGVmcGZkTHN2T29zalZpR1pxN0NzYm40WU14Q3R1ajQwWi1OTXk4QQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">Why November&#x27;s lower unemployment rate is actually bad news - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Fri, 04 Dec 2026 21:29:42 +0530</span>
-                    </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/news/blackstone-private-credit-fund-redemption-requests-dip-in-fourth-quarter/articleshow/136459616.cms" target="_blank"
-                       rel="noopener noreferrer">Blackstone private credit fund redemption requests dip in fourth quarter</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Fri, 04 Dec 2026 21:28:06 +0530</span>
-                    </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-to-pay-8-mln-to-settle-us-sec-charges-over-microcap-ipos/articleshow/136459554.cms" target="_blank"
-                       rel="noopener noreferrer">Nasdaq to pay $8 mln to settle US SEC charges over microcap IPOs</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Economic Times Markets</span>
-                        <span>Fri, 04 Dec 2026 20:01:16 +0530</span>
-                    </div>
-                    <a class="news-title" href="https://economictimes.indiatimes.com/markets/stocks/news/ireda-board-approves-rs-2994-cr-fundraise-via-qip/articleshow/136457526.cms" target="_blank"
-                       rel="noopener noreferrer">IREDA board approves Rs 2,994 cr fundraise via QIP</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Fri, 04 Dec 2026 14:28:47 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaVI5ZTM5Tk1DTHUteU5rS016eEFfQkRBSzlCRlZTSnZoZzhMNjRiS3FZTTZsejRDakpMLUd0MENZdVdHQjl4cWhKazhaSWZhNDRnUGNRTDlRcjUwdTR3WDFENEZ1QzdCSjFXbEo4cExNX3ZwZlBZZm9Fb0ZXMWhtZTJuNkh0bjVlX0RmS0FwX3hWOHEzRzRoZnpsUk51bmJhbWdPSkdzMzE5Z0tPVUtMeU5mS0hjaDBDdEdJZEt1akk?oc=5" target="_blank"
                        rel="noopener noreferrer">November jobs report: The US lost 6,000 jobs, and previous months were revised lower - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 13:39:42 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxPREdwRWJfQlc0SmszQ01lZ0EtYlFldkpQWHJmcWJaTDRpOUpUeVk3S1plS3J2QzRUU2NxcWtwT09Fc0dTNlFUNWU0bGRFTjNEZXpsYUZhMlJrQl9JRnU2ejVaRWpSSEVsUGlMMDRLcFlXZVpnX25yaUgxVzAzNUJRSnBWY0thWmJJSTRnU3d1TVJCRXJ5ZXJTMU5oclJ5RVkwcWhtbTNRZHVjZUZQVTNnMnJuMWdjalUwVzhvaUJiVUpkaUM5eVZ6VEJ6MU5VbEpqdzZaUmdHYWtHOEk?oc=5" target="_blank"
-                       rel="noopener noreferrer">Tesla&#x27;s Elon Musk on grimy robotaxis, naps behind the wheel, and the future of bitcoin - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -1811,16 +1763,6 @@
                 
                 <article class="news-item">
                     <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Fri, 04 Dec 2026 01:22:00 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMingFBVV95cUxPODdCT2lWd185b011dlhmVFRXQ3RUaFdvbGFTOUxST3hpdWVjMUpMUXJTSl92Qmd4MWhDT3Ridmc1OHRiYXlqUk9JSHE5RmlZZWUxd2Z6bmdPZjRKOG5RRXRpVzJWclJGZHpuS25qb1Qwb19zeTdHUld4eXZBMmxXeUdXdGRaRHp3QnR5N2ROelFnWS1lN3VCSmFQUHRNQQ?oc=5" target="_blank"
-                       rel="noopener noreferrer">Anthropic to Join Nasdaq 100 at Annual Index Review - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
                         <span class="source-name">CNBC Economy</span>
                         <span>Thu, 03 Dec 2026 21:28:10 GMT</span>
                     </div>
@@ -1842,60 +1784,10 @@
                 <article class="news-item">
                     <div class="news-meta">
                         <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 20:16:02 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPNlZmNVZWRkFEVjA0LTVXeGF0UlhwYnB4X2Q5VUUxaGZTYXY0RnhkMTdZTkdIUExtU2g5X04tOTlOVERCaUNoZk1DVVlOcDExQjNWZUQ0TVpmQVNoZm5DS0wySGItMVdGNDZKQ3plRkE5akxYN095c2VOTE55MWRhUlJFTmowQ1Y5MWZUaHp6d1YwcTJzbGVjRVFEYVBWazRWUDZ4cHE2NkZlTDZ6VGQtT09HaHI0Vjl2N0FONENR?oc=5" target="_blank"
-                       rel="noopener noreferrer">Why fears over quantum computing are tanking crypto token prices - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
                         <span>Thu, 03 Dec 2026 18:01:08 GMT</span>
                     </div>
                     <a class="news-title" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQTjNsdHMyWUpZcG5oSTVSX09VSGpSRjRTWWhzWm9FRVB1N1pjSFQ1bXBncmFkZUNOUmljbXkxV1dpczZ5ZVhndDE3djk1dDh0bF91OTB1LWFDWUE1dkpFYWlfNk9jOHdOTWxPNjlqRzI3UzhPQy1kRHZtSW84TFhDSUVkQjF6bm50V2tEMmZsQW1jcTRWTWNEWncwRHhpZm02LVdWNDNvTUZLUjVwMzFlcG1CZ0djRjZGX2FJbkY3QVBkMnh5c1Z5bEFGQQ?oc=5" target="_blank"
                        rel="noopener noreferrer">Warren Buffett&#x27;s net worth was $157 billion —here&#x27;s where his fortune goes now - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 15:17:54 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOUJhSWVhLUdfc2ZuUHhqYnZKNmZmc2tLTnJnSmtLY1lyRFpVaUswR3ItZV90NVgwMDA5MDc2aThfUWQxZ2g2ZXJnVG83aWFYRndrZ25DcGQ1YlRFM0FxeTRyUGlmaS1Gdld6a3ByT2t1MVY1R0xVMWxvaDBLajVYMWRKbG5Ib1NUdkF5SFgwZWFvSDc4SW1maWNBaGM0cENtY2JCUXByOTU?oc=5" target="_blank"
-                       rel="noopener noreferrer">Bitcoin Slides and Cybersecurity Stocks Jump on Encryption Warning - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 14:03:15 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOdkloV0lGV2JDNWl0cjdPeVN4ZV9oV3dWRk4wRmVOU3U5aVBRZWFWXzlPNDZMM0tIV0MxTGRXUHo5Q3NubGdrVVpEck4xNWFxdldTV1ZtOG1kaDBpNWFsUFZWQTFkT0ltV0RPeXlwWVFhNGQydjJHdnA4cDJCYW0ySDZDRmI5NHB4cjFnU0Y1Y0w1bk9EdjBvOXRyV3ZUTm9BTTFxbDdFa0FlWUJ3T25yQncwMVo2WlJsdjRDMjhR?oc=5" target="_blank"
-                       rel="noopener noreferrer">Quantum stocks surge as encryption risk fears grip crypto market - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 13:14:39 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxObDBtb2xlVklXNENQTXdiZHY3OXV4d25JWGt6TFVvNlRxWDc1RmNUbndXX3J5NTVIdGFUY05DSnlwWW1NTl9EWW9MM3g5U2JUeUc4RzFwQnJ3ZVJmUUx6S3FfNEQ5OFVNOGhLLWxWcWtyVnpqQmdOaTdDeDA1Q2JiMVhSOFpqYU1Hcm9GeWRsWUprVXZNSHB3MUJ0cThWemNtS1NuTFFydDJ4NlBXT2RWc242X18zeEhuSnVzbEhFSkpFSldEMXoxdGd4QktVOHJvNGFubVRNU3FuWU4xdFpVYUxn?oc=5" target="_blank"
-                       rel="noopener noreferrer">What DoorDash&#x27;s $17 billion acquisition of Instacart means for delivery workers and customers - Yahoo Finance</a>
-                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
-                </article>
-                
-                <article class="news-item">
-                    <div class="news-meta">
-                        <span class="source-name">Yahoo Finance via Google News</span>
-                        <span>Thu, 03 Dec 2026 10:25:36 GMT</span>
-                    </div>
-                    <a class="news-title" href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxQZDJUWGNFVGR5QjhpTVNDUTF0NWw1WE9IWjFKeFd1Z0syWFh1ZldTQmlEUjBubW55WWFDZ2RfOURvdl9zRlNZVDJLUnZScnZVR0JERDhtMDhpY0dGa3lMYkdEZzE1U1MzNVZqTmFjRlU5dE5yN1FOaW5KdWMwem1JcW9sc1BhY0xQb21WM3RINlY4bWhnSERYNmN2ZWtISDUwV1RRX0loYThTLWN3Z3NycGRsMDMzMURoWno2ZDZpRTFORmE1ZUlYajhxV2FobDBVdVFseU5GTHhkWUxCaERBQW1XZC1PMVVyYjFxQnVZaHBnNmhkQVNjWTdKTlpkdw?oc=5" target="_blank"
-                       rel="noopener noreferrer">The NSA just issued a chilling security warning. CrowdStrike, Cloudflare and Palo Alto Networks stocks are soaring - Yahoo Finance</a>
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
@@ -2079,6 +1971,86 @@
                     <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Fri, 01 Oct 2021 18:23:07 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE4yYjVhcGtrYjZsd0NMUEVaWklBX3lGOXhHbmk0SzBHYWtsVWNxRW81QVo0Slh2VzRfczhhWkJzdEZsUGlNUlp1aVdaUTNNdw?oc=5" target="_blank"
+                       rel="noopener noreferrer">IonQ, Inc. (IONQ) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Thu, 17 Dec 2020 01:37:48 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5BdWtxQ1gwenoyVXR0bkhlRldhZzhJZ09aR1JwMnR1ckxodEY3aDlHRjk1TTN2bTE5TzJfdTZZaW5lY25xLUVEM2pySm5oUQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Fri, 28 Apr 2017 06:25:20 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE9aSUhWeElNUGdhSS1RWWFWU2IzelpJYUdjTVh2TkV1RFhkbU5ydnNTaGV2eGxfRVJJVnM1OU9rcVVvTzVaSTNrWGhnRzdYNVowSHc?oc=5" target="_blank"
+                       rel="noopener noreferrer">NASDAQ Composite (^IXIC) Charts, Data &amp; News - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Fri, 29 Jul 2016 14:35:26 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE53MklaLWlSV2JrNHpBa2pYYWg1UVVGOHE3UGxDUlZJU3RuZVYzdE1RY1A3Y0dGc1hDVXYxc3dGWm52Rk1MUlZyaXo2bllyTWxz?oc=5" target="_blank"
+                       rel="noopener noreferrer">Dow Jones Industrial Average (^DJI) Charts, Data &amp; News - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Tue, 12 Jul 2016 19:10:11 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wLXdlSm5MT0hsWEI2RjNWUHB6R3FYWEYzbi0ydDM4NGFScjNIZmYwYlpGQzRVWmdrVHJHcnRJdFdrMkxFczJqYnE2VFNWQQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Amazon.com, Inc. (AMZN) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Mon, 11 Jul 2016 00:53:50 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE4xQ1NKM2RUYWVMenRSd1BNSGJKbEUxSXprVGNBek5Wdi14M1RobEhUNkR2SER0VWpVSlFSb0pKcjcxbG5OdXRLVzNHV3dIdw?oc=5" target="_blank"
+                       rel="noopener noreferrer">Sandisk Corporation (SNDK) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Sun, 10 Jul 2016 14:05:43 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ucXRlT013TUFhTmhNV2ljVVFmanZhOXRUWDFQaXpWdGxxV2cyVzVXcDE3Q2o1a3Z1ZEl5dWk4RE93WUtnc3BMYkR2VQ?oc=5" target="_blank"
+                       rel="noopener noreferrer">Micron Technology, Inc. (MU) Stock Price, News, Quote &amp; History - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">Yahoo Finance via Google News</span>
+                        <span>Thu, 27 Mar 2014 08:14:42 GMT</span>
+                    </div>
+                    <a class="news-title" href="https://news.google.com/rss/articles/CBMiWEFVX3lxTE95Y25TSzUzNTA4dG1rLWlmamxieWk2ZUp0Zm51dUFTX2E2Q2F1WGlQNDlhdEpialN0YThuUmxMT3NtTXI5WHhvRWYyWUNGRjVHendHaldKdjc?oc=5" target="_blank"
+                       rel="noopener noreferrer">Currency converter | Currency exchange calculator - Yahoo Finance</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
+                </article>
+                
                 </div>
             </section>
             </div>
@@ -2088,7 +2060,7 @@
 
   <footer class="site-footer">
     <strong>MARKET PULSE</strong> · Independent news aggregation dashboard. Headlines link to their original publishers.
-    Market benchmark cards are placeholders until a verified market-data source is connected. News availability depends on configured RSS feeds.
+    Market quotes are sourced from Yahoo Finance and may be delayed or temporarily unavailable. They are for informational purposes only, not trading execution. News availability depends on configured RSS feeds.
   </footer>
 
   <script>
