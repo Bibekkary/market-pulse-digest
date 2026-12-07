@@ -15,7 +15,6 @@ def generate_outputs(
     now_utc = datetime.now(timezone.utc)
     updated_label = now_utc.strftime("%d %B %Y · %H:%M UTC")
     market_cards_html = build_market_cards()
-    
 
     grouped: dict[str, list[dict]] = defaultdict(list)
     for article in articles:
@@ -208,28 +207,21 @@ def generate_outputs(
     .market-card h3 {{ margin: 11px 0 4px; font-size: 17px; }}
     .market-card p {{ margin: 0; color: var(--muted); font-size: 11px; }}
     .market-card .data-note {{ margin-top: 12px; color: #71849f; font-size: 10px; }}
-    .market-card .market-value {
-    margin-top: 12px;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.8px;
-    color: #f1f6ff;
-}
-
-.market-card .market-change {
-    display: inline-block;
-    margin-top: 5px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.market-card .positive {
-    color: #38d9a4;
-}
-
-.market-card .negative {
-    color: #ff6577;
-}
+    .market-card .market-value {{
+      margin-top: 12px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      color: #f1f6ff;
+    }}
+    .market-card .market-change {{
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }}
+    .market-card .positive {{ color: #38d9a4; }}
+    .market-card .negative {{ color: #ff6577; }}
     .global-strip {{
       display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
       padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px;
@@ -338,8 +330,8 @@ def generate_outputs(
         <span class="priority-label">INDIA FIRST</span>
       </div>
       <div class="market-grid">
-    {market_cards_html}
-</div>
+        {market_cards_html}
+      </div>
     </section>
 
     <section id="global-markets">
@@ -379,7 +371,7 @@ def generate_outputs(
 
   <footer class="site-footer">
     <strong>MARKET PULSE</strong> · Independent news aggregation dashboard. Headlines link to their original publishers.
-    Market benchmark cards are placeholders until a verified market-data source is connected. News availability depends on configured RSS feeds.
+    Market quotes are sourced from Yahoo Finance and may be delayed or temporarily unavailable. They are for informational purposes only, not trading execution. News availability depends on configured RSS feeds.
   </footer>
 
   <script>
