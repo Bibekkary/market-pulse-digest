@@ -1,16 +1,22 @@
+
 feeds:
   - name: "Economic Times Markets"
     url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+
   - name: "Economic Times Infra"
     url: "https://b2b.economictimes.indiatimes.com/rss/infra"
+
   - name: "LiveMint Markets"
-    url: "https://www.livemint.com/rss/markets"
+    url: "https://www.livemint.com/rss/marketsRSS"
+
   - name: "LiveMint Industry"
-    url: "https://www.livemint.com/rss/industry"
+    url: "https://www.livemint.com/rss/industryRSS"
+
   - name: "CNBC Economy"
     url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
-  - name: "Yahoo Finance News"
-    url: "https://finance.yahoo.com/news/rssindex"
+
+  - name: "Yahoo Finance via Google News"
+    url: "https://news.google.com/rss/search?q=site:finance.yahoo.com&hl=en-US&gl=US&ceid=US:en"
 
 categories:
   Indian Markets & Macro:
@@ -26,6 +32,7 @@ categories:
     - india
     - inflation
     - gdp
+
   Indian Infrastructure & Capex:
     - infrastructure
     - railway
@@ -41,6 +48,7 @@ categories:
     - construction
     - steel
     - cement
+
   Global Markets & AI:
     - fed
     - interest rate
@@ -50,3 +58,4 @@ categories:
     - semiconductor
     - nvidia
     - data center
+
