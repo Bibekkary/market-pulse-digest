@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 from src.filter_digest import build_filtered_digest
+from src.market_data import build_market_cards
 
 
 def generate_outputs(
@@ -13,6 +14,8 @@ def generate_outputs(
 ) -> None:
     now_utc = datetime.now(timezone.utc)
     updated_label = now_utc.strftime("%d %B %Y · %H:%M UTC")
+    market_cards_html = build_market_cards()
+    
 
     grouped: dict[str, list[dict]] = defaultdict(list)
     for article in articles:
@@ -205,6 +208,28 @@ def generate_outputs(
     .market-card h3 {{ margin: 11px 0 4px; font-size: 17px; }}
     .market-card p {{ margin: 0; color: var(--muted); font-size: 11px; }}
     .market-card .data-note {{ margin-top: 12px; color: #71849f; font-size: 10px; }}
+    .market-card .market-value {
+    margin-top: 12px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #f1f6ff;
+}
+
+.market-card .market-change {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.market-card .positive {
+    color: #38d9a4;
+}
+
+.market-card .negative {
+    color: #ff6577;
+}
     .global-strip {{
       display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
       padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px;
@@ -313,11 +338,8 @@ def generate_outputs(
         <span class="priority-label">INDIA FIRST</span>
       </div>
       <div class="market-grid">
-        <article class="market-card"><div class="ticker">NIFTY 50</div><h3>National benchmark</h3><p>India's broad-market pulse</p><div class="data-note">Price feed integration planned</div></article>
-        <article class="market-card"><div class="ticker">SENSEX</div><h3>Benchmark index</h3><p>Large-cap market direction</p><div class="data-note">Price feed integration planned</div></article>
-        <article class="market-card"><div class="ticker">BANK NIFTY</div><h3>Banking sector</h3><p>Financial-sector performance</p><div class="data-note">Price feed integration planned</div></article>
-        <article class="market-card"><div class="ticker">INDIA VIX</div><h3>Market volatility</h3><p>Investor risk expectations</p><div class="data-note">Price feed integration planned</div></article>
-      </div>
+    {market_cards_html}
+</div>
     </section>
 
     <section id="global-markets">
