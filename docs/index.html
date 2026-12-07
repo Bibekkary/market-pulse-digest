@@ -1,77 +1,1269 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Market Pulse Digest</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Pulse Digest | Financial Terminal & Editorial Briefing</title>
+  
+  <!-- Google Fonts: Inter for crisp editorial headlines & JetBrains Mono for tabular terminal telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#0B0F14',
+              surface: '#111720',
+              elevated: '#161F2C',
+              border: '#1E293B',
+              text: '#F1F5F9',
+              muted: '#94A3B8',
+            },
+            editorial: {
+              bg: '#F8F7F4',
+              surface: '#FFFFFF',
+              elevated: '#F1EFEA',
+              border: '#E2DFD7',
+              text: '#111827',
+              muted: '#4B5563',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
+    /* Tabular numbers for aligned timestamps, counts, and badges */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 1.5rem 1rem 3rem;
+
+    /* Subtle pulse animation for live terminal indicator */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.8); opacity: 0; }
+      100% { transform: scale(1.8); opacity: 0; }
     }
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
     }
-    header {
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1rem;
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
     }
-    h1 { margin: 0 0 0.35rem; font-size: 1.75rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1rem;
+    ::-webkit-scrollbar-track {
+      background: transparent;
     }
-    .card h2 {
-      margin: 0 0 0.75rem;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
     }
-    .count {
-      font-size: 0.8rem;
-      color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
     }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { padding: 0.55rem 0; border-top: 1px solid rgba(148, 163, 184, 0.14); }
-    li:first-child { border-top: none; padding-top: 0; }
-    a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    a:hover { text-decoration: underline; }
-    .meta { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
-    .empty { color: var(--muted); }
+
+    /* Hide scrollbar on horizontal pill strips while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <h1>Market Pulse Digest</h1>
-      <div class="sub">Updated 2026-12-06 06:51 UTC &bull; 150 articles</div>
-    </header>
-    <section class="card"><h2>Indian Markets &amp; Macro <span class="count">46</span></h2><ul><li><a href="https://www.livemint.com/market/stock-market-news/top-dividend-yield-stocks-to-buy-in-december-2026-ongc-coal-india-among-10-shares-paying-highest-dividend-full-list-11796534952896.html" target="_blank" rel="noopener noreferrer">Top dividend yield stocks to buy in December 2026: ONGC, Coal India among 10 shares paying highest dividend | Full list</a><span class="meta">LiveMint Markets • Sun, 06 Dec 2026 11:37:44 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/stock-market-outlook-us-fed-meeting-to-fii-flows-5-factors-that-will-dictate-sensex-nifty-next-week-11796530116057.html" target="_blank" rel="noopener noreferrer">Stock market outlook: US Fed meeting to FII flows - 5 factors that will dictate Sensex, Nifty next week</a><span class="meta">LiveMint Markets • Sun, 06 Dec 2026 10:42:56 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/empower-india-among-4-penny-stocks-that-crashed-up-to-71-in-six-months/slideshow/136493244.cms" target="_blank" rel="noopener noreferrer">Empower India among 4 penny stocks that crashed up to 71% in six months</a><span class="meta">Economic Times Markets • Sun, 06 Dec 2026 09:57:33 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-silver-rates-today-6-december-will-mcx-price-rally-in-india-continue-after-us-fed-meeting-experts-views-target-11796491462827.html" target="_blank" rel="noopener noreferrer">Gold, silver rates today, 6 December: Will MCX price rally in India continue after US Fed meeting? Experts views, target</a><span class="meta">LiveMint Markets • Sun, 06 Dec 2026 07:30:26 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-price-prediction-2027-can-mcx-gold-rate-in-india-reclaim-rs-1-50-lakh-or-fall-towards-rs-1-lakh-experts-views-11796472934281.html" target="_blank" rel="noopener noreferrer">Gold price prediction 2027: Can MCX gold rate in India reclaim  ₹1.50 lakh or fall towards  ₹1 lakh? Experts&#x27; views</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 18:49:08 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/best-stocks-to-buy-tcs-axis-bank-hindustan-unilever-by-sumeet-bagadia-target-stop-loss-nifty-bank-nifty-outlook-11796468577645.html" target="_blank" rel="noopener noreferrer">Best stocks to buy: TCS, Axis Bank, Hindustan Unilever by Sumeet Bagadia | Target, stop-loss, Nifty, Bank Nifty outlook</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 17:27:36 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/jio-platforms-share-price-target-jefferies-morgan-stanley-mukesh-ambani-stock-gets-buy-calls-up-25-from-ipo-price-11796466012512.html" target="_blank" rel="noopener noreferrer">Jio Platforms share price target: Jefferies, Morgan Stanley: Mukesh Ambani stock gets buy calls, up 25% from IPO price</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 16:10:07 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/adani-power-irfc-castrol-india-mehul-kothari-of-anand-rathi-recommends-three-stocks-to-buy-under-rs-200-target-sl-11796457138211.html" target="_blank" rel="noopener noreferrer">Adani Power, IRFC, Castrol India: Mehul Kothari of Anand Rathi recommends three stocks to buy under  ₹200 | Target, SL</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 14:40:52 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/nasdaq-nyse-arca-and-more-5-us-stock-exchanges-to-trade-23-hours-a-day-from-dec-6-how-23-5-trading-will-work-11796453831848.html" target="_blank" rel="noopener noreferrer">Wall Street&#x27;s big change from Dec 6! How will 23/5 trading work for 5 US exchanges? Check new market timings in India</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 13:24:08 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/coal-india-and-infosys-among-5-stocks-with-highest-dividend-yield-check-details/slideshow/136474106.cms" target="_blank" rel="noopener noreferrer">Coal India and Infosys among 5 stocks with highest dividend yield. Check details</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 12:57:14 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/sebi-shares-detail-of-revised-market-framework-cas-f-o-trading-hours-expiry-day-settlement-check-implementation-11796450997777.html" target="_blank" rel="noopener noreferrer">SEBI shares details of revised market framework: CAS, F&amp;amp;O trading hours, expiry-day settlement; check start date</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 11:56:11 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/weekly-winners-these-7-nifty-500-stocks-delivered-double-digit-returns-of-up-to-24/slideshow/136472869.cms" target="_blank" rel="noopener noreferrer">Weekly Winners! These 7 Nifty 500 stocks delivered double-digit returns of up to 24%</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 11:37:39 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/sebis-new-cas-rules-kick-in-december-7-heres-what-fampo-traders-should-know/slideshow/136471127.cms" target="_blank" rel="noopener noreferrer">Sebi&#x27;s new CAS rules kick in December 7: Here&#x27;s what F&amp;amp;O traders should know</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 10:04:46 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/indian-equities-may-rebound-in-2027-nifty-50-seen-at-28500-as-earnings-growth-accelerates-goldman-sachs/articleshow/136470176.cms" target="_blank" rel="noopener noreferrer">Indian equities may rebound in 2027, Nifty 50 seen at 28,500 as earnings growth accelerates: Goldman Sachs</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 09:17:38 +0530</span></li><li><a href="https://www.livemint.com/industry/energy/qatar-lpg-import-strait-of-hormuz-west-asia-war-energy-11796371612234.html" target="_blank" rel="noopener noreferrer">Qatar LPG supplies to India rebound to pre-war levels</a><span class="meta">LiveMint Industry • Sat, 05 Dec 2026 06:30:41 +0530</span></li><li><a href="https://www.livemint.com/market/ipo/razorpay-heads-to-ipo-with-a-profitable-core-and-costly-new-bets-to-fund-11796378553896.html" target="_blank" rel="noopener noreferrer">Razorpay heads to IPO with a profitable core and costly new bets to fund</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 06:00:38 +0530</span></li><li><a href="https://www.livemint.com/market/pulse-of-the-street-dalal-street-shrugs-off-rbi-s-surprise-50-bps-hike-to-end-week-higher-11796387873960.html" target="_blank" rel="noopener noreferrer">Pulse of the Street: Stocks shrug off RBI’s sharp 50-bps hike, post weekly gains</a><span class="meta">LiveMint Markets • Fri, 04 Dec 2026 21:17:51 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-to-pay-8million-to-settle-us-sec-charges-over-microcap-ipo-applications/articleshow/136458201.cms" target="_blank" rel="noopener noreferrer">Nasdaq to pay $8million to settle US SEC charges over microcap IPO applications</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 20:26:19 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/chris-woods-india-portfolio-gets-a-shake-up-check-top-10-stocks-with-highest-weightage/slideshow/136457223.cms" target="_blank" rel="noopener noreferrer">Chris Wood&#x27;s India portfolio gets a shake-up. Check top 10 stocks with highest weightage</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 19:39:31 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/bonds/india-bonds-steady-shrug-off-outsized-rbi-rate-hike/articleshow/136454823.cms" target="_blank" rel="noopener noreferrer">India bonds steady, shrug off outsized RBI rate hike</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:27:30 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-proposes-allowing-banks-to-issue-general-purpose-bonds-to-raise-capital-11796385295659.html" target="_blank" rel="noopener noreferrer">RBI proposes allowing banks to issue general purpose bonds to raise capital</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 18:22:18 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-talks-aggressive-gold-lenders-falling-prices-strain-repayments-11796382281446.html" target="_blank" rel="noopener noreferrer">RBI in talks with aggressive gold lenders as falling prices strain repayments</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 17:34:05 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/rbi-hikes-rates-opens-corporate-debt-market-to-fpis-7-big-takeaways-from-mpc/slideshow/136452982.cms" target="_blank" rel="noopener noreferrer">RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 17:22:24 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms" target="_blank" rel="noopener noreferrer">Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 16:01:45 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-defends-mandatory-listing-for-large-nbfcs-amid-tata-sons-debate-11796372105616.html" target="_blank" rel="noopener noreferrer">RBI defends mandatory listing for large NBFCs amid Tata Sons debate</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 15:03:09 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-to-set-up-dedicated-help-desks-for-forex-queries-11796366248956.html" target="_blank" rel="noopener noreferrer">RBI to set up dedicated help desks for forex queries</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 13:28:48 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-plans-to-widen-account-aggregator-framework-11796365282936.html" target="_blank" rel="noopener noreferrer">RBI plans to widen account aggregator framework</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 12:21:07 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/04/rbi-india-rates-economy-inflation.html" target="_blank" rel="noopener noreferrer">India’s central bank hikes rates by a sharper-than-expected 50 basis points as inflation risks rise</a><span class="meta">CNBC Economy • Fri, 04 Dec 2026 06:03:37 GMT</span></li><li><a href="https://economictimes.indiatimes.com/markets/bonds/rbis-first-outsized-rate-hike-in-4-years-drags-indian-bonds-lower/articleshow/136442114.cms" target="_blank" rel="noopener noreferrer">RBI&#x27;s first outsized rate hike in 4 years drags Indian bonds lower</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 11:20:47 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-eases-foreign-investments-corporate-bonds-wider-access-for-banks-11796362100292.html" target="_blank" rel="noopener noreferrer">RBI eases norms for foreign investment in Indian bonds, scraps some restrictions</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 11:20:23 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/goldman-sachs-jpmorgan-and-other-wall-street-banks-see-more-upside-in-jio-platforms-after-its-bumper-ipo/articleshow/136442012.cms" target="_blank" rel="noopener noreferrer">Goldman Sachs, JPMorgan and other Wall Street banks see more upside in Jio Platforms after its bumper IPO</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 11:15:31 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/anthropics-post-ipo-comeback-7-things-to-know-about-the-stock-rally/slideshow/136441902.cms" target="_blank" rel="noopener noreferrer">Anthropic&#x27;s post-IPO comeback: 7 things to know about the stock rally</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:57:34 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-raises-key-interest-rate-second-consecutive-time-inflation-11796356132803.html" target="_blank" rel="noopener noreferrer">RBI delivers outsized 50 bps repo rate hike as inflation risks grow</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 10:05:07 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/nestle-india-share-price-live-04-dec-2026/liveblog/136440459.cms" target="_blank" rel="noopener noreferrer">Nestle India Share Price Highlights: Nestle India Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:39 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/india-62-trillion-corporate-bond-market-liquidity-gap-11796288914517.html" target="_blank" rel="noopener noreferrer">Big on size, short on buyers: Inside India’s  ₹62-trillion bond market trap</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 06:01:19 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-makes-bank-boards-accountable-for-model-risks-allows-more-flexibility-11796311128027.html" target="_blank" rel="noopener noreferrer">RBI makes bank boards accountable for AI model risks, allows more flexibility</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 22:21:24 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-sets-50-000-crore-asset-bar-for-small-finance-banks-11796309361688.html" target="_blank" rel="noopener noreferrer">RBI raises bar for small finance banks seeking universal banking upgrade</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 21:23:37 +0530</span></li><li><a href="https://www.livemint.com/industry/indias-food-warning-labels-need-a-behavior-change-push-11796270696541.html" target="_blank" rel="noopener noreferrer">India&#x27;s food warning labels face a bigger test: changing eating habits</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 15:39:01 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/rbi-proposes-lower-penalty-for-early-withdrawal-of-nbfc-deposits-11796226586596.html" target="_blank" rel="noopener noreferrer">RBI proposes lower penalty for early withdrawal of NBFC deposits</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 22:02:22 +0530</span></li><li><a href="https://www.livemint.com/industry/pernod-takes-india-to-court-amid-uk-trade-standoff-11796204093605.html" target="_blank" rel="noopener noreferrer">Pernod takes India to court amid UK trade standoff</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 15:08:39 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html" target="_blank" rel="noopener noreferrer">Euro zone inflation eases from three-year high — but rate hike still looms</a><span class="meta">CNBC Economy • Tue, 01 Dec 2026 11:23:18 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html" target="_blank" rel="noopener noreferrer">India’s economy expands 7.9%, making room for a central bank rate hike</a><span class="meta">CNBC Economy • Mon, 30 Nov 2026 11:06:32 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html" target="_blank" rel="noopener noreferrer">Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations</a><span class="meta">CNBC Economy • Mon, 30 Nov 2026 06:43:14 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/25/pce-inflation-report-october-2026.html" target="_blank" rel="noopener noreferrer">Fed’s preferred inflation gauge accelerated to 3.8% in October, raising the 2027 stakes for the central bank</a><span class="meta">CNBC Economy • Wed, 25 Nov 2026 14:18:45 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/24/consumer-confidence-november-election-midterm.html" target="_blank" rel="noopener noreferrer">Consumer confidence shoots up after Democrats&#x27; midterm victories — though inflation worries persist</a><span class="meta">CNBC Economy • Tue, 24 Nov 2026 18:34:43 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/20/japan-inflation-cpi-october.html" target="_blank" rel="noopener noreferrer">Japan core inflation soars to highest this year as energy subsidy expiry pushes up consumer prices</a><span class="meta">CNBC Economy • Fri, 20 Nov 2026 01:49:03 GMT</span></li></ul></section>
-<section class="card"><h2>Global Markets &amp; AI <span class="count">18</span></h2><ul><li><a href="https://economictimes.indiatimes.com/markets/cryptocurrency/bitcoin-tumbles-below-42000-on-ai-driven-encryption-fears/articleshow/136493011.cms" target="_blank" rel="noopener noreferrer">Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears</a><span class="meta">Economic Times Markets • Sun, 06 Dec 2026 10:10:14 +0530</span></li><li><a href="https://www.livemint.com/market/chinas-top-fund-managers-pivot-beyond-ai-after-painful-reversal-11796518629664.html" target="_blank" rel="noopener noreferrer">China’s Top Fund Managers Pivot Beyond AI After Painful Reversal</a><span class="meta">LiveMint Markets • Sun, 06 Dec 2026 06:27:09 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-silver-extend-recovery-from-15-month-lows-why-the-fed-s-next-rate-decision-is-crucial-11796477488744.html" target="_blank" rel="noopener noreferrer">Gold, silver extend recovery from 15-month lows: Why the Fed’s next rate decision is crucial</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 20:58:35 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/05/ai-job-market-hiring-workplace-changes.html" target="_blank" rel="noopener noreferrer">AI is changing the labor market — even if it’s not killing jobs</a><span class="meta">CNBC Economy • Sat, 05 Dec 2026 13:00:01 GMT</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/fed-rate-hike-seen-next-week-with-two-on-tap-in-2027/articleshow/136470286.cms" target="_blank" rel="noopener noreferrer">Fed rate hike seen next week, with two on tap in 2027</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 09:24:16 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/wall-st-week-ahead-fed-interest-rate-outlook-set-to-test-us-stocks-fragile-rebound/articleshow/136470089.cms" target="_blank" rel="noopener noreferrer">Wall Street Week Ahead: Fed interest rate outlook set to test US stocks&#x27; fragile rebound</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 09:13:11 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/crypto-rout-unlikely-to-fuel-unwind-of-stablecoin-treasury-holdings/articleshow/136465364.cms" target="_blank" rel="noopener noreferrer">Crypto rout unlikely to fuel unwind of stablecoin Treasury holdings</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 02:15:00 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/nvidia-amd-broadcom-intel-shares-tumble-up-to-14-why-are-ai-chip-stocks-sinking-again-11796407449682.html" target="_blank" rel="noopener noreferrer">Nvidia, AMD, Broadcom, Intel shares tumble up to 14%: Why are AI chip stocks sinking again?</a><span class="meta">LiveMint Markets • Fri, 04 Dec 2026 23:47:40 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/ai-breakthrough-rattles-bitcoin-why-are-fears-over-post-quantum-cryptography-triggering-a-selloff-11796398396627.html" target="_blank" rel="noopener noreferrer">AI breakthrough rattles Bitcoin: Why are fears over post-quantum cryptography triggering a sell-off?</a><span class="meta">LiveMint Markets • Fri, 04 Dec 2026 23:04:57 +0530</span></li><li><a href="https://www.livemint.com/industry/infotech/microsoft-offers-buyouts-to-60-000-staff-as-ceo-satya-nadella-flags-ai-workforce-shift-you-can-vote-with-your-feet-11796396710428.html" target="_blank" rel="noopener noreferrer">Microsoft offers buyouts to 60,000 staff as CEO Satya Nadella flags AI workforce shift: &#x27;You can vote with your feet&#x27;</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 21:30:51 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html" target="_blank" rel="noopener noreferrer">Jobs market hits the brakes with &#x27;shocking&#x27; 6,000 drop in November, clouding the picture for the Fed</a><span class="meta">CNBC Economy • Fri, 04 Dec 2026 15:52:20 GMT</span></li><li><a href="https://www.livemint.com/market/stock-market-news/mcx-gold-recovers-rs-3-300-from-days-low-silver-pares-losses-what-changed-after-us-jobs-data-ahead-of-us-fed-meet-11796397375310.html" target="_blank" rel="noopener noreferrer">MCX gold recovers  ₹3,300 from day&#x27;s low, silver pares losses; what changed after US jobs data ahead of US Fed meet?</a><span class="meta">LiveMint Markets • Fri, 04 Dec 2026 20:58:55 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html" target="_blank" rel="noopener noreferrer">World economy’s ‘buffers wearing thin’ as OECD warns AI sell-off could hamper global growth</a><span class="meta">CNBC Economy • Fri, 04 Dec 2026 13:57:27 GMT</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-fed-rate-hike-coreweave-nebius-nvidia-sentinelone-openai-spacex-anthropic-meta-tesla-treasury-yield-news-4th-december-2026/liveblog/136455914.cms" target="_blank" rel="noopener noreferrer">US market records sharp drop as Nvidia sparks fresh AI worries: Stock Market Highlights</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:56:12 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html" target="_blank" rel="noopener noreferrer">Trump says he received phone call from Warsh ahead of Fed meeting</a><span class="meta">CNBC Economy • Fri, 04 Dec 2026 13:25:44 GMT</span></li><li><a href="https://www.livemint.com/industry/human-resource/iit-placements-campus-hiring-ai-jobs-11796114100064.html" target="_blank" rel="noopener noreferrer">Pharma, health-techs make a beeline for top AI talent at IITs</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 08:00:23 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/nbfcs-turn-to-ai-to-speed-up-turnaround-time-amid-digital-marketplace-adoption-11796292639224.html" target="_blank" rel="noopener noreferrer">NBFCs turn to AI to speed up turnaround time amid digital marketplace adoption</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 05:45:15 +0530</span></li><li><a href="https://www.cnbc.com/2026/11/27/china-industrial-profits-october.html" target="_blank" rel="noopener noreferrer">China’s factories are growing profits again, but the AI boom is picking the winners</a><span class="meta">CNBC Economy • Fri, 27 Nov 2026 06:09:51 GMT</span></li></ul></section>
-<section class="card"><h2>Other Market News <span class="count">86</span></h2><ul><li><a href="https://www.livemint.com/industry/infrastructure/6460-crore-passengers-in-a-month-indian-railways-logs-festive-travel-surge-as-november-freight-hits-140-63-mt-11796537962725.html" target="_blank" rel="noopener noreferrer">64.60 crore passengers in a month! Indian Railways logs festive travel surge as November freight hits 140.63 MT</a><span class="meta">LiveMint Industry • Sun, 06 Dec 2026 12:17:56 +0530</span></li><li><a href="https://www.livemint.com/industry/infrastructure/maharashtra-govt-launches-devyaan-service-340-km-water-taxi-network-with-44-routes-across-27-locations-details-11796537704013.html" target="_blank" rel="noopener noreferrer">Maharashtra govt launches ‘Devyaan’ service: 340 km water taxi network with 44 routes across 27 locations | Details</a><span class="meta">LiveMint Industry • Sun, 06 Dec 2026 11:55:23 +0530</span></li><li><a href="https://www.livemint.com/industry/aaib-asks-dgca-to-conduct-audits-of-busiest-airports-to-ensure-adequate-time-margins-for-aircraft-landings-here-s-why-11796532261554.html" target="_blank" rel="noopener noreferrer">AAIB asks DGCA to conduct audits of busiest airports to ensure adequate time margins for aircraft landings | Here’s why</a><span class="meta">LiveMint Industry • Sun, 06 Dec 2026 10:22:06 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/wall-streets-23-hour-trading-shift-opportunity-or-a-risky-bet/videoshow/136483222.cms" target="_blank" rel="noopener noreferrer">Wall Street&#x27;s 23-hour trading shift: Opportunity or a risky bet?</a><span class="meta">Economic Times Markets • Sun, 06 Dec 2026 10:00:00 +0530</span></li><li><a href="https://www.livemint.com/industry/infrastructure/namma-metro-pink-line-underground-trial-runs-begin-in-bengaluru-check-route-interchanges-and-timeline-11796527302278.html" target="_blank" rel="noopener noreferrer">Namma Metro Pink Line underground trial runs begin in Bengaluru—check route, interchanges, and timeline</a><span class="meta">LiveMint Industry • Sun, 06 Dec 2026 09:37:47 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/best-3-stocks-to-buy-under-rs-100-sagility-websol-energy-lloyds-engineering-by-sumeet-bagadia-target-stoploss-11796478846950.html" target="_blank" rel="noopener noreferrer">Best 3 stocks to buy under  ₹100: Sagility, Websol Energy, Lloyds Engineering by Sumeet Bagadia | Target, stop-loss</a><span class="meta">LiveMint Markets • Sun, 06 Dec 2026 06:30:24 +0530</span></li><li><a href="https://www.livemint.com/industry/infrastructure/noida-international-airport-to-anchor-uttar-pradesh-s-new-services-investment-push-here-s-why-11796486676641.html" target="_blank" rel="noopener noreferrer">Noida International Airport to anchor Uttar Pradesh’s new services investment push: Here’s why</a><span class="meta">LiveMint Industry • Sat, 05 Dec 2026 23:26:36 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-price-fall-banks-seek-sudden-margin-payments-from-gold-loan-borrowers-as-ltv-limits-breached-11796479006638.html" target="_blank" rel="noopener noreferrer">Gold price fall: Banks seek sudden margin payments from gold loan borrowers as LTV limits breached</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 20:28:24 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-rallies-352-in-eight-days-as-bitcoin-tumbles-towards-50-000-can-the-precious-metal-hit-5-000-by-2027-11796468369922.html" target="_blank" rel="noopener noreferrer">Gold rallies $352 in eight days as Bitcoin tumbles towards $50,000: Can the precious metal hit $5,000 by 2027?</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 19:42:55 +0530</span></li><li><a href="https://www.livemint.com/market/wall-street-s-bitcoin-embrace-comes-with-a-35-billion-hangover-11796475174133.html" target="_blank" rel="noopener noreferrer">Wall Street’s Bitcoin Embrace Comes With a $35 Billion Hangover</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 18:22:53 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/jensen-huang-grilled-by-us-senators-confessions-chip-smuggling-unanswered-questions/videoshow/136479101.cms" target="_blank" rel="noopener noreferrer">Jensen Huang Grilled by US Senators: Confessions, Chip Smuggling &amp;amp; Unanswered Questions</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 17:05:02 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/kerala-gold-rate-today-sovereign-price-jumps-rs-3-560-to-rs-96800-11796464067226.html" target="_blank" rel="noopener noreferrer">Kerala gold rate today: Sovereign price jumps  ₹3,560 to  ₹96,800</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 16:02:12 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/rs-0-42-to-rs-85-67-multibagger-penny-stock-turns-rs-1-lakh-into-rs-2-04-crore-in-5-years-11796462509460.html" target="_blank" rel="noopener noreferrer">₹0.42 to  ₹85.67: Multibagger penny stock turns  ₹1 lakh into  ₹2.04 crore in 5 years</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 15:38:58 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/wall-streets-big-money-makers-these-11-sampp-500-stocks-deliver-up-to-759-returns-in-2026/slideshow/136476634.cms" target="_blank" rel="noopener noreferrer">Wall Street&#x27;s big money-makers: These 11 S&amp;amp;P 500 stocks deliver up to 759% returns in 2026</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 15:04:37 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-price-forecast-fxempire-sees-potential-rally-towards-rs-1-45-lakh-10-grams-as-bullion-reclaims-key-average-11796460865014.html" target="_blank" rel="noopener noreferrer">Gold price forecast: FXEmpire sees potential rally towards  ₹1.45 lakh/10 grams as bullion reclaims key average</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 14:55:57 +0530</span></li><li><a href="https://www.livemint.com/market/saudi-arabia-cuts-all-oil-prices-to-asia-for-january-2027-11796461412812.html" target="_blank" rel="noopener noreferrer">Saudi Arabia Cuts All Oil Prices to Asia for January 2027</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 14:33:32 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/concurrent-gainers-4-stocks-gain-for-5-days-in-a-row/slideshow/136474250.cms" target="_blank" rel="noopener noreferrer">Concurrent Gainers: 4 stocks gain for 5 days in a row</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 13:04:33 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/commodities/news/natural-gas-remains-range-bound-despite-seasonal-demand-surge/articleshow/136472420.cms" target="_blank" rel="noopener noreferrer">Natural gas remains range-bound despite seasonal demand surge</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 11:32:27 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/ireda-board-approves-up-to-rs-2-994-crore-fundraising-through-qip-what-does-it-mean-for-psu-shares-11796447353580.html" target="_blank" rel="noopener noreferrer">IREDA board approves up to  ₹2,994 crore fundraising through QIP. What does it mean for PSU shares?</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 11:14:42 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/lg-electronics-dr-lal-pathlabs-among-7-mid-and-small-cap-stocks-axis-securities-is-bullish-on-with-up-to-31-upside-do-you-own-any/slideshow/136472185.cms" target="_blank" rel="noopener noreferrer">LG Electronics, Dr Lal PathLabs among 7 mid and small cap stocks Axis Securities is bullish on, with up to 31% upside. Do you own any?</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 10:59:46 +0530</span></li><li><a href="https://www.livemint.com/market/commodities/gold-price-prediction-ubs-cuts-2026-target-to-rs-1-27-lakh-10-gram-after-recent-fall-but-still-bullish-for-longterm-11796446363223.html" target="_blank" rel="noopener noreferrer">Gold price prediction: Why UBS forecast note cut 2026 target to  ₹1.27 lakh/10 gms but still bullish for long-term</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 10:37:53 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/in-the-wreckage-of-crypto-a-warning-for-wall-streets-tech-boom/articleshow/136471398.cms" target="_blank" rel="noopener noreferrer">In the wreckage of crypto, a warning for Wall Street’s tech boom</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 10:37:39 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/wall-streets-23-hour-trading-shift-what-it-means-for-investors-and-the-risks-ahead/slideshow/136471294.cms" target="_blank" rel="noopener noreferrer">Wall Street’s 23-hour trading shift: What it means for investors and the risks ahead</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 10:15:41 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/berkshires-stock-after-buffett-11796445174550.html" target="_blank" rel="noopener noreferrer">Berkshire’s stock after Buffett</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 10:08:01 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/upcoming-dividend-stock-split-bonus-issue-record-dates-next-week-dec-7-11-patanjali-foods-jojo-ckk-retail-more-11796444162199.html" target="_blank" rel="noopener noreferrer">Upcoming dividend, stock split, bonus issue record dates next week, Dec 7-11: Patanjali Foods, JOJO, CKK Retail, more</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 09:58:32 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/5-world-market-themes-for-the-week-ahead/articleshow/136470268.cms" target="_blank" rel="noopener noreferrer">5 world market themes for the week ahead</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 09:23:00 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/largecap-stocks-large-cap-stocks-in-india-large-cap-stocks-to-watch-11796373300721.html" target="_blank" rel="noopener noreferrer">Four large-cap stocks with strong revenue growth in Q2FY27</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 07:00:22 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/carl-icahns-firm-hits-record-low-after-report-bondholders-hire-advisers-amid-debt-selloff/articleshow/136465313.cms" target="_blank" rel="noopener noreferrer">Carl Icahn&#x27;s firm hits record low after report bondholders hire advisers amid debt selloff</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 02:10:36 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/oracles-five-year-cds-widens-to-new-peak-bond-yield-hits-record-high/articleshow/136465251.cms" target="_blank" rel="noopener noreferrer">Oracle&#x27;s five-year CDS widens to new peak, bond yield hits record high</a><span class="meta">Economic Times Markets • Sat, 05 Dec 2026 01:53:42 +0530</span></li><li><a href="https://www.livemint.com/market/bitcoins-rout-rattles-crypto-s-pioneers-and-wall-street-buyers-11796415795592.html" target="_blank" rel="noopener noreferrer">Bitcoin’s Rout Rattles Crypto’s Pioneers and Wall Street Buyers</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 01:53:15 +0530</span></li><li><a href="https://www.livemint.com/market/dollar-drops-after-jobs-report-but-set-for-weekly-gain-11796413888411.html" target="_blank" rel="noopener noreferrer">Dollar drops after jobs report but set for weekly gain</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 01:21:27 +0530</span></li><li><a href="https://www.livemint.com/market/oil-falls-after-us-employment-declines-crude-inventories-build-11796412789256.html" target="_blank" rel="noopener noreferrer">Oil falls after US employment declines, crude inventories build</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 01:03:08 +0530</span></li><li><a href="https://www.livemint.com/market/gold-heads-for-second-weekly-gain-as-weak-us-jobs-data-eases-higher-rate-worries-11796412291381.html" target="_blank" rel="noopener noreferrer">Gold heads for second weekly gain as weak US jobs data eases higher-rate worries</a><span class="meta">LiveMint Markets • Sat, 05 Dec 2026 00:54:50 +0530</span></li><li><a href="https://www.livemint.com/market/stock-market-news/flipkart-esop-liquidity-walmart-allows-employees-to-cash-out-5-8-of-vested-options-at-rs-713-40-says-report-11796400007788.html" target="_blank" rel="noopener noreferrer">Flipkart ESOP liquidity: Walmart allows employees to cash out 5-8% of vested options at  ₹713.40, says report</a><span class="meta">LiveMint Markets • Fri, 04 Dec 2026 22:49:04 +0530</span></li><li><a href="https://www.livemint.com/market/cryptocurrency/bitcoin-falls-below-52-000-as-crypto-market-value-slips-under-2-trillion-quantum-fears-explained-11796401958967.html" target="_blank" rel="noopener noreferrer">Bitcoin falls below $52,000 as crypto market value slips under $2 trillion: Quantum fears explained</a><span class="meta">LiveMint Markets • Fri, 04 Dec 2026 22:39:13 +0530</span></li><li><a href="https://www.livemint.com/industry/real-estate/mumbai-luxury-housing-boom-why-are-buyers-looking-beyond-worli-as-premium-home-supply-rises-eightfold-decoded-here-11796395239038.html" target="_blank" rel="noopener noreferrer">Mumbai luxury housing boom: Why are buyers looking beyond Worli as premium home supply rises eightfold? Decoded here</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 22:37:59 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/blackstone-private-credit-fund-redemption-requests-dip-in-fourth-quarter/articleshow/136459616.cms" target="_blank" rel="noopener noreferrer">Blackstone private credit fund redemption requests dip in fourth quarter</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 21:29:42 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/nasdaq-to-pay-8-mln-to-settle-us-sec-charges-over-microcap-ipos/articleshow/136459554.cms" target="_blank" rel="noopener noreferrer">Nasdaq to pay $8 mln to settle US SEC charges over microcap IPOs</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 21:28:06 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/ireda-board-approves-rs-2994-cr-fundraise-via-qip/articleshow/136457526.cms" target="_blank" rel="noopener noreferrer">IREDA board approves Rs 2,994 cr fundraise via QIP</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 20:01:16 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/tax-dept-issues-uniform-clear-procedures-for-foreign-investors-to-claim-tax-treaty-benefits/articleshow/136457286.cms" target="_blank" rel="noopener noreferrer">Tax dept issues uniform, clear procedures for foreign investors to claim tax treaty benefits</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 19:59:07 +0530</span></li><li><a href="https://www.livemint.com/industry/human-resource/ficci-president-vijay-sankar-explains-why-trained-electricians-get-better-salaries-than-entry-level-engineers-11796389753920.html" target="_blank" rel="noopener noreferrer">FICCI President Vijay Sankar explains why ‘trained electricians get better salaries than entry-level engineers’</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 19:30:24 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/anthropic-to-join-nasdaq-100-what-this-means-for-the-claude-chatbot-maker/slideshow/136455428.cms" target="_blank" rel="noopener noreferrer">Anthropic to join Nasdaq-100: What this means for the Claude chatbot-maker</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:40:18 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/geojit-financial-services-launches-digital-account-opening-facility-for-nris/articleshow/136455016.cms" target="_blank" rel="noopener noreferrer">Geojit Financial Services launches digital account opening facility for NRIs</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:33:19 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/puravankara-eyes-rs-650cr-revenue-from-new-housing-project-in-bengaluru/articleshow/136454974.cms" target="_blank" rel="noopener noreferrer">Puravankara eyes Rs 650cr revenue from new housing project in Bengaluru</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:31:22 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/sattva-group-aims-rs-900-cr-revenue-from-luxury-housing-project-in-hyderabad/articleshow/136454874.cms" target="_blank" rel="noopener noreferrer">Sattva Group aims Rs 900 cr revenue from luxury housing project in Hyderabad</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:30:00 +0530</span></li><li><a href="https://www.livemint.com/industry/no-cash-no-fuel-no-flights-spicejet-grinds-to-a-halt-11796373551122.html" target="_blank" rel="noopener noreferrer">Cash-strapped SpiceJet grounds flights till Thursday to ‘realign’ services</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 18:19:47 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/divis-laboratories-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-27-in-a-month/slideshow/136454538.cms" target="_blank" rel="noopener noreferrer">Divis Laboratories among 4 stocks hitting 52-week highs; stock rallies up to 27% in a month</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 18:13:32 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/bitcoin-tests-50000-whats-behind-the-crash-who-is-gaining-and-the-road-ahead/slideshow/136453913.cms" target="_blank" rel="noopener noreferrer">Bitcoin tests $50,000: What&#x27;s behind the crash, who is gaining and the road ahead</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 17:34:23 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/03/global-economy-jobs-skills-gap.html" target="_blank" rel="noopener noreferrer">Global economy to add 89 million net new jobs by 2032 — but worker skills gap looms</a><span class="meta">CNBC Economy • Fri, 04 Dec 2026 09:46:44 GMT</span></li><li><a href="https://www.livemint.com/industry/infrastructure/not-only-vande-bharat-sleeper-daytime-vande-bharat-trains-on-varanasi-delhi-route-also-cross-100-occupancy-11796372745377.html" target="_blank" rel="noopener noreferrer">Not only Vande Bharat Sleeper: Daytime Vande Bharat trains on Varanasi–Delhi route also cross 100% occupancy</a><span class="meta">LiveMint Industry • Fri, 04 Dec 2026 14:27:59 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/us-stocks/news/why-ibm-shares-are-surging-amid-growing-encryption-concerns/slideshow/136442612.cms" target="_blank" rel="noopener noreferrer">Why IBM shares are surging amid growing encryption concerns</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 11:10:39 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/news/fiis-pare-stakes-in-19-midcap-stocks-for-4-straight-quarters-shares-crash-up-to-52-in-a-year/slideshow/136441655.cms" target="_blank" rel="noopener noreferrer">FIIs pare stakes in 19 midcap stocks for 4 straight quarters, shares crash up to 52% in a year</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:47:16 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/dr-reddys-share-price-today-live-04-dec-2026/liveblog/136440480.cms" target="_blank" rel="noopener noreferrer">Dr Reddys Share Price Highlights: Dr. Reddys Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:04:05 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/bajaj-finance-share-price-live-updates-04-dec-2026/liveblog/136440470.cms" target="_blank" rel="noopener noreferrer">Bajaj Finance Share Price Highlights: Bajaj Finance Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:52 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tech-mahindra-share-price-live-04-dec-2026/liveblog/136440464.cms" target="_blank" rel="noopener noreferrer">Tech Mahindra Share Price Highlights: Tech Mahindra Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:43 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/britannia-share-price-today-live-04-dec-2026/liveblog/136440450.cms" target="_blank" rel="noopener noreferrer">Britannia Share Price Highlights: Britannia Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:28 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/asian-paints-share-price-today-live-updates-04-dec-2026/liveblog/136440449.cms" target="_blank" rel="noopener noreferrer">Asian Paints Share Price Highlights: Asian Paints Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:27 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/grasim-inds-share-price-today-live-updates-04-dec-2026/liveblog/136440448.cms" target="_blank" rel="noopener noreferrer">Grasim Inds Share Price Highlights: Grasim Inds. Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:26 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/bajaj-auto-share-price-live-04-dec-2026/liveblog/136440442.cms" target="_blank" rel="noopener noreferrer">Bajaj Auto Share Price Highlights: Bajaj Auto Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:15 +0530</span></li><li><a href="https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/adani-ports-sez-share-price-today-live-04-dec-2026/liveblog/136440440.cms" target="_blank" rel="noopener noreferrer">Adani Ports SEZ Share Price Highlights: Adani Ports SEZ Stock Price History</a><span class="meta">Economic Times Markets • Fri, 04 Dec 2026 10:03:14 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html" target="_blank" rel="noopener noreferrer">The big November jobs report will be released Friday. Here&#x27;s what to expect</a><span class="meta">CNBC Economy • Thu, 03 Dec 2026 21:28:10 GMT</span></li><li><a href="https://www.livemint.com/industry/infrastructure/vande-bharat-sleeper-on-varanasi-delhi-route-records-106-5-occupancy-check-timings-route-and-facilities-11796304219687.html" target="_blank" rel="noopener noreferrer">Vande Bharat Sleeper on Varanasi-Delhi route records 106.5% occupancy: Check timings, route and facilities</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 19:05:52 +0530</span></li><li><a href="https://www.livemint.com/industry/media/bollywood-franchises-spread-too-thin-spinoffs-lose-steam-audiences-stories-11796195418624.html" target="_blank" rel="noopener noreferrer">Are Bollywood franchises spread too thin? Spin-offs lose steam as audiences demand stronger stories</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 10:16:56 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/cash-for-competence-state-run-banks-pay-up-for-specialists-who-may-not-stay-11796205473585.html" target="_blank" rel="noopener noreferrer">State-run banks pay a premium for niche talent but struggle to retain hires</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 06:01:12 +0530</span></li><li><a href="https://www.livemint.com/industry/ip-registrations-ibc-ibbi-bankruptcy-11796210000313.html" target="_blank" rel="noopener noreferrer">Insolvency talent pool entries dwindle even as cases rise</a><span class="meta">LiveMint Industry • Thu, 03 Dec 2026 06:00:23 +0530</span></li><li><a href="https://www.livemint.com/industry/banking/why-are-idbi-bank-employees-going-on-strike-on-december-3-what-to-know-about-the-proposed-fairfax-deal-11796234346876.html" target="_blank" rel="noopener noreferrer">Why are IDBI Bank employees going on strike on 3 December? What to know about proposed Fairfax deal</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 23:37:51 +0530</span></li><li><a href="https://www.livemint.com/industry/real-estate/inside-star-cricketer-rinku-singh-s-3-5-crore-aligarh-villa-from-luxury-interiors-to-modern-amenities-11796228851121.html" target="_blank" rel="noopener noreferrer">Inside star cricketer Rinku Singh’s  ₹3.5 crore Aligarh villa: From luxury interiors to modern amenities</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 22:29:39 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html" target="_blank" rel="noopener noreferrer">Private companies added 76,000 jobs in November, close to expectations</a><span class="meta">CNBC Economy • Wed, 02 Dec 2026 15:25:52 GMT</span></li><li><a href="https://www.livemint.com/industry/energy/bpcl-in-talks-with-saudi-aramco-to-sell-20-stake-in-proposed-andhra-refinery-project-11796209808163.html" target="_blank" rel="noopener noreferrer">BPCL in talks with Saudi Aramco to sell 20% stake in proposed Andhra refinery project</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 17:34:34 +0530</span></li><li><a href="https://www.livemint.com/industry/infrastructure/lt-wins-major-contract-for-bengaluru-airports-terminal-2-expansion-as-passenger-capacity-set-to-rise-to-45-million-11796209003143.html" target="_blank" rel="noopener noreferrer">L&amp;amp;T wins major contract for Bengaluru airport&#x27;s Terminal 2 expansion as passenger capacity set to rise to 45 million</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 16:55:24 +0530</span></li><li><a href="https://www.livemint.com/industry/ficci-chief-says-wages-catching-up-with-profits-as-hiring-picks-up-11796195759017.html" target="_blank" rel="noopener noreferrer">FICCI chief says wages catching up with profits as hiring picks up</a><span class="meta">LiveMint Industry • Wed, 02 Dec 2026 15:01:03 +0530</span></li><li><a href="https://www.cnbc.com/2026/12/02/china-north-korea-kim-jong-un-xi-jinping.html" target="_blank" rel="noopener noreferrer">North Korea vows to make China ties top foreign policy priority in historic meeting</a><span class="meta">CNBC Economy • Wed, 02 Dec 2026 09:18:21 GMT</span></li><li><a href="https://www.cnbc.com/2026/12/02/australia-gdp-q3-growth-economy-.html" target="_blank" rel="noopener noreferrer">Australia&#x27;s growth slows to more than 1-year low at 1.9% in third quarter, missing estimates</a><span class="meta">CNBC Economy • Wed, 02 Dec 2026 08:28:24 GMT</span></li><li><a href="https://www.cnbc.com/2026/12/01/trump-immigration-gdp-population-growth.html" target="_blank" rel="noopener noreferrer">Trump’s immigration crackdown is slowing the economy and shrinking the population, report says</a><span class="meta">CNBC Economy • Tue, 01 Dec 2026 19:57:38 GMT</span></li><li><a href="https://www.cnbc.com/2026/12/01/job-openings-report-october-2026.html" target="_blank" rel="noopener noreferrer">Job openings rose in October to highest level in more than two years</a><span class="meta">CNBC Economy • Tue, 01 Dec 2026 17:01:17 GMT</span></li><li><a href="https://www.cnbc.com/2026/12/01/south-korea-exports-double-as-chip-shipments-surge-265percent.html" target="_blank" rel="noopener noreferrer">South Korea exports more than double in November as chip shipments surge 265%</a><span class="meta">CNBC Economy • Tue, 01 Dec 2026 08:27:32 GMT</span></li><li><a href="https://www.cnbc.com/2026/12/01/china-investment-trump-nvidia-business-risks-.html" target="_blank" rel="noopener noreferrer">China tightens grip on outbound investment as firms grow more cautious of going abroad</a><span class="meta">CNBC Economy • Tue, 01 Dec 2026 05:07:54 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/28/saudi-arabia-vision-2030-spending.html" target="_blank" rel="noopener noreferrer">Saudi Arabia shifts Vision 2030 spending amid economic and security pressure</a><span class="meta">CNBC Economy • Sat, 28 Nov 2026 06:00:01 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/25/holiday-inflation-thanksgiving-travel-food-gifts.html" target="_blank" rel="noopener noreferrer">Even the price of toys is on the rise. How Americans are scaling back holiday plans</a><span class="meta">CNBC Economy • Fri, 27 Nov 2026 21:45:41 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/25/uae-iran-war-economy-oil.html" target="_blank" rel="noopener noreferrer">‘Ready for any storm’: UAE minister optimistic on economy as IMF lifts forecast</a><span class="meta">CNBC Economy • Fri, 27 Nov 2026 08:47:36 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/26/pablo-hernandez-de-cos-ecb-president.html" target="_blank" rel="noopener noreferrer">Spain’s Pablo Hernández de Cos set to lead European Central Bank</a><span class="meta">CNBC Economy • Fri, 27 Nov 2026 06:50:38 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/26/us-tariffs-hike-trade-agreement.html" target="_blank" rel="noopener noreferrer">U.S. tariff-hike threats pile pressure on partners to sign trade deals</a><span class="meta">CNBC Economy • Thu, 26 Nov 2026 12:46:55 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/25/kevin-warsh-greenspan-fed-rates-ai-inflation.html" target="_blank" rel="noopener noreferrer">Liesman: Why Greenspan could bet on productivity — and Warsh needs to hike</a><span class="meta">CNBC Economy • Wed, 25 Nov 2026 21:56:43 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/24/france-recession-risk-pmi.html" target="_blank" rel="noopener noreferrer">Why France is at risk of recession — and what could keep it out of one</a><span class="meta">CNBC Economy • Tue, 24 Nov 2026 11:15:30 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-trump-bessent-china.html" target="_blank" rel="noopener noreferrer">Peterson: Here’s what Bessent’s about-face on Jensen Huang reveals about Trump and China</a><span class="meta">CNBC Economy • Mon, 23 Nov 2026 21:00:59 GMT</span></li><li><a href="https://www.cnbc.com/2026/11/21/emergency-prep-spending-tech-outages.html" target="_blank" rel="noopener noreferrer">Tech outages are fueling a new doomsday economy</a><span class="meta">CNBC Economy • Sat, 21 Nov 2026 15:04:56 GMT</span></li></ul></section>
-  </div>
+
+<body class="bg-editorial-bg text-editorial-text dark:bg-terminal-bg dark:text-terminal-text font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-400">
+
+  <!-- Toast Notification Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Sticky Terminal & Editorial Header -->
+  <header class="sticky top-0 z-40 border-b border-editorial-border dark:border-terminal-border bg-editorial-surface/95 dark:bg-terminal-bg/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Primary Header Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        
+        <!-- Brand Mark & Live Pulse -->
+        <div class="flex items-center gap-3">
+          <div class="relative flex h-3 w-3 items-center justify-center">
+            <span class="live-dot relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-mono text-sm sm:text-base font-bold tracking-wider uppercase text-editorial-text dark:text-white">
+                MARKET PULSE DIGEST
+              </h1>
+              <span id="total-count-badge" class="font-mono text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 tabular-nums">
+                0 ITEMS
+              </span>
+            </div>
+            <p class="hidden sm:block text-xs text-editorial-muted dark:text-terminal-muted">
+              Curated Indian Macro, Global Markets &amp; Industry Intelligence
+            </p>
+          </div>
+        </div>
+
+        <!-- Telemetry & Controls: Last Updated, UTC/IST Toggle, Theme Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Last Updated + Timezone Toggle -->
+          <div class="flex items-center rounded-lg border border-editorial-border dark:border-terminal-border bg-editorial-elevated/70 dark:bg-terminal-surface px-2.5 py-1.5 text-xs font-mono tabular-nums">
+            <span class="hidden md:inline text-editorial-muted dark:text-terminal-muted mr-1.5">UPDATED:</span>
+            <span id="last-updated-display" class="font-medium text-editorial-text dark:text-slate-200 mr-2">--</span>
+            <button
+              id="tz-toggle-btn"
+              type="button"
+              title="Switch timestamps between IST (Asia/Kolkata) and UTC"
+              class="px-1.5 py-0.5 rounded bg-editorial-surface dark:bg-terminal-elevated border border-editorial-border dark:border-slate-700 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/50 transition-colors cursor-pointer"
+            >
+              IST
+            </button>
+          </div>
+
+          <!-- Theme Switcher (Dark Terminal / Light Editorial) -->
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Toggle Dark Terminal or Light Editorial Theme"
+            class="flex items-center gap-1.5 rounded-lg border border-editorial-border dark:border-terminal-border bg-editorial-elevated/70 dark:bg-terminal-surface px-3 py-1.5 text-xs font-mono font-medium hover:border-slate-400 dark:hover:border-slate-600 transition-colors cursor-pointer"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-4 h-4 text-slate-700 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span id="theme-label" class="hidden sm:inline">TERMINAL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Navigation Strip -->
+      <nav aria-label="Digest Categories" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5">
+        <button data-category="all" class="category-tab active-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">
+          <span>All Stories</span>
+          <span data-cat-count="all" class="font-mono text-[11px] px-1.5 py-0.2 rounded tabular-nums">0</span>
+        </button>
+        <button data-category="Indian Markets & Macro" class="category-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">
+          <span>Indian Markets &amp; Macro</span>
+          <span data-cat-count="Indian Markets & Macro" class="font-mono text-[11px] px-1.5 py-0.2 rounded tabular-nums">0</span>
+        </button>
+        <button data-category="Global Markets & AI" class="category-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">
+          <span>Global Markets &amp; AI</span>
+          <span data-cat-count="Global Markets & AI" class="font-mono text-[11px] px-1.5 py-0.2 rounded tabular-nums">0</span>
+        </button>
+        <button data-category="Other Market News" class="category-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">
+          <span>Other Market News</span>
+          <span data-cat-count="Other Market News" class="font-mono text-[11px] px-1.5 py-0.2 rounded tabular-nums">0</span>
+        </button>
+        <button data-category="saved" class="category-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z"/>
+          </svg>
+          <span>Saved / Reading List</span>
+          <span data-cat-count="saved" class="font-mono text-[11px] px-1.5 py-0.2 rounded tabular-nums">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Section 1: Top 3 "Market Movers" Strip -->
+    <section aria-labelledby="movers-heading">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-1.5 h-4 rounded-full bg-emerald-500"></span>
+          <h2 id="movers-heading" class="font-mono text-xs font-bold uppercase tracking-wider text-editorial-muted dark:text-terminal-muted">
+            Top Market Movers &amp; High-Impact Signals
+          </h2>
+        </div>
+        <span class="font-mono text-[11px] text-editorial-muted dark:text-slate-500 hidden sm:inline">
+          PINNED BRIEFING
+        </span>
+      </div>
+
+      <div id="market-movers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Section 2: Search, Source Filter Chips & Sub-Topic Bar -->
+    <section aria-label="Feed Controls" class="rounded-xl border border-editorial-border dark:border-terminal-border bg-editorial-surface dark:bg-terminal-surface p-3.5 sm:p-4 shadow-sm space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        
+        <!-- Keyword Search Input with '/' shortcut -->
+        <div class="relative flex-1 max-w-xl">
+          <svg class="w-4 h-4 text-editorial-muted dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Filter headlines, tickers, or tags (e.g. RBI, Gold, AI Chips, IPO, Nifty)..."
+            class="w-full pl-9 pr-14 py-2 rounded-lg text-sm bg-editorial-bg dark:bg-terminal-bg border border-editorial-border dark:border-terminal-border text-editorial-text dark:text-terminal-text placeholder-editorial-muted dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+          />
+          <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
+            <button id="clear-search-btn" type="button" class="hidden text-xs font-mono text-slate-400 hover:text-slate-200 px-1 cursor-pointer" title="Clear search">
+              ESC
+            </button>
+            <kbd id="search-shortcut-hint" class="font-mono text-[11px] px-1.5 py-0.5 rounded border border-editorial-border dark:border-slate-700 text-editorial-muted dark:text-slate-400 bg-editorial-surface dark:bg-terminal-elevated">
+              /
+            </kbd>
+          </div>
+        </div>
+
+        <!-- Publisher Filter Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="font-mono text-[11px] uppercase text-editorial-muted dark:text-slate-500 mr-1 shrink-0">Source:</span>
+          <button data-source="all" class="source-chip active-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">
+            All Sources
+          </button>
+          <button data-source="LiveMint" class="source-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">
+            LiveMint
+          </button>
+          <button data-source="Economic Times" class="source-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">
+            Economic Times
+          </button>
+          <button data-source="CNBC" class="source-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer">
+            CNBC
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Topic Filter Bar (Shown when viewing "Other Market News" or "All Stories") -->
+      <div id="subtopic-bar" class="pt-2.5 border-t border-editorial-border/70 dark:border-terminal-border/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="font-mono text-[11px] uppercase text-editorial-muted dark:text-slate-500 mr-1 shrink-0">Sub-Topic:</span>
+          <button data-subtopic="all" class="subtopic-chip active-subchip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer">
+            All Sub-topics
+          </button>
+          <button data-subtopic="Commodities & Gold" class="subtopic-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer">
+            Commodities &amp; Gold
+          </button>
+          <button data-subtopic="Stocks & IPOs" class="subtopic-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer">
+            Stocks &amp; IPOs
+          </button>
+          <button data-subtopic="Infrastructure & Auto" class="subtopic-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer">
+            Infrastructure &amp; Auto
+          </button>
+          <button data-subtopic="Global Macro" class="subtopic-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono transition-colors cursor-pointer">
+            Global Macro
+          </button>
+        </div>
+
+        <!-- Feed Utility Actions: Unread Only Toggle & Clear Read History -->
+        <div class="flex items-center gap-3 ml-auto">
+          <label class="inline-flex items-center gap-1.5 text-xs font-mono text-editorial-muted dark:text-terminal-muted cursor-pointer select-none">
+            <input id="unread-only-checkbox" type="checkbox" class="rounded border-slate-600 text-emerald-500 focus:ring-emerald-500 bg-transparent cursor-pointer" />
+            <span>Unread only</span>
+          </label>
+          <button id="clear-read-btn" type="button" class="text-xs font-mono text-editorial-muted hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 underline decoration-dotted underline-offset-4 transition-colors cursor-pointer">
+            Clear Read History
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Results Status Strip -->
+    <div class="flex items-center justify-between text-xs font-mono text-editorial-muted dark:text-terminal-muted px-0.5">
+      <div id="results-summary" class="tabular-nums">Showing 0 articles</div>
+      <div id="read-counter-summary" class="tabular-nums">0 read · 0 saved</div>
+    </div>
+
+    <!-- Section 3: Structured News Cards Feed -->
+    <section aria-label="News Briefing Feed">
+      <div id="news-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden rounded-xl border border-dashed border-editorial-border dark:border-terminal-border bg-editorial-surface/50 dark:bg-terminal-surface/40 p-10 text-center space-y-3">
+        <div class="font-mono text-sm font-semibold text-editorial-text dark:text-slate-200">
+          NO MATCHING DISPATCHES FOUND
+        </div>
+        <p class="text-xs text-editorial-muted dark:text-terminal-muted max-w-md mx-auto">
+          No articles match your current category, source, or keyword filters. Reset your active filters to restore the full briefing.
+        </p>
+        <button id="reset-filters-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-medium transition-colors cursor-pointer">
+          Reset All Filters
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Terminal Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-editorial-border dark:border-terminal-border text-xs font-mono text-editorial-muted dark:text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>MARKET PULSE DIGEST · AUTOMATED FINANCIAL BRIEFING TERMINAL</div>
+    <div>PRESS <span class="px-1.5 py-0.5 rounded border border-editorial-border dark:border-slate-800">/</span> TO SEARCH · STATE PERSISTED LOCALLY</div>
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * MARKET PULSE DIGEST — DATA FEED CONFIGURATION
+     * ============================================================================
+     * INTEGRATION NOTE FOR GITHUB ACTIONS / PYTHON SCRAPER:
+     * Your existing scraper can output a JSON file or directly replace `DIGEST_DATA`
+     * below during your GitHub Pages build step.
+     *
+     * Expected schema per item:
+     * {
+     *   id: string,           // Unique deterministic ID (e.g., hash of URL or slug)
+     *   title: string,        // Headline text
+     *   url: string,          // Source article URL
+     *   source: string,       // e.g., "LiveMint Markets", "LiveMint Industry", "Economic Times Markets", "CNBC Economy"
+     *   category: string,     // "Indian Markets & Macro" | "Global Markets & AI" | "Other Market News"
+     *   subtopic?: string,    // Optional: "Commodities & Gold" | "Stocks & IPOs" | "Infrastructure & Auto" | "Global Macro"
+     *   timestamp: string,    // ISO 8601 UTC timestamp (e.g., "2026-12-07T06:45:00Z")
+     *   tags?: string[],      // Optional custom tags (auto-enriched if omitted)
+     *   mover?: {             // Optional: Pin up to 3 items in the Top Market Movers strip
+     *     badge: string,      // e.g., "RATE ALERT", "VOLATILITY", "EQUITY OUTLOOK"
+     *     sentiment: "bullish" | "bearish" | "alert",
+     *     summary: string     // Concise 1-2 sentence market impact takeaway
+     *   }
+     * }
+     */
+    const DIGEST_META = {
+      generatedAt: "2026-12-07T07:30:00Z"
+    };
+
+    const DIGEST_DATA = [
+      // --- TOP 3 PINNED MARKET MOVERS ---
+      {
+        id: "mpd-001",
+        title: "RBI delivers surprise 50 bps repo rate hike to 6.75% as food inflation and rupee volatility pressure MPC",
+        url: "https://www.livemint.com/market/stock-market-news",
+        source: "LiveMint Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T06:55:00Z",
+        tags: ["RBI", "Repo Rate", "Bond Yields"],
+        mover: {
+          badge: "RATE ALERT · +50 BPS",
+          sentiment: "bearish",
+          summary: "10-year G-Sec yields jumped 14 bps to 7.18% while rate-sensitive Nifty Bank and realty stocks saw sharp intraday repricing."
+        }
+      },
+      {
+        id: "mpd-002",
+        title: "AI chipmakers rally on next-gen inference orders while Bitcoin slides 7% amid post-quantum cryptography concerns",
+        url: "https://www.cnbc.com/economy/",
+        source: "CNBC Economy",
+        category: "Global Markets & AI",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T06:20:00Z",
+        tags: ["AI Chips", "Bitcoin", "Volatility"],
+        mover: {
+          badge: "TECH & CRYPTO VOLATILITY",
+          sentiment: "alert",
+          summary: "Hyperscaler capex guidance lifted semiconductor suppliers even as leveraged crypto positions faced $640M in liquidations."
+        }
+      },
+      {
+        id: "mpd-003",
+        title: "Nifty 50 holds 24,850 support as domestic institutional inflows offset FPI selling ahead of December IPO wave",
+        url: "https://economictimes.indiatimes.com/markets",
+        source: "Economic Times Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T05:50:00Z",
+        tags: ["Nifty 50", "DII Flows", "IPO"],
+        mover: {
+          badge: "EQUITY OUTLOOK · RESILIENT",
+          sentiment: "bullish",
+          summary: "DIIs absorbed ₹4,120 Cr of net foreign outflows while ₹18,500 Cr worth of mainboard IPOs line up before year-end."
+        }
+      },
+
+      // --- INDIAN MARKETS & MACRO ---
+      {
+        id: "mpd-004",
+        title: "India 10-year sovereign bond yield spikes after MPC shifts liquidity stance back to withdrawal of accommodation",
+        url: "https://economictimes.indiatimes.com/markets/bonds",
+        source: "Economic Times Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T05:30:00Z",
+        tags: ["RBI", "G-Sec", "Liquidity"]
+      },
+      {
+        id: "mpd-005",
+        title: "FPI outflows top ₹14,200 crore in first week of December as US Treasury yields firm up",
+        url: "https://www.livemint.com/market/stock-market-news",
+        source: "LiveMint Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T05:05:00Z",
+        tags: ["FPI", "Nifty", "Flows"]
+      },
+      {
+        id: "mpd-006",
+        title: "Rupee defends 84.65/$ mark as central bank intervenes via state-run banks in NDF and spot markets",
+        url: "https://economictimes.indiatimes.com/markets/forex",
+        source: "Economic Times Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T04:40:00Z",
+        tags: ["INR/USD", "RBI", "Forex"]
+      },
+      {
+        id: "mpd-007",
+        title: "PSU banks outperform private lenders on strong Q3 credit growth and clean asset quality commentary",
+        url: "https://www.livemint.com/market/stock-market-news",
+        source: "LiveMint Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T04:10:00Z",
+        tags: ["PSU Banks", "Credit Growth", "Nifty Bank"]
+      },
+      {
+        id: "mpd-008",
+        title: "SEBI tightens F&O position limits and weekly expiry margin norms to curb retail derivative speculation",
+        url: "https://economictimes.indiatimes.com/markets/stocks/news",
+        source: "Economic Times Markets",
+        category: "Indian Markets & Macro",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T03:35:00Z",
+        tags: ["SEBI", "F&O", "Regulation"]
+      },
+      {
+        id: "mpd-009",
+        title: "India manufacturing PMI stays firmly in expansion zone at 57.4 led by export orders in engineering goods",
+        url: "https://www.livemint.com/economy",
+        source: "LiveMint Industry",
+        category: "Indian Markets & Macro",
+        subtopic: "Infrastructure & Auto",
+        timestamp: "2026-12-07T02:55:00Z",
+        tags: ["PMI", "Manufacturing", "Macro"]
+      },
+
+      // --- GLOBAL MARKETS & AI ---
+      {
+        id: "mpd-010",
+        title: "US nonfarm payrolls beat consensus at 228K, trimming odds of an aggressive Fed rate cut in Q1",
+        url: "https://www.cnbc.com/economy/",
+        source: "CNBC Economy",
+        category: "Global Markets & AI",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T05:15:00Z",
+        tags: ["US Fed", "Payrolls", "Rates"]
+      },
+      {
+        id: "mpd-011",
+        title: "Custom AI accelerator demand drives record wafer bookings at TSMC as cloud giants build sovereign clusters",
+        url: "https://www.cnbc.com/technology/",
+        source: "CNBC Economy",
+        category: "Global Markets & AI",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T04:50:00Z",
+        tags: ["AI Chips", "Semiconductors", "Capex"]
+      },
+      {
+        id: "mpd-012",
+        title: "Post-quantum encryption upgrade roadmap sparks debate across institutional crypto custodians and ETF issuers",
+        url: "https://www.cnbc.com/cryptoworld/",
+        source: "CNBC Economy",
+        category: "Global Markets & AI",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T04:15:00Z",
+        tags: ["Crypto", "Quantum", "ETFs"]
+      },
+      {
+        id: "mpd-013",
+        title: "Bank of Japan signals readiness to normalize policy further as Tokyo core CPI holds above 2.3%",
+        url: "https://www.cnbc.com/world-markets/",
+        source: "CNBC Economy",
+        category: "Global Markets & AI",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T03:20:00Z",
+        tags: ["BoJ", "Yen", "Global Rates"]
+      },
+      {
+        id: "mpd-014",
+        title: "European industrial stocks rebound as ECB hints at targeted liquidity facility for green grid capex",
+        url: "https://www.cnbc.com/europe-markets/",
+        source: "CNBC Economy",
+        category: "Global Markets & AI",
+        subtopic: "Global Macro",
+        timestamp: "2026-12-07T02:40:00Z",
+        tags: ["ECB", "Europe", "Energy"]
+      },
+
+      // --- OTHER MARKET NEWS (SUB-GROUPED FOR EASY SCANNING) ---
+      {
+        id: "mpd-015",
+        title: "Gold prices hit fresh record high of ₹79,400 per 10g on MCX amid central bank buying and rate uncertainty",
+        url: "https://www.livemint.com/market/commodities",
+        source: "LiveMint Markets",
+        category: "Other Market News",
+        subtopic: "Commodities & Gold",
+        timestamp: "2026-12-07T06:10:00Z",
+        tags: ["Gold", "MCX", "Bullion"]
+      },
+      {
+        id: "mpd-016",
+        title: "Brent crude slips below $72/bbl as OPEC+ spare capacity outweighs winter heating demand forecasts",
+        url: "https://economictimes.indiatimes.com/markets/commodities",
+        source: "Economic Times Markets",
+        category: "Other Market News",
+        subtopic: "Commodities & Gold",
+        timestamp: "2026-12-07T05:40:00Z",
+        tags: ["Crude Oil", "OPEC+", "Commodities"]
+      },
+      {
+        id: "mpd-017",
+        title: "Three mainboard tech & fintech IPOs open next week with grey market premiums signaling 22–30% listing gains",
+        url: "https://www.livemint.com/market/ipo",
+        source: "LiveMint Markets",
+        category: "Other Market News",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T05:25:00Z",
+        tags: ["IPO", "GMP", "Primary Market"]
+      },
+      {
+        id: "mpd-018",
+        title: "Indian automakers report 11% YoY surge in EV and hybrid dispatches as festive backlog clears",
+        url: "https://www.livemint.com/industry/auto",
+        source: "LiveMint Industry",
+        category: "Other Market News",
+        subtopic: "Infrastructure & Auto",
+        timestamp: "2026-12-07T04:45:00Z",
+        tags: ["Auto", "EV", "Sales"]
+      },
+      {
+        id: "mpd-019",
+        title: "Silver surges 2.8% on industrial solar panel demand and tightening COMEX warehouse inventories",
+        url: "https://economictimes.indiatimes.com/markets/commodities",
+        source: "Economic Times Markets",
+        category: "Other Market News",
+        subtopic: "Commodities & Gold",
+        timestamp: "2026-12-07T04:25:00Z",
+        tags: ["Silver", "Solar", "Commodities"]
+      },
+      {
+        id: "mpd-020",
+        title: "NHAI awards ₹16,400 crore highway EPC contracts in Q3; infrastructure order books hit multi-year highs",
+        url: "https://www.livemint.com/industry/infrastructure",
+        source: "LiveMint Industry",
+        category: "Other Market News",
+        subtopic: "Infrastructure & Auto",
+        timestamp: "2026-12-07T03:50:00Z",
+        tags: ["Infra", "NHAI", "Capex"]
+      },
+      {
+        id: "mpd-021",
+        title: "IT mid-caps rally on BFSI discretionary spending recovery in North America and GenAI deal wins",
+        url: "https://economictimes.indiatimes.com/markets/stocks/news",
+        source: "Economic Times Markets",
+        category: "Other Market News",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T03:15:00Z",
+        tags: ["IT Stocks", "GenAI", "Midcaps"]
+      },
+      {
+        id: "mpd-022",
+        title: "Copper rebounds on Shanghai inventory drawdown and grid modernization orders across Asia",
+        url: "https://www.cnbc.com/commodities/",
+        source: "CNBC Economy",
+        category: "Other Market News",
+        subtopic: "Commodities & Gold",
+        timestamp: "2026-12-07T02:30:00Z",
+        tags: ["Copper", "Metals", "Asia"]
+      },
+      {
+        id: "mpd-023",
+        title: "Commercial real estate leasing hits 52 million sq ft across top 7 Indian cities driven by GCC expansions",
+        url: "https://www.livemint.com/industry",
+        source: "LiveMint Industry",
+        category: "Other Market News",
+        subtopic: "Infrastructure & Auto",
+        timestamp: "2026-12-07T02:10:00Z",
+        tags: ["Real Estate", "GCC", "REITs"]
+      },
+      {
+        id: "mpd-024",
+        title: "Pharma exporters gain after USFDA clears two major Telangana formulations plants with zero observations",
+        url: "https://economictimes.indiatimes.com/markets/stocks/news",
+        source: "Economic Times Markets",
+        category: "Other Market News",
+        subtopic: "Stocks & IPOs",
+        timestamp: "2026-12-07T01:45:00Z",
+        tags: ["Pharma", "USFDA", "Exports"]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & LOCALSTORAGE KEYS
+     * ============================================================================
+     */
+    const STORAGE_KEYS = {
+      THEME: "mpd_theme_v1",
+      TZ: "mpd_timezone_v1",
+      BOOKMARKS: "mpd_bookmarks_v1",
+      READ_IDS: "mpd_read_ids_v1"
+    };
+
+    const state = {
+      theme: localStorage.getItem(STORAGE_KEYS.THEME) || "dark",
+      timezone: localStorage.getItem(STORAGE_KEYS.TZ) || "IST", // "IST" or "UTC"
+      bookmarks: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || "[]")),
+      readIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.READ_IDS) || "[]")),
+      activeCategory: "all",
+      activeSource: "all",
+      activeSubtopic: "all",
+      searchQuery: "",
+      unreadOnly: false
+    };
+
+    /**
+     * ============================================================================
+     * UTILITY FUNCTIONS: TIME FORMATTING, TAG ENRICHMENT & TOASTS
+     * ============================================================================
+     */
+    function saveStateToStorage() {
+      localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+      localStorage.setItem(STORAGE_KEYS.TZ, state.timezone);
+      localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify([...state.bookmarks]));
+      localStorage.setItem(STORAGE_KEYS.READ_IDS, JSON.stringify([...state.readIds]));
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto font-mono text-xs px-3.5 py-2 rounded-lg shadow-lg border border-editorial-border dark:border-slate-700 bg-editorial-surface dark:bg-terminal-elevated text-editorial-text dark:text-slate-100 transition-all duration-200 opacity-0 translate-y-2";
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 220);
+      }, 2200);
+    }
+
+    function formatRelativeTime(isoString) {
+      const target = new Date(isoString).getTime();
+      const reference = new Date(DIGEST_META.generatedAt).getTime();
+      const diffSec = Math.max(0, Math.floor((reference - target) / 1000));
+
+      if (diffSec < 60) return "just now";
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `${days}d ago`;
+    }
+
+    function formatFormattedTime(isoString, tz) {
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return isoString;
+
+      if (tz === "IST") {
+        const formatted = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(date);
+        return `${formatted} IST`;
+      } else {
+        const formatted = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "UTC",
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(date);
+        return `${formatted} UTC`;
+      }
+    }
+
+    // Derive topic tags automatically if an imported item doesn't provide tags
+    function getArticleTags(article) {
+      if (Array.isArray(article.tags) && article.tags.length > 0) {
+        return article.tags.slice(0, 2);
+      }
+      const rules = [
+        { regex: /\brbi\b|repo rate|mpc/i, tag: "RBI" },
+        { regex: /\bnifty\b|\bsensex\b/i, tag: "Nifty" },
+        { regex: /\bipo\b|listing/i, tag: "IPO" },
+        { regex: /\bgold\b|bullion|mcx/i, tag: "Gold" },
+        { regex: /\bai\b|chip|semiconductor|gpu/i, tag: "AI Chips" },
+        { regex: /\bbitcoin\b|\bcrypto\b|quantum/i, tag: "Crypto" },
+        { regex: /\bfpi\b|\bdii\b|inflow|outflow/i, tag: "Flows" },
+        { regex: /\bfed\b|treasury|yield|inflation/i, tag: "Rates" }
+      ];
+      const derived = [];
+      for (const rule of rules) {
+        if (rule.regex.test(article.title)) {
+          derived.push(rule.tag);
+          if (derived.length === 2) break;
+        }
+      }
+      return derived.length > 0 ? derived : ["Markets"];
+    }
+
+    // Derive subtopic automatically if omitted in raw scraper feed
+    function getArticleSubtopic(article) {
+      if (article.subtopic) return article.subtopic;
+      const t = article.title.toLowerCase();
+      if (/gold|silver|crude|oil|copper|commodity|bullion|mcx/.test(t)) return "Commodities & Gold";
+      if (/ipo|nifty|sensex|stock|shares|fpi|dii|it |pharma|bank/.test(t)) return "Stocks & IPOs";
+      if (/infra|auto|ev|nhai|real estate|manufacturing|pmi/.test(t)) return "Infrastructure & Auto";
+      return "Global Macro";
+    }
+
+    function getSourceBadgeClasses(source) {
+      if (source.includes("LiveMint")) {
+        return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/25";
+      }
+      if (source.includes("Economic Times")) {
+        return "bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25";
+      }
+      if (source.includes("CNBC")) {
+        return "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/25";
+      }
+      return "bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/25";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * ============================================================================
+     * THEME & TIMEZONE APPLICATION
+     * ============================================================================
+     */
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const themeLabel = document.getElementById("theme-label");
+      if (state.theme === "dark") {
+        htmlEl.classList.add("dark");
+        themeLabel.textContent = "TERMINAL";
+      } else {
+        htmlEl.classList.remove("dark");
+        themeLabel.textContent = "EDITORIAL";
+      }
+    }
+
+    function updateHeaderTelemetry() {
+      document.getElementById("total-count-badge").textContent = `${DIGEST_DATA.length} ITEMS`;
+      document.getElementById("last-updated-display").textContent = formatFormattedTime(DIGEST_META.generatedAt, state.timezone);
+      document.getElementById("tz-toggle-btn").textContent = state.timezone;
+    }
+
+    /**
+     * ============================================================================
+     * RENDERING: TOP 3 MARKET MOVERS
+     * ============================================================================
+     */
+    function renderMarketMovers() {
+      const grid = document.getElementById("market-movers-grid");
+      const movers = DIGEST_DATA.filter(item => item.mover).slice(0, 3);
+
+      grid.innerHTML = movers.map(item => {
+        const sentiment = item.mover.sentiment;
+        let badgeStyle = "bg-amber-500/15 text-amber-700 dark:text-amber-400 border-amber-500/30";
+        let borderAccent = "hover:border-amber-500/50";
+
+        if (sentiment === "bullish") {
+          badgeStyle = "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30";
+          borderAccent = "hover:border-emerald-500/50";
+        } else if (sentiment === "bearish") {
+          badgeStyle = "bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30";
+          borderAccent = "hover:border-rose-500/50";
+        }
+
+        const relTime = formatRelativeTime(item.timestamp);
+        const exactTime = formatFormattedTime(item.timestamp, state.timezone);
+
+        return `
+          <article class="group relative flex flex-col justify-between rounded-xl border border-editorial-border dark:border-terminal-border bg-editorial-surface dark:bg-terminal-surface p-4 shadow-sm transition-all duration-150 ${borderAccent}">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border ${badgeStyle}">
+                  ${escapeHtml(item.mover.badge)}
+                </span>
+                <span class="font-mono text-[11px] text-editorial-muted dark:text-slate-400 tabular-nums" title="${escapeHtml(exactTime)}">
+                  ${escapeHtml(relTime)}
+                </span>
+              </div>
+
+              <h3 class="text-sm sm:text-[15px] font-semibold leading-snug text-editorial-text dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" data-article-link="${escapeHtml(item.id)}" class="focus:outline-none">
+                  ${escapeHtml(item.title)}
+                </a>
+              </h3>
+
+              <p class="text-xs leading-relaxed text-editorial-muted dark:text-terminal-muted">
+                ${escapeHtml(item.mover.summary)}
+              </p>
+            </div>
+
+            <div class="mt-3.5 pt-2.5 border-t border-editorial-border/70 dark:border-terminal-border/80 flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded border ${getSourceBadgeClasses(item.source)}">
+                ${escapeHtml(item.source)}
+              </span>
+              <span class="font-mono text-[11px] text-editorial-muted dark:text-slate-500 tabular-nums">
+                ${escapeHtml(exactTime)}
+              </span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * ============================================================================
+     * RENDERING: COUNTS, FILTERED FEED & CARD CONTROLS
+     * ============================================================================
+     */
+    function updateCounts() {
+      const counts = {
+        all: DIGEST_DATA.length,
+        "Indian Markets & Macro": DIGEST_DATA.filter(i => i.category === "Indian Markets & Macro").length,
+        "Global Markets & AI": DIGEST_DATA.filter(i => i.category === "Global Markets & AI").length,
+        "Other Market News": DIGEST_DATA.filter(i => i.category === "Other Market News").length,
+        saved: DIGEST_DATA.filter(i => state.bookmarks.has(i.id)).length
+      };
+
+      document.querySelectorAll("[data-cat-count]").forEach(el => {
+        const key = el.getAttribute("data-cat-count");
+        el.textContent = counts[key] ?? 0;
+      });
+
+      const validReadCount = DIGEST_DATA.filter(i => state.readIds.has(i.id)).length;
+      document.getElementById("read-counter-summary").textContent = `${validReadCount} read · ${counts.saved} saved`;
+    }
+
+    function getFilteredArticles() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      return DIGEST_DATA.filter(article => {
+        // 1. Category filter
+        if (state.activeCategory === "saved") {
+          if (!state.bookmarks.has(article.id)) return false;
+        } else if (state.activeCategory !== "all") {
+          if (article.category !== state.activeCategory) return false;
+        }
+
+        // 2. Source filter
+        if (state.activeSource !== "all") {
+          if (!article.source.toLowerCase().includes(state.activeSource.toLowerCase())) return false;
+        }
+
+        // 3. Sub-topic filter
+        if (state.activeSubtopic !== "all") {
+          if (getArticleSubtopic(article) !== state.activeSubtopic) return false;
+        }
+
+        // 4. Unread only filter
+        if (state.unreadOnly && state.readIds.has(article.id)) {
+          return false;
+        }
+
+        // 5. Keyword search (title, source, category, subtopic, tags)
+        if (q) {
+          const tags = getArticleTags(article).join(" ").toLowerCase();
+          const subtopic = getArticleSubtopic(article).toLowerCase();
+          const haystack = `${article.title} ${article.source} ${article.category} ${subtopic} ${tags}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderNewsFeed() {
+      updateCounts();
+
+      const filtered = getFilteredArticles();
+      const grid = document.getElementById("news-feed-grid");
+      const emptyState = document.getElementById("empty-state");
+      const resultsSummary = document.getElementById("results-summary");
+
+      resultsSummary.textContent = `Showing ${filtered.length} of ${DIGEST_DATA.length} dispatches`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(article => {
+        const isBookmarked = state.bookmarks.has(article.id);
+        const isRead = state.readIds.has(article.id);
+        const tags = getArticleTags(article);
+        const subtopic = getArticleSubtopic(article);
+        const relTime = formatRelativeTime(article.timestamp);
+        const exactTime = formatFormattedTime(article.timestamp, state.timezone);
+
+        const readCardClasses = isRead
+          ? "opacity-60 hover:opacity-95 bg-editorial-elevated/50 dark:bg-terminal-surface/50"
+          : "bg-editorial-surface dark:bg-terminal-surface shadow-sm";
+
+        return `
+          <article data-card-id="${escapeHtml(article.id)}" class="flex flex-col justify-between rounded-xl border border-editorial-border dark:border-terminal-border p-4 transition-all duration-150 hover:border-slate-400 dark:hover:border-slate-600 ${readCardClasses}">
+            <div>
+              <!-- Top Metadata Row: Publisher Badge, Category/Subtopic, Relative + Exact Time -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono text-[11px] font-medium px-2 py-0.5 rounded border ${getSourceBadgeClasses(article.source)}">
+                    ${escapeHtml(article.source)}
+                  </span>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-editorial-elevated dark:bg-terminal-elevated text-editorial-muted dark:text-slate-400 border border-editorial-border/80 dark:border-slate-800">
+                    ${escapeHtml(article.category === "Other Market News" ? subtopic : article.category)}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 font-mono text-[11px] text-editorial-muted dark:text-slate-400 tabular-nums">
+                  <span class="font-semibold text-editorial-text dark:text-slate-300">${escapeHtml(relTime)}</span>
+                  <span class="text-slate-400 dark:text-slate-600">·</span>
+                  <span>${escapeHtml(exactTime)}</span>
+                </div>
+              </div>
+
+              <!-- Headline Link -->
+              <h3 class="text-sm sm:text-[15px] font-semibold leading-snug text-editorial-text dark:text-slate-100">
+                <a
+                  href="${escapeHtml(article.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-article-link="${escapeHtml(article.id)}"
+                  class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors focus:outline-none focus:underline"
+                >
+                  ${escapeHtml(article.title)}
+                </a>
+              </h3>
+            </div>
+
+            <!-- Footer Row: Topic Tags + Bookmark & Mark Read Actions -->
+            <div class="mt-3.5 pt-2.5 border-t border-editorial-border/60 dark:border-terminal-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${tags.map(tag => `
+                  <button
+                    type="button"
+                    data-tag-filter="${escapeHtml(tag)}"
+                    class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-editorial-bg dark:bg-terminal-bg text-editorial-muted dark:text-slate-300 border border-editorial-border dark:border-slate-800 hover:border-emerald-500/50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+                    title="Filter by ${escapeHtml(tag)}"
+                  >
+                    #${escapeHtml(tag)}
+                  </button>
+                `).join("")}
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Mark Read Toggle -->
+                <button
+                  type="button"
+                  data-toggle-read="${escapeHtml(article.id)}"
+                  title="${isRead ? "Mark as unread" : "Mark as read"}"
+                  class="inline-flex items-center gap-1 px-2 py-1 rounded-md font-mono text-[11px] border transition-colors cursor-pointer ${
+                    isRead
+                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      : "border-editorial-border dark:border-slate-800 text-editorial-muted dark:text-slate-400 hover:text-editorial-text dark:hover:text-slate-200"
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>${isRead ? "Read" : "Mark read"}</span>
+                </button>
+
+                <!-- Bookmark Toggle -->
+                <button
+                  type="button"
+                  data-toggle-bookmark="${escapeHtml(article.id)}"
+                  aria-label="${isBookmarked ? "Remove from saved list" : "Save to reading list"}"
+                  title="${isBookmarked ? "Remove from Saved" : "Save to Reading List"}"
+                  class="p-1.5 rounded-md border transition-colors cursor-pointer ${
+                    isBookmarked
+                      ? "border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                      : "border-editorial-border dark:border-slate-800 text-editorial-muted dark:text-slate-400 hover:text-amber-500"
+                  }"
+                >
+                  <svg class="w-3.5 h-3.5" fill="${isBookmarked ? "currentColor" : "none"}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * ============================================================================
+     * ACTIVE PILL STYLING HELPERS
+     * ============================================================================
+     */
+    function syncActiveFilterStyles() {
+      // Category Tabs
+      document.querySelectorAll(".category-tab").forEach(btn => {
+        const isMatch = btn.getAttribute("data-category") === state.activeCategory;
+        const badge = btn.querySelector("[data-cat-count]");
+
+        if (isMatch) {
+          btn.className = "category-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm transition-all cursor-pointer";
+          if (badge) badge.className = "font-mono text-[11px] px-1.5 py-0.2 rounded bg-black/20 text-white tabular-nums";
+        } else {
+          btn.className = "category-tab shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium text-editorial-muted dark:text-terminal-muted hover:bg-editorial-elevated dark:hover:bg-terminal-surface transition-all cursor-pointer";
+          if (badge) badge.className = "font-mono text-[11px] px-1.5 py-0.2 rounded bg-editorial-elevated dark:bg-terminal-elevated text-editorial-muted dark:text-slate-400 tabular-nums";
+        }
+      });
+
+      // Source Chips
+      document.querySelectorAll(".source-chip").forEach(btn => {
+        const isMatch = btn.getAttribute("data-source") === state.activeSource;
+        btn.className = isMatch
+          ? "source-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 transition-colors cursor-pointer"
+          : "source-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-medium bg-editorial-bg dark:bg-terminal-bg text-editorial-muted dark:text-slate-400 border border-editorial-border dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 transition-colors cursor-pointer";
+      });
+
+      // Sub-topic Chips
+      document.querySelectorAll(".subtopic-chip").forEach(btn => {
+        const isMatch = btn.getAttribute("data-subtopic") === state.activeSubtopic;
+        btn.className = isMatch
+          ? "subtopic-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/40 transition-colors cursor-pointer"
+          : "subtopic-chip shrink-0 px-2.5 py-1 rounded-md text-xs font-mono text-editorial-muted dark:text-slate-400 hover:text-editorial-text dark:hover:text-slate-200 border border-transparent hover:border-editorial-border dark:hover:border-slate-800 transition-colors cursor-pointer";
+      });
+    }
+
+    /**
+     * ============================================================================
+     * EVENT LISTENERS & INTERACTION WIRING
+     * ============================================================================
+     */
+    function initEventListeners() {
+      // Theme Toggle
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        saveStateToStorage();
+        applyTheme();
+        showToast(state.theme === "dark" ? "Switched to Dark Terminal Mode" : "Switched to Light Editorial Mode");
+      });
+
+      // Timezone Toggle (IST <-> UTC)
+      document.getElementById("tz-toggle-btn").addEventListener("click", () => {
+        state.timezone = state.timezone === "IST" ? "UTC" : "IST";
+        saveStateToStorage();
+        updateHeaderTelemetry();
+        renderMarketMovers();
+        renderNewsFeed();
+        showToast(`Timestamps set to ${state.timezone}`);
+      });
+
+      // Category Navigation Tabs
+      document.querySelectorAll(".category-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.getAttribute("data-category");
+          syncActiveFilterStyles();
+          renderNewsFeed();
+        });
+      });
+
+      // Source Chips
+      document.querySelectorAll(".source-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeSource = btn.getAttribute("data-source");
+          syncActiveFilterStyles();
+          renderNewsFeed();
+        });
+      });
+
+      // Sub-topic Chips
+      document.querySelectorAll(".subtopic-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeSubtopic = btn.getAttribute("data-subtopic");
+          syncActiveFilterStyles();
+          renderNewsFeed();
+        });
+      });
+
+      // Search Input & Clear Button
+      const searchInput = document.getElementById("search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const shortcutHint = document.getElementById("search-shortcut-hint");
+
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        const hasVal = state.searchQuery.length > 0;
+        clearSearchBtn.classList.toggle("hidden", !hasVal);
+        shortcutHint.classList.toggle("hidden", hasVal);
+        renderNewsFeed();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        shortcutHint.classList.remove("hidden");
+        renderNewsFeed();
+        searchInput.focus();
+      });
+
+      // Keyboard Shortcuts: '/' to focus search, 'Escape' to clear search
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === searchInput) {
+          if (searchInput.value) {
+            searchInput.value = "";
+            state.searchQuery = "";
+            clearSearchBtn.classList.add("hidden");
+            shortcutHint.classList.remove("hidden");
+            renderNewsFeed();
+          } else {
+            searchInput.blur();
+          }
+        }
+      });
+
+      // Unread Only Toggle
+      document.getElementById("unread-only-checkbox").addEventListener("change", (e) => {
+        state.unreadOnly = e.target.checked;
+        renderNewsFeed();
+      });
+
+      // Clear Read History
+      document.getElementById("clear-read-btn").addEventListener("click", () => {
+        if (state.readIds.size === 0) {
+          showToast("Read history is already empty");
+          return;
+        }
+        state.readIds.clear();
+        saveStateToStorage();
+        renderNewsFeed();
+        showToast("Cleared read article history");
+      });
+
+      // Reset All Filters (Empty state button)
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.activeCategory = "all";
+        state.activeSource = "all";
+        state.activeSubtopic = "all";
+        state.searchQuery = "";
+        state.unreadOnly = false;
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        shortcutHint.classList.remove("hidden");
+        document.getElementById("unread-only-checkbox").checked = false;
+        syncActiveFilterStyles();
+        renderNewsFeed();
+      });
+
+      // Event Delegation on Main Container for Bookmarks, Mark Read, Link Clicks & Tag Filters
+      document.querySelector("main").addEventListener("click", (e) => {
+        // 1. Bookmark Toggle
+        const bookmarkBtn = e.target.closest("[data-toggle-bookmark]");
+        if (bookmarkBtn) {
+          const id = bookmarkBtn.getAttribute("data-toggle-bookmark");
+          if (state.bookmarks.has(id)) {
+            state.bookmarks.delete(id);
+            showToast("Removed from Reading List");
+          } else {
+            state.bookmarks.add(id);
+            showToast("Saved to Reading List");
+          }
+          saveStateToStorage();
+          renderNewsFeed();
+          return;
+        }
+
+        // 2. Manual Mark Read / Unread Toggle
+        const readBtn = e.target.closest("[data-toggle-read]");
+        if (readBtn) {
+          const id = readBtn.getAttribute("data-toggle-read");
+          if (state.readIds.has(id)) {
+            state.readIds.delete(id);
+          } else {
+            state.readIds.add(id);
+          }
+          saveStateToStorage();
+          renderNewsFeed();
+          return;
+        }
+
+        // 3. Auto-mark as read when clicking an external headline link
+        const linkEl = e.target.closest("[data-article-link]");
+        if (linkEl) {
+          const id = linkEl.getAttribute("data-article-link");
+          if (!state.readIds.has(id)) {
+            state.readIds.add(id);
+            saveStateToStorage();
+            renderNewsFeed();
+          }
+          return;
+        }
+
+        // 4. Clicking a #tag chip filters by that keyword
+        const tagBtn = e.target.closest("[data-tag-filter]");
+        if (tagBtn) {
+          const tag = tagBtn.getAttribute("data-tag-filter");
+          searchInput.value = tag;
+          state.searchQuery = tag;
+          clearSearchBtn.classList.remove("hidden");
+          shortcutHint.classList.add("hidden");
+          renderNewsFeed();
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * BOOTSTRAP APPLICATION
+     * ============================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme();
+      updateHeaderTelemetry();
+      syncActiveFilterStyles();
+      renderMarketMovers();
+      renderNewsFeed();
+      initEventListeners();
+    });
+  </script>
 </body>
 </html>
