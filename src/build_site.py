@@ -1,6 +1,4 @@
-from pathlib import Path
-
-code = r'''from collections import defaultdict
+from collections import defaultdict
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -439,8 +437,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-'''
-
-path = Path("/mnt/data/market_pulse_build_site.py")
-path.write_text(code, encoding="utf-8")
-print(f"Created {path} ({len(code.splitlines())} lines)")
