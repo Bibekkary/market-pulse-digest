@@ -1,34 +1,10 @@
+from pathlib import Path
 
-from collections import defaultdict
+code = r'''from collections import defaultdict
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
-
 from src.filter_digest import build_filtered_digest
-
-
-def safe_url(value: str) -> str:
-    """Only allow normal HTTP and HTTPS article links."""
-    value = str(value or "").strip()
-    try:
-        parsed = urlsplit(value)
-        if parsed.scheme in ("http", "https") and parsed.netloc:
-            return escape(value, quote=True)
-    except ValueError:
-        pass
-    return "#"
-
-
-def format_date(value: str) -> str:
-    if not value:
-        return "Date unavailable"
-    try:
-        dt = parsedate_to_datetime(value)
-        return dt.strftime("%d %b %Y · %H:%M UTC")
-    except (TypeError, ValueError, OverflowError):
-        return escape(value)
 
 
 def generate_outputs(
@@ -37,51 +13,39 @@ def generate_outputs(
     digest_path: str = "DIGEST.md",
     html_path: str = "docs/index.html",
 ) -> None:
+    now_utc = datetime.now(timezone.utc)
+    updated_label = now_utc.strftime("%d %B %Y · %H:%M UTC")
 
-    now = datetime.now(timezone.utc)
-    now_utc = now.strftime("%d %B %Y · %H:%M UTC")
-
-    grouped = defaultdict(list)
-
+    grouped: dict[str, list[dict]] = defaultdict(list)
     for article in articles:
         category = article.get("category") or "Other Market News"
         grouped[category].append(article)
 
+    # Keep configured category order, then append any categories found in the feed.
     ordered_categories = list(categories.keys()) + [
         category for category in grouped if category not in categories
     ]
 
-    # --------------------------------------------------
-    # 1. Generate Markdown digest
-    # --------------------------------------------------
-
+    # Preserve the Markdown digest used elsewhere in the repository.
     md_lines = [
-        "# Market Pulse Digest",
+        "# Market Pulse",
         "",
-        f"_Last updated: {now_utc} · Total stories: {len(articles)}_",
+        f"_Last updated: {updated_label} · Total stories: {len(articles)}_",
         "",
     ]
-
     for category in ordered_categories:
         items = grouped.get(category, [])
         if not items:
             continue
-
         md_lines.extend([f"## {category}", ""])
-
         for article in items:
-            title = article["title"].replace("[", "\\[").replace("]", "\\]")
-            link = article["link"]
+            title = (article.get("title") or "Untitled").replace("[", r"\[").replace("]", r"\]")
+            link = article.get("link", "")
             source = article.get("source", "")
             published = article.get("published", "")
-
-            metadata = " · ".join(
-                item for item in [source, published] if item
-            )
-
-            suffix = f" — _{metadata}_" if metadata else ""
+            meta = " · ".join(value for value in (source, published) if value)
+            suffix = f" — _{meta}_" if meta else ""
             md_lines.append(f"- [{title}]({link}){suffix}")
-
         md_lines.append("")
 
     Path(digest_path).write_text(
@@ -89,843 +53,381 @@ def generate_outputs(
         encoding="utf-8",
     )
 
-    # --------------------------------------------------
-    # 2. Prepare website content
-    # --------------------------------------------------
-
+    # Build the GitHub Pages website.
     html_path_obj = Path(html_path)
     html_path_obj.parent.mkdir(parents=True, exist_ok=True)
 
-    sections = []
-    category_buttons = []
-
-    for index, category in enumerate(ordered_categories):
+    category_sections = []
+    for category in ordered_categories:
         items = grouped.get(category, [])
         if not items:
             continue
 
-        category_safe = escape(category, quote=True)
-
-        category_buttons.append(
-            f'<button class="filter-btn" '
-            f'data-filter="{category_safe}">'
-            f'{escape(category)} '
-            f'<span>{len(items)}</span></button>'
-        )
-
+        article_cards = []
         for article in items:
-            title = escape(str(article.get("title", "Untitled")))
-            link = safe_url(article.get("link", ""))
-            source = escape(str(article.get("source", "Unknown source")))
-            published = escape(str(article.get("published", "")))
-            date_display = format_date(
-                str(article.get("published", ""))
-            )
-            category_text = escape(category, quote=True)
-
-            sections.append(
+            title = escape(article.get("title") or "Untitled")
+            href = escape(article.get("link") or "#", quote=True)
+            source = escape(article.get("source") or "News source")
+            published = escape(article.get("published") or "")
+            article_cards.append(
                 f"""
-                <article class="news-card"
-                    data-category="{category_text}"
-                    data-search="{escape(
-                        (str(article.get("title", "")) + " " +
-                         str(article.get("source", ""))).lower(),
-                        quote=True
-                    )}">
-
-                    <div class="article-top">
-                        <span class="article-category">
-                            {escape(category)}
-                        </span>
-                        <span class="article-source">{source}</span>
+                <article class="news-item">
+                    <div class="news-meta">
+                        <span class="source-name">{source}</span>
+                        <span>{published}</span>
                     </div>
-
-                    <h3>
-                        <a href="{link}" target="_blank"
-                           rel="noopener noreferrer">{title}</a>
-                    </h3>
-
-                    <div class="article-bottom">
-                        <span class="article-date">
-                            {date_display}
-                        </span>
-                        <a class="read-link" href="{link}"
-                           target="_blank"
-                           rel="noopener noreferrer">
-                           Read story ↗
-                        </a>
-                    </div>
+                    <a class="news-title" href="{href}" target="_blank"
+                       rel="noopener noreferrer">{title}</a>
+                    <div class="read-link">Read original story <span aria-hidden="true">↗</span></div>
                 </article>
                 """
             )
 
-    body_sections = "\n".join(sections)
+        category_sections.append(
+            f"""
+            <section class="category-section" id="section-{escape(category.lower().replace(' ', '-').replace('&', 'and'))}"
+                     data-category="{escape(category, quote=True)}">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MARKET INTELLIGENCE</p>
+                        <h2>{escape(category)}</h2>
+                    </div>
+                    <span class="section-count">{len(items)} stories</span>
+                </div>
+                <div class="news-grid">
+                    {''.join(article_cards)}
+                </div>
+            </section>
+            """
+        )
 
-    if not body_sections:
-        body_sections = """
-        <div class="empty-state">
-            <div class="empty-icon">◈</div>
-            <h3>No stories available</h3>
-            <p>New articles will appear when your RSS feeds are updated.</p>
-        </div>
-        """
+    sections_html = "\n".join(category_sections)
+    if not sections_html:
+        sections_html = '<p class="empty-state">No matching stories were found in this update. Please check your RSS feeds and run the workflow again.</p>'
 
-    category_html = "\n".join(category_buttons)
-
-    category_count = len([c for c in ordered_categories if grouped.get(c)])
-
-    # --------------------------------------------------
-    # 3. Generate complete HTML dashboard
-    # --------------------------------------------------
+    category_buttons = [
+        '<button class="filter-chip active" type="button" data-filter="all">All stories <span>'
+        + str(len(articles))
+        + "</span></button>"
+    ]
+    for category in ordered_categories:
+        count = len(grouped.get(category, []))
+        if count:
+            category_buttons.append(
+                f'<button class="filter-chip" type="button" data-filter="{escape(category, quote=True)}">'
+                f'{escape(category)} <span>{count}</span></button>'
+            )
 
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="theme-color" content="#080d18">
-<meta name="description"
-content="Market Pulse Digest - Financial markets, infrastructure and global business intelligence.">
-
-<title>Market Pulse Digest | Financial Intelligence</title>
-
-<style>
-
-:root {{
-    --bg: #080d18;
-    --surface: #101827;
-    --surface2: #151f30;
-    --border: #263348;
-    --text: #edf3fc;
-    --muted: #8d9bb0;
-    --accent: #38bdf8;
-    --accent-soft: rgba(56,189,248,.12);
-    --green: #34d399;
-    --radius: 14px;
-}}
-
-* {{
-    box-sizing: border-box;
-}}
-
-html {{
-    scroll-behavior: smooth;
-}}
-
-body {{
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, -apple-system, BlinkMacSystemFont,
-                 "Segoe UI", sans-serif;
-    line-height: 1.6;
-}}
-
-a {{
-    color: inherit;
-    text-decoration: none;
-}}
-
-button, input, select {{
-    font: inherit;
-}}
-
-button {{
-    cursor: pointer;
-}}
-
-.container {{
-    width: min(1200px, calc(100% - 40px));
-    margin: auto;
-}}
-
-/* HEADER */
-
-.topbar {{
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(8,13,24,.92);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-}}
-
-.nav {{
-    height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}}
-
-.brand {{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}}
-
-.brand-icon {{
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: linear-gradient(135deg,#0284c7,#38bdf8);
-    color: white;
-    font-size: 23px;
-    font-weight: 800;
-}}
-
-.brand-name {{
-    font-size: 16px;
-    font-weight: 750;
-    letter-spacing: -.4px;
-}}
-
-.brand-sub {{
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-}}
-
-.nav-right {{
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}}
-
-.live-status {{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--green);
-    font-size: 12px;
-    font-weight: 650;
-}}
-
-.live-dot {{
-    width: 8px;
-    height: 8px;
-    background: var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--green);
-}}
-
-/* HERO */
-
-.hero {{
-    padding: 54px 0 35px;
-}}
-
-.eyebrow {{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-}}
-
-.hero h1 {{
-    margin: 12px 0;
-    font-size: clamp(32px,5vw,49px);
-    line-height: 1.12;
-    letter-spacing: -1.8px;
-}}
-
-.hero h1 span {{
-    color: var(--accent);
-}}
-
-.hero-description {{
-    max-width: 620px;
-    color: var(--muted);
-    font-size: 15px;
-}}
-
-.updated {{
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 20px;
-}}
-
-/* STAT CARDS */
-
-.stats {{
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 16px;
-    margin: 15px 0 38px;
-}}
-
-.stat-card {{
-    padding: 22px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: border-color .2s, transform .2s;
-}}
-
-.stat-card:hover {{
-    border-color: var(--accent);
-    transform: translateY(-2px);
-}}
-
-.stat-label {{
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-}}
-
-.stat-value {{
-    margin-top: 8px;
-    font-size: 30px;
-    font-weight: 750;
-    letter-spacing: -1px;
-}}
-
-.stat-note {{
-    margin-top: 3px;
-    color: var(--green);
-    font-size: 11px;
-}}
-
-/* NEWS SECTION */
-
-.section-heading {{
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 20px;
-    margin-bottom: 20px;
-}}
-
-.section-heading h2 {{
-    margin: 0;
-    font-size: 23px;
-    letter-spacing: -.6px;
-}}
-
-.section-heading p {{
-    margin: 5px 0 0;
-    color: var(--muted);
-    font-size: 12px;
-}}
-
-/* SEARCH AND FILTERS */
-
-.controls {{
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}}
-
-.search-wrap {{
-    flex: 1;
-    position: relative;
-}}
-
-.search-icon {{
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--muted);
-    pointer-events: none;
-}}
-
-.search-input {{
-    width: 100%;
-    height: 46px;
-    padding: 0 15px 0 42px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    color: var(--text);
-    outline: none;
-}}
-
-.search-input:focus {{
-    border-color: var(--accent);
-}}
-
-.sort-select {{
-    height: 46px;
-    padding: 0 13px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--surface);
-    color: var(--text);
-    outline: none;
-}}
-
-.filter-list {{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 24px;
-}}
-
-.filter-btn {{
-    padding: 8px 13px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--muted);
-    font-size: 12px;
-    transition: all .2s;
-}}
-
-.filter-btn span {{
-    margin-left: 5px;
-    color: var(--accent);
-}}
-
-.filter-btn:hover,
-.filter-btn.active {{
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--text);
-}}
-
-/* NEWS CARDS */
-
-.news-grid {{
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 14px;
-}}
-
-.news-card {{
-    min-width: 0;
-    padding: 21px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: transform .2s, border-color .2s;
-    animation: appear .35s ease both;
-}}
-
-.news-card:hover {{
-    border-color: rgba(56,189,248,.65);
-    transform: translateY(-3px);
-}}
-
-.article-top {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}}
-
-.article-category {{
-    padding: 4px 9px;
-    border-radius: 5px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 10px;
-    font-weight: 700;
-}}
-
-.article-source {{
-    color: var(--muted);
-    font-size: 11px;
-}}
-
-.news-card h3 {{
-    margin: 17px 0;
-    font-size: 16px;
-    line-height: 1.55;
-    font-weight: 650;
-    letter-spacing: -.2px;
-}}
-
-.news-card h3 a:hover {{
-    color: var(--accent);
-}}
-
-.article-bottom {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 13px;
-    border-top: 1px solid var(--border);
-}}
-
-.article-date {{
-    color: var(--muted);
-    font-size: 10px;
-}}
-
-.read-link {{
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-}}
-
-.empty-state {{
-    grid-column: 1/-1;
-    padding: 60px 20px;
-    text-align: center;
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-}}
-
-.empty-icon {{
-    color: var(--accent);
-    font-size: 35px;
-}}
-
-.empty-state p {{
-    color: var(--muted);
-    font-size: 13px;
-}}
-
-.no-results {{
-    display: none;
-    color: var(--muted);
-    text-align: center;
-    padding: 45px 10px;
-    grid-column: 1/-1;
-}}
-
-.result-count {{
-    margin: 0 0 16px;
-    color: var(--muted);
-    font-size: 12px;
-}}
-
-/* FOOTER */
-
-footer {{
-    margin-top: 65px;
-    padding: 27px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-}}
-
-.footer-inner {{
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}}
-
-footer strong {{
-    color: var(--text);
-}}
-
-/* ANIMATIONS */
-
-@keyframes appear {{
-    from {{
-        opacity: 0;
-        transform: translateY(8px);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19">
+  <meta name="description" content="India-first financial intelligence: Indian markets, economy, infrastructure and global market developments.">
+  <title>Market Pulse | Financial Intelligence</title>
+  <style>
+    :root {{
+      color-scheme: dark;
+      --bg: #080e19;
+      --panel: #101a2a;
+      --panel-2: #142238;
+      --line: #26364c;
+      --text: #f1f6ff;
+      --muted: #91a2ba;
+      --blue: #39bdf4;
+      --blue-soft: rgba(57,189,244,.12);
+      --green: #38d9a4;
+      --shadow: 0 18px 50px rgba(0,0,0,.18);
     }}
-    to {{
-        opacity: 1;
-        transform: translateY(0);
+    * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
+    body {{
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 15% -15%, rgba(24,92,145,.20), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
     }}
-}}
-
-/* RESPONSIVE */
-
-@media(max-width:760px) {{
-    .container {{
-        width: min(100% - 28px,1200px);
+    a {{ color: inherit; }}
+    .site-header {{
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,14,25,.94);
+      border-bottom: 1px solid rgba(145,162,186,.18);
+      backdrop-filter: blur(16px);
     }}
-
-    .hero {{
-        padding-top: 38px;
+    .header-inner {{
+      max-width: 1320px; margin: auto; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }}
-
-    .stats {{
-        gap: 9px;
+    .brand {{ display: flex; align-items: center; gap: 13px; text-decoration: none; }}
+    .brand-mark {{
+      width: 44px; height: 44px; border-radius: 13px;
+      display: grid; place-items: center;
+      color: #06111d; font-size: 23px; font-weight: 900;
+      background: linear-gradient(145deg, #66d9ff, #159bdc);
+      box-shadow: 0 8px 24px rgba(35,174,232,.22);
     }}
-
-    .stat-card {{
-        padding: 15px 12px;
+    .brand-name {{ font-size: 15px; font-weight: 850; letter-spacing: .04em; }}
+    .brand-sub {{ color: var(--muted); font-size: 10px; letter-spacing: .16em; }}
+    .header-right {{ display: flex; align-items: center; gap: 18px; }}
+    .status {{ color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .08em; }}
+    .status-dot {{ display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }}
+    .top-nav {{ display: flex; gap: 18px; }}
+    .top-nav a {{ color: var(--muted); font-size: 12px; text-decoration: none; }}
+    .top-nav a:hover {{ color: var(--blue); }}
+    main {{ max-width: 1320px; margin: auto; padding: 46px 28px 80px; }}
+    .hero {{ display: grid; grid-template-columns: 1.45fr .75fr; gap: 28px; align-items: end; margin-bottom: 30px; }}
+    .eyebrow {{ margin: 0 0 9px; color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .17em; }}
+    h1 {{ margin: 0; max-width: 760px; font-size: clamp(34px, 5vw, 58px); line-height: 1.05; letter-spacing: -.045em; }}
+    h1 span {{ color: var(--blue); }}
+    .hero-copy {{ max-width: 690px; margin: 17px 0 0; color: var(--muted); font-size: 15px; }}
+    .updated {{ margin-top: 17px; color: #71849f; font-size: 11px; letter-spacing: .04em; }}
+    .hero-note {{
+      padding: 20px; border: 1px solid var(--line); border-radius: 17px;
+      background: linear-gradient(145deg, rgba(20,34,56,.95), rgba(13,23,38,.95));
+      box-shadow: var(--shadow);
     }}
-
-    .stat-value {{
-        font-size: 24px;
+    .hero-note strong {{ display: block; font-size: 14px; margin-bottom: 7px; }}
+    .hero-note p {{ margin: 0; color: var(--muted); font-size: 12px; }}
+    .hero-note .india-label {{ color: var(--green); font-size: 10px; font-weight: 850; letter-spacing: .13em; margin-bottom: 10px; }}
+    .section-title-row {{ display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 38px 0 15px; }}
+    h2 {{ margin: 0; font-size: 22px; letter-spacing: -.025em; }}
+    .section-description {{ margin: 5px 0 0; color: var(--muted); font-size: 12px; }}
+    .priority-label {{ color: var(--green); font-size: 10px; font-weight: 850; letter-spacing: .1em; }}
+    .market-grid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }}
+    .market-card {{
+      min-height: 126px; padding: 18px; border-radius: 15px;
+      background: linear-gradient(150deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line); box-shadow: var(--shadow);
     }}
-
-    .news-grid {{
-        grid-template-columns: 1fr;
+    .market-card .ticker {{ color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .08em; }}
+    .market-card h3 {{ margin: 11px 0 4px; font-size: 17px; }}
+    .market-card p {{ margin: 0; color: var(--muted); font-size: 11px; }}
+    .market-card .data-note {{ margin-top: 12px; color: #71849f; font-size: 10px; }}
+    .global-strip {{
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(16,26,42,.7);
     }}
-
-    .controls {{
-        flex-direction: column;
-        align-items: stretch;
+    .global-strip strong {{ margin-right: 8px; font-size: 11px; letter-spacing: .1em; }}
+    .global-pill {{ padding: 6px 10px; border-radius: 8px; background: #17263b; color: #b6c5d8; font-size: 11px; }}
+    .feed-toolbar {{ display: flex; gap: 12px; margin: 20px 0 14px; }}
+    .search-box {{ flex: 1; position: relative; }}
+    .search-box input {{
+      width: 100%; min-height: 48px; padding: 0 16px 0 43px;
+      color: var(--text); background: var(--panel); border: 1px solid #35516e;
+      border-radius: 11px; outline: none; font: inherit; font-size: 13px;
     }}
-
-    .section-heading {{
-        align-items: start;
-        flex-direction: column;
+    .search-box input:focus {{ border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }}
+    .search-icon {{ position: absolute; left: 16px; top: 12px; color: var(--muted); }}
+    .sort-select {{
+      min-width: 155px; padding: 0 12px; color: var(--text);
+      background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
     }}
-}}
-
-@media(max-width:430px) {{
-    .brand-sub {{
-        font-size: 9px;
+    .filter-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }}
+    .filter-chip {{
+      padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px;
+      color: #a9b9ce; background: #101a2a; cursor: pointer; font: inherit; font-size: 11px;
+      transition: .18s ease;
     }}
-
-    .brand-name {{
-        font-size: 14px;
+    .filter-chip span {{ margin-left: 5px; color: var(--blue); }}
+    .filter-chip:hover, .filter-chip.active {{ border-color: var(--blue); color: #eaf8ff; background: var(--blue-soft); }}
+    .results-line {{ margin: 0 0 14px; color: var(--muted); font-size: 11px; }}
+    .category-section {{ margin-top: 30px; }}
+    .section-heading {{ display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 13px; }}
+    .section-heading .eyebrow {{ margin-bottom: 4px; font-size: 9px; }}
+    .section-heading h2 {{ font-size: 19px; }}
+    .section-count {{ color: var(--muted); font-size: 11px; white-space: nowrap; }}
+    .news-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }}
+    .news-item {{
+      min-width: 0; padding: 17px 18px; border: 1px solid var(--line);
+      border-radius: 13px; background: linear-gradient(145deg, #111d2e, #0e1726);
+      transition: transform .18s ease, border-color .18s ease;
     }}
-
-    .live-status {{
-        font-size: 10px;
+    .news-item:hover {{ transform: translateY(-2px); border-color: #3b7192; }}
+    .news-meta {{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: #8294ad; font-size: 10px; }}
+    .source-name {{ color: var(--blue); font-weight: 750; }}
+    .news-title {{ display: block; margin-top: 11px; color: #e8f0fa; font-size: 14px; font-weight: 650; line-height: 1.5; text-decoration: none; }}
+    .news-title:hover {{ color: var(--blue); }}
+    .read-link {{ margin-top: 12px; color: #7f91aa; font-size: 10px; }}
+    .empty-state {{ padding: 25px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }}
+    .site-footer {{ max-width: 1320px; margin: auto; padding: 22px 28px 35px; border-top: 1px solid var(--line); color: #70829b; font-size: 10px; }}
+    .hidden {{ display: none !important; }}
+    @media (max-width: 900px) {{
+      .hero {{ grid-template-columns: 1fr; }}
+      .market-grid {{ grid-template-columns: repeat(2, 1fr); }}
+      .top-nav {{ display: none; }}
     }}
-
-    .stats {{
-        grid-template-columns: 1fr 1fr;
+    @media (max-width: 620px) {{
+      .header-inner {{ padding: 11px 16px; }}
+      main {{ padding: 30px 16px 55px; }}
+      .header-right {{ gap: 0; }}
+      .status {{ font-size: 9px; }}
+      .market-grid {{ gap: 9px; }}
+      .market-card {{ padding: 14px; min-height: 116px; }}
+      .feed-toolbar {{ flex-direction: column; }}
+      .sort-select {{ min-height: 44px; }}
+      .news-grid {{ grid-template-columns: 1fr; }}
+      .section-heading {{ align-items: start; }}
+      .site-footer {{ padding-left: 16px; padding-right: 16px; }}
     }}
-
-    .stat-card:last-child {{
-        grid-column: 1/-1;
-    }}
-}}
-
-</style>
+  </style>
 </head>
-
 <body>
-
-<header class="topbar">
-    <div class="container nav">
-
-        <a class="brand" href="#">
-            <div class="brand-icon">M</div>
-            <div>
-                <div class="brand-name">MARKET PULSE</div>
-                <div class="brand-sub">Financial Intelligence</div>
-            </div>
-        </a>
-
-        <div class="nav-right">
-            <div class="live-status">
-                <span class="live-dot"></span>
-                NEWS MONITORING
-            </div>
-        </div>
-
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark">M</div>
+        <div><div class="brand-name">MARKET PULSE</div><div class="brand-sub">FINANCIAL INTELLIGENCE</div></div>
+      </a>
+      <div class="header-right">
+        <nav class="top-nav" aria-label="Main navigation">
+          <a href="#india-markets">Indian markets</a>
+          <a href="#global-markets">Global markets</a>
+          <a href="#news-feed">News feed</a>
+        </nav>
+        <div class="status"><span class="status-dot"></span>NEWS MONITORING</div>
+      </div>
     </div>
-</header>
+  </header>
 
-<main class="container">
-
+  <main>
     <section class="hero">
-
-        <div class="eyebrow">
-            ◈ YOUR FINANCIAL NEWS TERMINAL
-        </div>
-
-        <h1>
-            Understand the markets.<br>
-            <span>Stay ahead of the pulse.</span>
-        </h1>
-
-        <p class="hero-description">
-            Your centralized destination for financial markets,
-            Indian infrastructure, economic developments and
-            global business intelligence.
-        </p>
-
-        <div class="updated">
-            LAST UPDATED · {now_utc}
-        </div>
-
+      <div>
+        <p class="eyebrow">INDIA-FIRST FINANCIAL INTELLIGENCE</p>
+        <h1>Stay ahead of <span>the pulse.</span></h1>
+        <p class="hero-copy">Your central destination for Indian financial markets, economic developments, infrastructure and business intelligence — with global markets in context.</p>
+        <div class="updated">LAST UPDATED · {escape(updated_label)} · {len(articles)} STORIES COLLECTED</div>
+      </div>
+      <aside class="hero-note">
+        <div class="india-label">● INDIA IS OUR PRIMARY FOCUS</div>
+        <strong>Understand what moves the Indian economy.</strong>
+        <p>Follow market-moving news, policy decisions, capital expenditure, industry trends and developments across Indian businesses.</p>
+      </aside>
     </section>
 
-    <section class="stats">
-
-        <div class="stat-card">
-            <div class="stat-label">TOTAL STORIES</div>
-            <div class="stat-value">{len(articles):,}</div>
-            <div class="stat-note">Collected from configured feeds</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-label">NEWS CATEGORIES</div>
-            <div class="stat-value">{category_count}</div>
-            <div class="stat-note">Organized by market themes</div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-label">NEWS SOURCES</div>
-            <div class="stat-value">RSS</div>
-            <div class="stat-note">Automated news collection</div>
-        </div>
-
+    <section id="india-markets">
+      <div class="section-title-row">
+        <div><p class="eyebrow">INDIA · PRIMARY COVERAGE</p><h2>Indian Market Monitor</h2><p class="section-description">Core benchmarks and indicators to follow throughout the trading day.</p></div>
+        <span class="priority-label">INDIA FIRST</span>
+      </div>
+      <div class="market-grid">
+        <article class="market-card"><div class="ticker">NIFTY 50</div><h3>National benchmark</h3><p>India's broad-market pulse</p><div class="data-note">Price feed integration planned</div></article>
+        <article class="market-card"><div class="ticker">SENSEX</div><h3>Benchmark index</h3><p>Large-cap market direction</p><div class="data-note">Price feed integration planned</div></article>
+        <article class="market-card"><div class="ticker">BANK NIFTY</div><h3>Banking sector</h3><p>Financial-sector performance</p><div class="data-note">Price feed integration planned</div></article>
+        <article class="market-card"><div class="ticker">INDIA VIX</div><h3>Market volatility</h3><p>Investor risk expectations</p><div class="data-note">Price feed integration planned</div></article>
+      </div>
     </section>
 
-    <section id="news">
-
-        <div class="section-heading">
-            <div>
-                <div class="eyebrow">THE LATEST UPDATES</div>
-                <h2>Market Intelligence Feed</h2>
-                <p>Explore the latest developments across your selected topics.</p>
-            </div>
-        </div>
-
-        <div class="controls">
-
-            <div class="search-wrap">
-                <span class="search-icon">⌕</span>
-                <input
-                    id="searchInput"
-                    class="search-input"
-                    type="search"
-                    placeholder="Search headlines or news sources..."
-                    aria-label="Search news"
-                >
-            </div>
-
-            <select id="sortSelect" class="sort-select"
-                    aria-label="Sort articles">
-                <option value="default">Default order</option>
-                <option value="az">Title A–Z</option>
-            </select>
-
-        </div>
-
-        <div class="filter-list">
-            <button class="filter-btn active"
-                    data-filter="all">
-                All stories <span>{len(articles)}</span>
-            </button>
-            {category_html}
-        </div>
-
-        <div class="result-count" id="resultCount">
-            Showing {len(articles)} stories
-        </div>
-
-        <div class="news-grid" id="newsGrid">
-            {body_sections}
-            <div class="no-results" id="noResults">
-                <h3>No matching stories found</h3>
-                <p>Try another search term or category.</p>
-            </div>
-        </div>
-
+    <section id="global-markets">
+      <div class="section-title-row">
+        <div><p class="eyebrow">GLOBAL · SECONDARY COVERAGE</p><h2>Global Market Watch</h2><p class="section-description">International benchmarks and commodities that can influence Indian markets.</p></div>
+      </div>
+      <div class="global-strip">
+        <strong>TRACKING</strong>
+        <span class="global-pill">S&amp;P 500</span><span class="global-pill">NASDAQ</span>
+        <span class="global-pill">Dow Jones</span><span class="global-pill">Nikkei 225</span>
+        <span class="global-pill">Gold</span><span class="global-pill">Crude Oil</span>
+        <span class="global-pill">Bitcoin</span>
+      </div>
     </section>
 
-</main>
+    <section id="news-feed">
+      <div class="section-title-row">
+        <div><p class="eyebrow">THE LATEST DEVELOPMENTS</p><h2>Market Intelligence Feed</h2><p class="section-description">Search and filter stories collected from your configured RSS sources.</p></div>
+      </div>
+      <div class="feed-toolbar">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search headlines or news sources..." aria-label="Search news">
+        </label>
+        <select id="sortSelect" class="sort-select" aria-label="Sort stories">
+          <option value="default">Default order</option>
+          <option value="title">Headline A–Z</option>
+          <option value="source">News source A–Z</option>
+        </select>
+      </div>
+      <div class="filter-row">{''.join(category_buttons)}</div>
+      <p class="results-line" id="resultsLine">Showing {len(articles)} of {len(articles)} stories</p>
+      <div id="newsSections">{sections_html}</div>
+      <p class="empty-state hidden" id="noResults">No stories match your search. Try another keyword or category.</p>
+    </section>
+  </main>
 
-<footer>
-    <div class="container footer-inner">
-        <div>
-            <strong>MARKET PULSE DIGEST</strong>
-            <br>
-            Financial news aggregation and market intelligence.
-        </div>
-        <div>
-            Automatically generated · {now_utc}
-            <br>
-            Always verify information with original sources.
-        </div>
-    </div>
-</footer>
+  <footer class="site-footer">
+    <strong>MARKET PULSE</strong> · Independent news aggregation dashboard. Headlines link to their original publishers.
+    Market benchmark cards are placeholders until a verified market-data source is connected. News availability depends on configured RSS feeds.
+  </footer>
 
-<script>
+  <script>
+    (() => {{
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      const filterButtons = [...document.querySelectorAll('.filter-chip')];
+      const sections = [...document.querySelectorAll('.category-section')];
+      const resultsLine = document.getElementById('resultsLine');
+      const noResults = document.getElementById('noResults');
+      const newsSections = document.getElementById('newsSections');
+      let activeFilter = 'all';
 
-const searchInput = document.getElementById("searchInput");
-const sortSelect = document.getElementById("sortSelect");
-const newsGrid = document.getElementById("newsGrid");
-const resultCount = document.getElementById("resultCount");
-const noResults = document.getElementById("noResults");
-const filterButtons = document.querySelectorAll(".filter-btn");
+      function applyFilters() {{
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        let totalVisible = 0;
 
-let activeCategory = "all";
+        sections.forEach(section => {{
+          const categoryMatches = activeFilter === 'all' || section.dataset.category === activeFilter;
+          const cards = [...section.querySelectorAll('.news-item')];
 
-function applyFilters() {{
+          cards.forEach(card => {{
+            const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+            const show = categoryMatches && matchesQuery;
+            card.classList.toggle('hidden', !show);
+            if (show) visibleCount++;
+          }});
 
-    const query = searchInput.value.toLowerCase().trim();
-    const cards = Array.from(
-        document.querySelectorAll(".news-card")
-    );
+          const hasVisibleCards = cards.some(card => !card.classList.contains('hidden'));
+          section.classList.toggle('hidden', !hasVisibleCards);
+          totalVisible += cards.filter(card => !card.classList.contains('hidden')).length;
+        }});
 
-    let visible = [];
+        resultsLine.textContent = `Showing ${{visibleCount}} stories`;
+        noResults.classList.toggle('hidden', visibleCount !== 0);
+        newsSections.classList.toggle('hidden', visibleCount === 0);
+      }}
 
-    cards.forEach(card => {{
+      filterButtons.forEach(button => {{
+        button.addEventListener('click', () => {{
+          activeFilter = button.dataset.filter;
+          filterButtons.forEach(item => item.classList.toggle('active', item === button));
+          applyFilters();
+        }});
+      }});
 
-        const category = card.dataset.category;
-        const searchable = card.dataset.search || "";
+      searchInput.addEventListener('input', applyFilters);
 
-        const categoryMatch =
-            activeCategory === "all" ||
-            category === activeCategory;
-
-        const searchMatch =
-            searchable.includes(query);
-
-        if (categoryMatch && searchMatch) {{
-            visible.push(card);
-        }}
-    }});
-
-    if (sortSelect.value === "az") {{
-        visible.sort((a, b) =>
-            a.querySelector("h3").textContent.localeCompare(
-                b.querySelector("h3").textContent
-            )
-        );
-    }}
-
-    cards.forEach(card => {{
-        card.style.display = "none";
-    }});
-
-    visible.forEach(card => {{
-        card.style.display = "";
-        newsGrid.appendChild(card);
-    }});
-
-    noResults.style.display =
-        visible.length === 0 ? "block" : "none";
-
-    resultCount.textContent =
-        `Showing ${{visible.length}} of ${{cards.length}} stories`;
-}}
-
-searchInput.addEventListener("input", applyFilters);
-sortSelect.addEventListener("change", applyFilters);
-
-filterButtons.forEach(button => {{
-
-    button.addEventListener("click", () => {{
-
-        filterButtons.forEach(item =>
-            item.classList.remove("active")
-        );
-
-        button.classList.add("active");
-
-        activeCategory = button.dataset.filter;
+      sortSelect.addEventListener('change', () => {{
+        const mode = sortSelect.value;
+        sections.forEach(section => {{
+          const grid = section.querySelector('.news-grid');
+          const cards = [...grid.querySelectorAll('.news-item')];
+          cards.sort((a, b) => {{
+            if (mode === 'title') return a.querySelector('.news-title').textContent.localeCompare(b.querySelector('.news-title').textContent);
+            if (mode === 'source') return a.querySelector('.source-name').textContent.localeCompare(b.querySelector('.source-name').textContent);
+            return 0;
+          }});
+          cards.forEach(card => grid.appendChild(card));
+        }});
         applyFilters();
-    }});
-}});
-
-</script>
-
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """
-
     html_path_obj.write_text(html_doc, encoding="utf-8")
 
 
@@ -937,3 +439,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+'''
+
+path = Path("/mnt/data/market_pulse_build_site.py")
+path.write_text(code, encoding="utf-8")
+print(f"Created {path} ({len(code.splitlines())} lines)")
