@@ -1,11 +1,11 @@
+
 name: Update Market Pulse Digest
 
 on:
   schedule:
-    # Runs every 2 hours (adjust cron expression as needed; times are in UTC)
+    # Runs every 2 hours (UTC)
     - cron: "0 */2 * * *"
   workflow_dispatch:
-    # Allows manual runs from the GitHub Actions tab anytime
 
 permissions:
   contents: write
@@ -13,6 +13,7 @@ permissions:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,18 +29,20 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install feedparser python-dateutil
+          pip install -r requirements.txt
 
-      - name: Run digest updater script
+      - name: Generate Market Pulse Digest
         run: python -m src.build_site
 
-      - name: Commit and push updated index.html
+      - name: Commit and push updated digest
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add docs/index.html DIGEST.md
+
           if git diff --staged --quiet; then
-            echo "No changes to index.html"
+            echo "No changes to digest."
           else
             git commit -m "chore: update market pulse digest"
             git push
