@@ -1,9 +1,20 @@
 from collections import defaultdict
 from datetime import datetime, timezone
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from src.filter_digest import build_filtered_digest
 from src.market_data import build_market_cards
+
+
+def clean_feed_text(value: str) -> str:
+    """Decode HTML entities that some RSS feeds include in headline text."""
+    text = str(value or "")
+    for _ in range(3):
+        decoded = unescape(text)
+        if decoded == text:
+            break
+        text = decoded
+    return text
 
 
 def generate_outputs(
@@ -39,7 +50,7 @@ def generate_outputs(
             continue
         md_lines.extend([f"## {category}", ""])
         for article in items:
-            title = (article.get("title") or "Untitled").replace("[", r"\[").replace("]", r"\]")
+            title = clean_feed_text(article.get("title") or "Untitled").replace("[", r"\[").replace("]", r"\]")
             link = article.get("link", "")
             source = article.get("source", "")
             published = article.get("published", "")
@@ -65,7 +76,7 @@ def generate_outputs(
 
         article_cards = []
         for article in items:
-            title = escape(article.get("title") or "Untitled")
+            title = escape(clean_feed_text(article.get("title") or "Untitled"))
             href = escape(article.get("link") or "#", quote=True)
             source = escape(article.get("source") or "News source")
             published = escape(article.get("published") or "")
