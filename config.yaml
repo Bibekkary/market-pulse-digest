@@ -1,22 +1,55 @@
+# Optional settings for each feed:
+#   category           Put every story from the feed in this category.
+#   fallback_category  Category for stories that match no keyword.
+#   match_categories   Only consider these categories for the feed.
+#   keyword_overrides  Replace a category's keywords for this feed.
+#   max_items          Keep only this many of the feed's newest stories.
 
 feeds:
   - name: "Economic Times Markets"
     url: "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+    fallback_category: "Indian Markets & Macro"
+    match_categories: ["Indian Markets & Macro", "Global Markets & AI"]
 
   - name: "Economic Times Infra"
-    url: "https://b2b.economictimes.indiatimes.com/rss/infra"
+    url: "https://infra.economictimes.indiatimes.com/rss/recentstories"
+    category: "Indian Infrastructure & Capex"
 
   - name: "LiveMint Markets"
-    url: "https://www.livemint.com/rss/marketsRSS"
+    url: "https://www.livemint.com/rss/markets"
+    fallback_category: "Indian Markets & Macro"
+    match_categories: ["Indian Markets & Macro", "Global Markets & AI"]
 
   - name: "LiveMint Industry"
-    url: "https://www.livemint.com/rss/industryRSS"
+    url: "https://www.livemint.com/rss/industry"
+    fallback_category: "Business & Industry"
 
   - name: "CNBC Economy"
     url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"
+    fallback_category: "Global Markets & AI"
+    match_categories: &global_categories ["Indian Markets & Macro", "Global Markets & AI"]
+    keyword_overrides: &global_overrides
+      Indian Markets & Macro: [india, indian, rbi, sebi, rupee, nifty, sensex]
 
   - name: "Yahoo Finance via Google News"
     url: "https://news.google.com/rss/search?q=site:finance.yahoo.com&hl=en-US&gl=US&ceid=US:en"
+    fallback_category: "Global Markets & AI"
+    match_categories: *global_categories
+    keyword_overrides: *global_overrides
+    max_items: 30
+
+settings:
+  # Drop stories older than this many days.
+  max_age_days: 30
+  # Drop headlines containing any of these phrases (quote pages and placeholders).
+  exclude_titles:
+    - "stock price, news, quote"
+    - "charts, data & news"
+    - "interactive stock chart"
+    - "historical prices"
+    - "meta_title"
+    - "yahoo finance - stock market live"
+    - "stock portfolio management & tracker"
 
 categories:
   Indian Markets & Macro:
@@ -27,35 +60,97 @@ categories:
     - rupee
     - inr
     - fii
+    - fiis
+    - fpi
+    - fpis
     - dii
+    - diis
     - ipo
+    - ipos
+    - nse
+    - bse
+    - dalal street
+    - d-street
+    - nbfc
+    - nbfcs
+    - repo rate
+    - gst
     - india
+    - indian
     - inflation
     - gdp
 
   Indian Infrastructure & Capex:
     - infrastructure
+    - infra
     - railway
+    - railways
+    - bullet train
+    - bullet trains
     - highway
+    - highways
+    - expressway
     - nhai
+    - metro
+    - airport
+    - airports
+    - aviation
     - port
+    - ports
+    - shipyard
+    - shipbuilding
     - power
     - grid
     - renewable
+    - renewables
+    - solar
+    - wind turbine
     - manufacturing
     - pli
     - capex
+    - invit
     - construction
     - steel
     - cement
+    - real estate
+    - rera
+    - housing
 
   Global Markets & AI:
     - fed
+    - federal reserve
     - interest rate
+    - interest rates
     - treasury
+    - treasuries
+    - wall street
+    - us stock
+    - us stocks
+    - us market
+    - us markets
+    - global market
+    - global markets
+    - nasdaq
+    - dow jones
+    - s&p 500
+    - nikkei
+    - asian shares
+    - european shares
+    - ecb
     - ai
     - artificial intelligence
     - semiconductor
+    - semiconductors
+    - chip
+    - chips
+    - chipmakers
     - nvidia
+    - openai
     - data center
+    - data centers
+    - data centre
 
+  Business & Industry:
+    - telecom
+    - trai
+    - hiring

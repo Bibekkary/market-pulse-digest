@@ -1,23 +1,32 @@
 # Market Pulse Digest
 
-Collects headlines from public financial RSS feeds and publishes a Markdown digest plus a static GitHub Pages dashboard.
+An India-first markets dashboard with index charts, sector moves, global prices and financial headlines, built by Python and published on GitHub Pages.
 
 This project gathers publicly available headlines and market quotes for reading convenience. It is not investment advice.
 
 **Live dashboard:** [https://bibekkary.github.io/market-pulse-digest/](https://bibekkary.github.io/market-pulse-digest/)  
 **Latest Markdown digest:** [`DIGEST.md`](./DIGEST.md)
 
-![Market Pulse dashboard showing Indian index quotes, a global markets strip, and a searchable news feed](docs/screenshots/dashboard.png)
+![Market Pulse dashboard showing the Nifty 50 summary, index cards, a price chart and the latest headlines](docs/screenshots/dashboard.png)
+
+## Features
+
+- **Market overview:** NIFTY 50, SENSEX, BANK NIFTY and INDIA VIX with intraday sparklines and a short summary of the session.
+- **Interactive charts:** Ranges from one day to one year, with previous close, returns, and day and 52-week ranges.
+- **Sector heatmap:** Twelve NSE sector and broader-market indices, ranked over the period you choose.
+- **Global markets:** World indices, the US 10-year yield, USD/INR, gold, silver, Brent crude and Bitcoin.
+- **News reader:** Summaries, search, filters for category, source, time and topic, sorting, three layouts, saved stories, read tracking and CSV export.
+- **Everyday details:** Light and dark themes, shareable filter links, keyboard shortcuts (press `?`) and a mobile layout.
 
 ## How it works
 
-1. **Fetch feeds** (`src/fetch_feeds.py`): Reads the RSS URLs in `config.yaml` with Python’s standard library. Each request times out after 10 seconds. If a feed fails, the script prints a warning and continues with the remaining feeds.
-2. **Fetch quotes** (`src/market_data.py`): Requests NIFTY 50, SENSEX, BANK NIFTY, and INDIA VIX quotes from Yahoo Finance’s public chart endpoint. Missing quotes are shown as unavailable.
-3. **Filter and group** (`src/filter_digest.py`): Drops items that lack a title or link, removes duplicate headlines, assigns each story to the first matching category in `config.yaml`, and sorts newest first. Headlines that match no keyword go to **Other Market News**.
-4. **Render** (`src/build_site.py`): Writes [`DIGEST.md`](./DIGEST.md) and [`docs/index.html`](./docs/index.html). GitHub Pages publishes the `docs/` folder from `main`.
+1. **Fetch feeds** (`src/fetch_feeds.py`): Downloads the RSS or Atom feeds in `config.yaml` in parallel, with a 10-second timeout each. If a feed fails, the build prints a warning and reuses that feed's stories from the previous dashboard.
+2. **Filter and group** (`src/filter_digest.py`): Removes duplicates, old stories and excluded headlines, assigns each story to a category, and sorts newest first. Headlines that match nothing go to **Other Market News**.
+3. **Fetch quotes** (`src/market_data.py`): Requests prices and one year of history for 28 markets from Yahoo Finance's public chart endpoint. A failed quote falls back to its last known value, or is shown as unavailable.
+4. **Render** (`src/build_site.py`): Writes [`DIGEST.md`](./DIGEST.md) and a single self-contained [`docs/index.html`](./docs/index.html) from the template, styles and script in `src/web/`. GitHub Pages publishes the `docs/` folder from `main`.
 5. **Automate** (`.github/workflows/daily_digest.yml`): A GitHub Actions workflow runs the tests, rebuilds the digest on weekdays, and commits `DIGEST.md` and `docs/index.html` when those files change.
 
-The dashboard includes search, category filters, and sorting. Headline links open the original publisher pages.
+If no feed returns any stories, the build stops with an error and leaves the existing files unchanged.
 
 ## Run locally
 
@@ -34,7 +43,7 @@ python -m src.build_site
 
 On Windows, activate the environment with `.venv\Scripts\activate` instead of `source .venv/bin/activate`.
 
-The build writes `DIGEST.md` and `docs/index.html`. Open `docs/index.html` in a browser to view the dashboard locally.
+The build writes `DIGEST.md` and `docs/index.html`. Open `docs/index.html` in a browser to view the dashboard locally. To change the design, edit the files in `src/web/` and rebuild.
 
 ## Run the tests
 
@@ -50,6 +59,7 @@ The tests run offline, using sample data in place of live feeds and quotes:
 - `tests/test_filter.py`: Duplicate removal, keyword matching, sorting, and the uncategorized fallback.
 - `tests/test_market_data.py`: Price changes, India time conversion, and unavailable quotes.
 - `tests/test_build_site.py`: Markdown and HTML output, and escaping of headline text.
+- `tests/test_dashboard.py`: Summaries, Atom feeds, per-feed rules, price history, and recovery from outages.
 
 GitHub Actions also runs these tests on every pull request.
 
@@ -57,21 +67,26 @@ GitHub Actions also runs these tests on every pull request.
 
 Edit [`config.yaml`](./config.yaml).
 
-- Under `feeds`, each entry needs a `name` and an RSS `url`.
+- Under `feeds`, each entry needs a `name` and an RSS or Atom `url`.
 - Under `categories`, each category name maps to a list of keywords.
 
-Keyword matching is case-insensitive and uses whole words. For example, `ai` matches “AI chips” and does not match “said”. The first matching category in the file wins. After editing the file, run `python -m src.build_site` to rebuild the digest.
+Keyword matching ignores case and matches whole words, so `ai` matches “AI chips” but not “said”. The first matching category in the file wins.
 
-Current feeds:
+Each feed also accepts these optional settings:
 
-- Economic Times Markets
-- Economic Times Infra
-- LiveMint Markets
-- LiveMint Industry
-- CNBC Economy
-- Yahoo Finance via Google News
+| Setting | Effect |
+| --- | --- |
+| `category` | Puts every story from the feed in this category. |
+| `fallback_category` | Category for stories that match no keyword. |
+| `match_categories` | Limits matching to the listed categories. |
+| `keyword_overrides` | Replaces a category's keywords for this feed. |
+| `max_items` | Keeps only this many of the newest stories. |
 
-Current categories: Indian Markets & Macro, Indian Infrastructure & Capex, and Global Markets & AI.
+Under `settings`, `max_age_days` drops older stories and `exclude_titles` drops headlines that contain any listed phrase. After editing, run `python -m src.build_site` to rebuild. The tracked markets are listed in `src/market_data.py`.
+
+Current feeds: Economic Times Markets, Economic Times Infra, LiveMint Markets, LiveMint Industry, CNBC Economy, and Yahoo Finance via Google News.
+
+Current categories: Indian Markets & Macro, Indian Infrastructure & Capex, Global Markets & AI, and Business & Industry.
 
 ## Automation schedule
 
@@ -91,10 +106,11 @@ Every run starts with `python -m pytest`, and a failing test stops the build. On
 ```text
 .github/workflows/daily_digest.yml   Scheduled build; runs tests, then rebuilds
 .github/workflows/tests.yml          Tests for pull requests and pushes to main
-src/fetch_feeds.py                   RSS fetcher and parser
+src/fetch_feeds.py                   RSS and Atom fetcher and parser
 src/filter_digest.py                 Deduplication and keyword grouping
-src/market_data.py                   Yahoo Finance quote cards
+src/market_data.py                   Yahoo Finance quotes and price history
 src/build_site.py                    Markdown and HTML generator
+src/web/                             Dashboard template, styles and script
 tests/                               Pytest unit tests
 docs/index.html                      GitHub Pages dashboard
 docs/screenshots/dashboard.png       Dashboard screenshot used in this README
@@ -105,11 +121,11 @@ requirements.txt                     PyYAML and pytest
 
 ## Limitations
 
-- The digest lists headlines and links from public RSS feeds. It does not provide analysis, recommendations, or investment advice.
-- A feed that is down, blocked, or no longer published is skipped. The rest of the digest still builds.
-- Only RSS `<item>` entries with both a title and a link are kept. Atom feeds are not parsed.
-- Grouping depends on headline keywords. A story can land in **Other Market News** even when it is relevant, and a short keyword can pull in unrelated headlines.
-- Categories with no matching stories are omitted from the digest and dashboard.
-- Index quotes come from Yahoo Finance and may be delayed or unavailable. The global markets strip lists names only; it does not show live quotes for those markets.
+- The dashboard shows headlines, summaries and prices for information only. It is not investment advice.
+- Prices are a snapshot taken at build time. They do not update while the page is open.
+- Quotes come from an unofficial Yahoo Finance endpoint and may be delayed or unavailable.
+- The trading-hours indicator uses regular NSE hours and does not know about exchange holidays.
+- Grouping depends on headline keywords and feed settings, so some stories land in the wrong category.
+- Saved stories and read history stay in one browser on one device.
 - Scheduled GitHub Actions runs can start late, so the dashboard timestamp may be later than the configured cron time.
 - The unit tests use sample data, so they do not detect changes in a live feed or in Yahoo Finance’s response format.
