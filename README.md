@@ -15,13 +15,13 @@ This project gathers publicly available headlines and market quotes for reading 
 2. **Fetch quotes** (`src/market_data.py`): Requests NIFTY 50, SENSEX, BANK NIFTY, and INDIA VIX quotes from Yahoo Finance’s public chart endpoint. Missing quotes are shown as unavailable.
 3. **Filter and group** (`src/filter_digest.py`): Drops items that lack a title or link, removes duplicate headlines, assigns each story to the first matching category in `config.yaml`, and sorts newest first. Headlines that match no keyword go to **Other Market News**.
 4. **Render** (`src/build_site.py`): Writes [`DIGEST.md`](./DIGEST.md) and [`docs/index.html`](./docs/index.html). GitHub Pages publishes the `docs/` folder from `main`.
-5. **Automate**: Two GitHub Actions workflows rebuild the digest on weekdays and commit `DIGEST.md` and `docs/index.html` when those files change.
+5. **Automate** (`.github/workflows/daily_digest.yml`): A GitHub Actions workflow runs the tests, rebuilds the digest on weekdays, and commits `DIGEST.md` and `docs/index.html` when those files change.
 
 The dashboard includes search, category filters, and sorting. Headline links open the original publisher pages.
 
 ## Run locally
 
-You need Python 3.11 or newer and network access. The GitHub Actions workflows use Python 3.11 and 3.12.
+You need Python 3.11 or newer and network access. GitHub Actions runs the tests on Python 3.11 and 3.12.
 
 From the repository root:
 
@@ -44,7 +44,14 @@ After installing dependencies:
 python -m pytest
 ```
 
-The tests in `tests/test_filter.py` cover duplicate removal, case-insensitive keyword matching, the uncategorized fallback, and empty input.
+The tests run offline, using sample data in place of live feeds and quotes:
+
+- `tests/test_fetch_feeds.py`: RSS parsing, malformed XML, a failing feed, and the structure of `config.yaml`.
+- `tests/test_filter.py`: Duplicate removal, keyword matching, sorting, and the uncategorized fallback.
+- `tests/test_market_data.py`: Price changes, India time conversion, and unavailable quotes.
+- `tests/test_build_site.py`: Markdown and HTML output, and escaping of headline text.
+
+GitHub Actions also runs these tests on every pull request.
 
 ## Change feeds and keywords
 
@@ -70,23 +77,25 @@ Current categories: Indian Markets & Macro, Indian Infrastructure & Capex, and G
 
 GitHub Actions cron times are in UTC. India Standard Time is UTC+5:30.
 
-| Workflow | File | Configured schedule | UTC | India time |
-| --- | --- | --- | --- | --- |
-| Daily Market Digest | `.github/workflows/daily_digest.yml` | `0 2 * * 1-5` | 02:00, Monday–Friday | 07:30, Monday–Friday |
-| Update Market Pulse Digest | `.github/workflows/update.yml` | `*/15 3-10 * * 1-5` | Every 15 minutes from 03:00 through 10:45, Monday–Friday | Every 15 minutes from 08:30 through 16:15, Monday–Friday |
+The **Build Market Pulse Digest** workflow (`.github/workflows/daily_digest.yml`) runs Monday to Friday:
 
-Both workflows can also be started manually from the Actions tab. The daily workflow runs `python -m pytest` before rebuilding. The update workflow rebuilds without running tests. GitHub may start scheduled jobs later than the cron time.
+| Configured schedule | UTC | India time |
+| --- | --- | --- |
+| `0 2 * * 1-5` | 02:00 | 07:30 |
+| `*/15 3-10 * * 1-5` | Every 15 minutes, 03:00–10:45 | Every 15 minutes, 08:30–16:15 |
+
+Every run starts with `python -m pytest`, and a failing test stops the build. Only one build runs at a time. You can also start a build manually from the Actions tab. GitHub may start scheduled jobs later than the cron time or skip some of them.
 
 ## Project structure
 
 ```text
-.github/workflows/daily_digest.yml   Weekday digest workflow; runs tests, then rebuilds
-.github/workflows/update.yml         Weekday refresh workflow
+.github/workflows/daily_digest.yml   Scheduled build; runs tests, then rebuilds
+.github/workflows/tests.yml          Tests for pull requests and pushes to main
 src/fetch_feeds.py                   RSS fetcher and parser
 src/filter_digest.py                 Deduplication and keyword grouping
 src/market_data.py                   Yahoo Finance quote cards
 src/build_site.py                    Markdown and HTML generator
-tests/test_filter.py                 Pytest unit tests
+tests/                               Pytest unit tests
 docs/index.html                      GitHub Pages dashboard
 docs/screenshots/dashboard.png       Dashboard screenshot used in this README
 DIGEST.md                            Auto-updated Markdown digest
@@ -103,4 +112,4 @@ requirements.txt                     PyYAML and pytest
 - Categories with no matching stories are omitted from the digest and dashboard.
 - Index quotes come from Yahoo Finance and may be delayed or unavailable. The global markets strip lists names only; it does not show live quotes for those markets.
 - Scheduled GitHub Actions runs can start late, so the dashboard timestamp may be later than the configured cron time.
-- The unit tests cover filtering only. They do not fetch live feeds or quotes.
+- The unit tests use sample data, so they do not detect changes in a live feed or in Yahoo Finance’s response format.
