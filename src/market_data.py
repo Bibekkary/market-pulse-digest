@@ -176,6 +176,16 @@ def _main_market(market: dict) -> dict:
     return {**market, "group": "india", "unit": "", **data}
 
 
+def _other_market(market: dict) -> dict:
+    data = get_history(market["symbol"])
+    if data["available"]:
+        try:
+            data["intraday"] = _series(_fetch_chart(market["symbol"], "1d", "15m"))
+        except Exception as error:  # the daily chart still works without it
+            print(f"Could not fetch intraday prices for {market['symbol']}: {error}")
+    return {**market, **data}
+
+
 def fetch_markets(previous: list[dict] | None = None) -> list[dict]:
     """Fetch every tracked market, reusing the last known quote when one fails."""
     others = [{"symbol": s, "name": n, "group": "sector", "unit": ""} for s, n in SECTORS]
@@ -183,7 +193,7 @@ def fetch_markets(previous: list[dict] | None = None) -> list[dict]:
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         main = list(pool.map(_main_market, MARKETS))
-        rest = list(pool.map(lambda m: {**m, **get_history(m["symbol"])}, others))
+        rest = list(pool.map(_other_market, others))
 
     known = {m.get("symbol"): m for m in previous or [] if m.get("available")}
     markets = []

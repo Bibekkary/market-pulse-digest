@@ -58,6 +58,7 @@
   const fmt = (opts) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', ...opts });
   const fTime = fmt({ hour: '2-digit', minute: '2-digit', hour12: false });
   const fDay = fmt({ day: 'numeric', month: 'short' });
+  const fMonth = fmt({ month: 'short', year: 'numeric' });
   const fFull = fmt({ day: 'numeric', month: 'short', year: 'numeric' });
   const fLong = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
   const fKey = fmt({ year: 'numeric', month: '2-digit', day: '2-digit' });
@@ -212,7 +213,7 @@
     const m = bySymbol.get(symbol);
     if (!m || !m.available) return;
     current = m;
-    const wanted = [userRange, 0, 30, ...RANGES.map((r) => r[1])].find((d) => d !== null && seriesFor(m, d));
+    const wanted = [userRange, m.group === 'india' ? 0 : 30, 0, ...RANGES.map((r) => r[1])].find((d) => d !== null && seriesFor(m, d));
     range = wanted ?? 0;
     document.querySelectorAll('[data-symbol]').forEach((n) => {
       if (n.hasAttribute('aria-pressed')) n.setAttribute('aria-pressed', String(n.dataset.symbol === symbol));
@@ -296,7 +297,7 @@
     for (let k = 0; k < labels; k++) {
       const i = Math.round((k / (labels - 1)) * (points.length - 1));
       root.append(svg('text', { x: x(i), y: H - 4, 'text-anchor': k === 0 ? 'start' : k === labels - 1 ? 'end' : 'middle' },
-        at(range === 0 ? fTime : fDay, points[i][0])));
+        at(range === 0 ? fTime : range > 91 ? fMonth : fDay, points[i][0])));
     }
     const line = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
     root.append(
@@ -394,7 +395,7 @@
       class: 'tile' + (r < 0 ? ' neg' : ''),
       style: `--heat:${(0.06 + (Math.abs(r) / max) * 0.2).toFixed(3)}`,
       title: `Chart ${m.name}`,
-      onclick: () => { userRange = sectorRange || 30; select(m.symbol, true); },
+      onclick: () => { userRange = sectorRange; select(m.symbol, true); },
     }, el('span', { class: 'tile-name' }, m.name), el('span', { class: 'tile-change ' + dir(r) }, pct(r)), el('span', { class: 'tile-price' }, num(m.price)))));
   }
 
@@ -549,9 +550,9 @@
     const isNew = s.time && nowSec() - s.time < 3 * 3600;
     return el('article', { class: 'story' + (read.has(s.id) ? ' read' : ''), 'data-id': s.id, 'data-category': s.category, style: `--cat:${catColor(s.category)}` },
       el('div', { class: 'story-meta' },
-        el('span', { class: 'story-source' }, s.source), timeEl(s),
-        el('span', { class: 'story-cat' }, el('i', { class: 'cat-dot' }), s.category),
-        isNew ? el('span', { class: 'new-tag' }, 'New') : null),
+        isNew ? el('span', { class: 'new-tag' }, 'New') : null,
+        el('span', { class: 'story-source' }, ...highlight(s.source, state.q ? re : null)), timeEl(s),
+        el('span', { class: 'story-cat' }, el('i', { class: 'cat-dot' }), el('span', {}, ...highlight(s.category, state.q ? re : null)))),
       link,
       s.summary ? el('p', { class: 'story-summary' }, ...highlight(s.summary, state.q ? re : null)) : null,
       el('div', { class: 'story-foot' },
@@ -723,7 +724,7 @@
     let active = navLinks[0];
     for (const a of navLinks) {
       const sec = document.querySelector(a.getAttribute('href'));
-      if (!sec.hidden && sec.getBoundingClientRect().top <= 180) active = a;
+      if (!sec.hidden && sec.getBoundingClientRect().top <= Math.max(180, innerHeight * 0.3)) active = a;
     }
     navLinks.forEach((a) => a.classList.toggle('active', a === active));
   }

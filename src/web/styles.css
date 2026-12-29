@@ -252,6 +252,7 @@ kbd { display: inline-block; min-width: 22px; padding: 1px 6px; border: 1px soli
 .view-list .tags { margin-top: 10px; }
 .view-list .story-actions { position: absolute; top: 11px; right: 10px; margin: 0; }
 .story-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.tags:empty { display: none; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { border: 0; background: var(--panel-2); color: var(--muted); padding: 2px 8px; border-radius: 6px; font-size: 12px; }
 .tag:hover { color: var(--text); }
@@ -367,9 +368,13 @@ dialog h2 { font-size: 17px; }
   .g-panel { padding: 16px 6px 8px; }
   .controls select { flex: 1 1 40%; min-width: 0; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; }
-  .search kbd { display: none; }
+  .search kbd, .to-top { display: none; }
   .story { padding: 15px; }
   .story-title { font-size: 17px; }
+}
+@media (max-width: 370px) {
+  .g-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .g-row > :nth-child(2) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
