@@ -129,3 +129,5 @@ requirements.txt                     PyYAML and pytest
 - Saved stories and read history stay in one browser on one device.
 - Scheduled GitHub Actions runs can start late, so the dashboard timestamp may be later than the configured cron time.
 - The unit tests use sample data, so they do not detect changes in a live feed or in Yahoo Finance’s response format.
+
+This project is released under the [MIT License](LICENSE).
