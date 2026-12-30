@@ -4,7 +4,7 @@ An India-first markets dashboard with index charts, sector moves, global prices 
 
 This project gathers publicly available headlines and market quotes for reading convenience. It is not investment advice.
 
-**Live dashboard:** [https://bibekkary.github.io/market-pulse-digest/](https://bibekkary.github.io/market-pulse-digest/)  
+**Live dashboard:** [https://ishaanryu.github.io/market-pulse-digest/](https://ishaanryu.github.io/market-pulse-digest/)  
 **Latest Markdown digest:** [`DIGEST.md`](./DIGEST.md)
 
 ![Market Pulse dashboard showing the Nifty 50 summary, index cards, a price chart and the latest headlines](docs/screenshots/dashboard.png)
@@ -129,3 +129,7 @@ requirements.txt                     PyYAML and pytest
 - Saved stories and read history stay in one browser on one device.
 - Scheduled GitHub Actions runs can start late, so the dashboard timestamp may be later than the configured cron time.
 - The unit tests use sample data, so they do not detect changes in a live feed or in Yahoo Finance’s response format.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
